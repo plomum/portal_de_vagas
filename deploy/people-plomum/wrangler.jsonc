@@ -81,7 +81,7 @@
     "S3_BUCKET": "people-plomum-files",
     "S3_ENDPOINT": "https://0f0701dff973e70115d89abf55ed224d.r2.cloudflarestorage.com",
     "S3_REGION": "auto"
-  }
+  },
   // Binding Hyperdrive OBRIGATÓRIO em produção com Supabase: sockets TCP do
   // Workers só validam CA pública e recusam CA customizada, e a CA do
   // Supabase é privada — conexão direta falha o handshake TLS mesmo com
@@ -90,7 +90,7 @@
   // verify-full. Criar a config (cache desligado) e preencher o id:
   //   wrangler cert upload certificate-authority --ca-cert prod-ca-2021.crt --name supabase-root-2021
   //   wrangler hyperdrive create people-plomum-db --connection-string="<session pooler 5432>" --ca-certificate-id <CA_ID> --sslmode verify-full --caching-disabled
-  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<HYPERDRIVE_ID>" }],
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "73bf3e1df8f9483688ed82ca84700d82" }]
   // Locks advisory foram substituídos por runtime_leases e o realtime já
   // usa Durable Objects, então o pool transacional não quebra semântica.
   // DATABASE_URL direta continua só como fallback verify-full (CA pública)
