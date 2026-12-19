@@ -2,8 +2,9 @@
 set -eu
 
 report="$(mktemp)"
-trap 'rm -f "$report"' EXIT
-if ! NO_COLOR=1 wrangler deploy --dry-run "$@" >"$report"; then
+outdir="$(mktemp -d)"
+trap 'rm -rf "$report" "$outdir"' EXIT
+if ! NO_COLOR=1 wrangler deploy --dry-run --outdir "$outdir" "$@" >"$report"; then
   cat "$report"
   exit 1
 fi
@@ -27,3 +28,21 @@ if ! awk '
 ' "$report"; then
   exit 1
 fi
+
+# Startup guard (error 10021): the entry module is parsed in the 1s global
+# scope budget, so it must stay small. The OpenNext handler ships as an
+# additional module and loads on first request. If this check trips, the
+# rules in wrangler.jsonc stopped externalizing and the deploy would be
+# rejected by Cloudflare after a full build.
+entry_bytes="$(wc -c <"$outdir/worker.js")"
+if [ "$entry_bytes" -gt 2097152 ]; then
+  echo "Entry module is $entry_bytes bytes; the OpenNext handler was bundled" >&2
+  echo "into the startup script again (see rules in wrangler.jsonc)." >&2
+  exit 1
+fi
+handler_module="$outdir/.open-next/server-functions/default/apps/web/handler.mjs"
+if [ ! -f "$handler_module" ]; then
+  echo "Additional handler module missing from the upload: $handler_module" >&2
+  exit 1
+fi
+echo "Entry module: $entry_bytes bytes (handler ships as additional module)."

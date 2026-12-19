@@ -24,3 +24,16 @@ locale_assets=.open-next/assets/_harly/locales
 mkdir -p "$locale_assets"
 cp messages/*.json "$locale_assets/"
 cp src/lib/esign/native/fonts/NotoSans-Variable.ttf .open-next/assets/_harly/
+
+# Additional modules upload unbundled (see wrangler.jsonc rules), so wrangler
+# minify no longer touches them. Minify the two large handlers here: without
+# this the upload sits ~200 KiB under the 64 MiB ceiling; with it, ~6 MB of
+# headroom. Same identifier minification wrangler applied to the old bundle.
+for handler in \
+  .open-next/middleware/handler.mjs \
+  .open-next/server-functions/default/apps/web/handler.mjs
+do
+  ../../node_modules/.bin/esbuild "$handler" --minify --log-level=error \
+    --outfile="$handler.min"
+  mv "$handler.min" "$handler"
+done

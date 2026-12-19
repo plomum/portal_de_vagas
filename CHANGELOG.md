@@ -28,6 +28,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Fixed
 
+- Cloudflare Workers deploy no longer fails startup validation (error 10021): the OpenNext handler ships as unbundled additional modules loaded on first request instead of one ~58 MB startup script, and the package check now fails if the entry module grows past 2 MiB.
+
 - The Cloudflare Workers package no longer bundles every locale catalog into the Worker script: imports through the `@/i18n/catalogs` alias now use the asset-backed catalogs like the relative imports already did, bringing the upload back under Cloudflare's 64 MiB limit. All languages keep working on Workers.
 
 ## [0.6.2] - 2026-12-10

@@ -10,7 +10,7 @@
   // apps/web ajustando os caminhos relativos (main/assets).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portal-de-vagas",
-  "main": "apps/web/cloudflare/worker.js",
+  "main": "apps/web/worker.js",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": "apps/web/.open-next/assets", "binding": "ASSETS" },
@@ -30,6 +30,34 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HarlyJob", "HarlyRealtime"] }],
   "minify": true,
+
+  // Divisão de módulos (startup 1s, erro 10021): o handler OpenNext NÃO é
+  // fundido no script principal. Ele sobe como módulos adicionais
+  // não-bundled e só é parseado/executado no primeiro import() dentro do
+  // handler, onde o orçamento é limits.cpu_ms. Sem isto, o wrangler funde
+  // ~58 MB num módulo único e o parse do global scope estoura 1s.
+  // A primeira regra encontra os arquivos sob base_dir; a segunda casa com
+  // o especificador como escrito em cloudflare/worker.js
+  // ("./.open-next/worker.js"), que é como o wrangler decide externalizar.
+  "find_additional_modules": true,
+  "base_dir": "apps/web",
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        ".open-next/worker.js",
+        ".open-next/cloudflare/*.js",
+        ".open-next/cloudflare/*.mjs",
+        ".open-next/middleware/open-next.config.mjs",
+        ".open-next/middleware/handler.mjs",
+        ".open-next/.build/durable-objects/*.js",
+        ".open-next/server-functions/default/handler.mjs",
+        ".open-next/server-functions/default/apps/web/handler.mjs"
+      ],
+      "fallthrough": true
+    },
+    { "type": "ESModule", "globs": ["./.open-next/worker.js"] }
+  ],
   // Nunca expor workers.dev/preview: furaria o Cloudflare Access do domínio.
   "workers_dev": false,
   "preview_urls": false,
