@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { and, eq, isNull } from "drizzle-orm";
 import type { Route } from "next";
 
@@ -10,6 +9,7 @@ import { PortalShellClient } from "@/features/portal/PortalShell";
 import { PortalSignOutButton } from "@/features/portal/PortalSignOutButton";
 import { getCandidatePortalUnreadNotificationCount } from "@/features/portal/notification-data";
 import { normalizeCareerPageConfig } from "@/features/career-page/config";
+import { PLOMUM_BRANDING } from "@/features/workspaces/plomum-branding";
 
 function getInitials(first: string, last: string): string {
   return ((first.charAt(0) || "") + (last.charAt(0) || "")).toUpperCase() || "?";
@@ -57,15 +57,14 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
   ]);
 
   const careerConfig = normalizeCareerPageConfig(org?.careerPageConfig);
-  const t = await getTranslations("features.portal.PortalShellServer");
 
   return (
     <PortalShellClient
-      orgName={org?.name ?? t("orgFallback")}
-      orgLogo={org?.logo ?? null}
-      orgFullLogoUrl={org?.fullLogoUrl ?? null}
-      orgFullLogoDarkUrl={org?.fullLogoDarkUrl ?? null}
-      orgColor={org?.primaryColor ?? null}
+      orgName={org?.name?.trim() || PLOMUM_BRANDING.name}
+      orgLogo={org?.logo ?? PLOMUM_BRANDING.logoUrl}
+      orgFullLogoUrl={org?.fullLogoUrl ?? PLOMUM_BRANDING.fullLogoUrl}
+      orgFullLogoDarkUrl={org?.fullLogoDarkUrl ?? PLOMUM_BRANDING.fullLogoDarkUrl}
+      orgColor={org?.primaryColor ?? PLOMUM_BRANDING.primaryColor}
       candidateName={`${session.firstName} ${session.lastName}`.trim()}
       candidateInitials={getInitials(session.firstName, session.lastName)}
       candidateAvatarUrl={candidate?.avatarUrl ?? null}
@@ -74,7 +73,7 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
       socials={careerConfig.footer.socials}
       legalLinks={careerConfig.footer.legalLinks}
       year={new Date().getFullYear()}
-      hideHarlyBranding={org?.hideHarlyBranding ?? false}
+      hideHarlyBranding={org?.hideHarlyBranding ?? true}
     >
       {children}
     </PortalShellClient>

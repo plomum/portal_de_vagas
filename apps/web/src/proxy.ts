@@ -19,6 +19,7 @@ import {
   type CloudflareAccessConfig,
 } from "@/server/security/cloudflare-access";
 import { detectSuspiciousSession, getTrustedClientIp, isEmailDomainAllowed, isIpAllowed } from "@/server/security/policy";
+import { withPolicyCache } from "@/server/security/policy-cache";
 
 const PORTAL_SESSION_COOKIE = "harly_portal_session";
 
@@ -379,6 +380,12 @@ async function route(request: NextRequest): Promise<NextResponse> {
     }
 
     try {
+      // Cached + retried + stale-if-error: a transient DB/Hyperdrive blip
+      // must not 503 the staff area when the policy was just read fine.
+      // No snapshot at all still fails closed in the catch below.
+      const snapshot = await withPolicyCache(
+        `${session.session.id}:${session.user.id}`,
+        async () => {
       const { db, workspaceSettings } = await import("@harly/db");
       const { and, eq } = await import("drizzle-orm");
 
@@ -396,7 +403,8 @@ async function route(request: NextRequest): Promise<NextResponse> {
         orgId = firstMember?.orgId;
       }
 
-      if (orgId) {
+      if (!orgId) return null;
+      {
         const [[wsRow], [memberRow], [userRow], [existingPasskey], [sessionMeta]] = await Promise.all([
           db
             .select({
@@ -438,6 +446,15 @@ async function route(request: NextRequest): Promise<NextResponse> {
             .where(eq(authSessions.id, session.session.id))
             .limit(1),
         ]);
+        return { orgId, wsRow, memberRow, userRow, existingPasskey, sessionMeta };
+      }
+        },
+      );
+
+      if (snapshot) {
+        const { wsRow, memberRow, userRow, existingPasskey, sessionMeta } = snapshot;
+        const { db, session: authSessions } = await import("@harly/db");
+        const { eq } = await import("drizzle-orm");
 
         const requestIp = getTrustedClientIp(request);
         const ipAllowlist = Array.isArray(wsRow?.ipAllowlist) ? wsRow.ipAllowlist as string[] : [];

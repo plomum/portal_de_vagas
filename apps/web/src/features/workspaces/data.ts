@@ -28,6 +28,7 @@ import {
   type BoardStyle,
   type LogoStyle,
 } from "@/features/workspaces/board";
+import { PLOMUM_BRANDING } from "@/features/workspaces/plomum-branding";
 
 export type WorkspaceOption = {
   authOrganizationId: string;
@@ -151,24 +152,27 @@ async function getWorkspaceBranding(
     .limit(1);
 
   return {
-    name: organization.name,
+    name: organization.name?.trim() || PLOMUM_BRANDING.name,
     slug: organization.slug,
-    logoUrl: organization.logo,
-    tagline: settings?.tagline ?? null,
+    logoUrl: organization.logo ?? PLOMUM_BRANDING.logoUrl,
+    tagline: settings?.tagline ?? PLOMUM_BRANDING.tagline,
     description: settings?.description ?? null,
-    websiteUrl: settings?.websiteUrl ?? null,
-    primaryColor: settings?.primaryColor ?? null,
+    websiteUrl: settings?.websiteUrl ?? PLOMUM_BRANDING.websiteUrl,
+    primaryColor: settings?.primaryColor ?? PLOMUM_BRANDING.primaryColor,
     heroImageUrl: settings?.heroImageUrl ?? null,
     boardStyle: normalizeBoardStyle(settings?.boardStyle),
     logoStyle: normalizeLogoStyle(settings?.logoStyle),
-    sidebarLogoStyle: normalizeLogoStyle(settings?.sidebarLogoStyle),
-    sidebarLogoUrl: settings?.sidebarLogoUrl ?? null,
-    sidebarLogoDarkUrl: settings?.sidebarLogoDarkUrl ?? null,
-    hideHarlyBranding: settings?.hideHarlyBranding ?? false,
+    sidebarLogoStyle: settings?.sidebarLogoStyle
+      ? normalizeLogoStyle(settings.sidebarLogoStyle)
+      : "full",
+    sidebarLogoUrl: settings?.sidebarLogoUrl ?? PLOMUM_BRANDING.fullLogoUrl,
+    sidebarLogoDarkUrl:
+      settings?.sidebarLogoDarkUrl ?? PLOMUM_BRANDING.fullLogoDarkUrl,
+    hideHarlyBranding: settings?.hideHarlyBranding ?? true,
     gravatarEnabled: settings?.gravatarEnabled ?? true,
     useResumePhoto: settings?.useResumePhoto ?? true,
     blindFeedbackEnabled: settings?.blindFeedbackEnabled ?? true,
-    timezone: settings?.timezone ?? null,
+    timezone: settings?.timezone ?? PLOMUM_BRANDING.timezone,
   };
 }
 
@@ -186,9 +190,11 @@ export async function getSidebarBranding(
     .limit(1);
 
   return {
-    style: normalizeLogoStyle(settings?.sidebarLogoStyle),
-    lightUrl: settings?.sidebarLogoUrl ?? null,
-    darkUrl: settings?.sidebarLogoDarkUrl ?? null,
+    style: settings?.sidebarLogoStyle
+      ? normalizeLogoStyle(settings.sidebarLogoStyle)
+      : "full",
+    lightUrl: settings?.sidebarLogoUrl ?? PLOMUM_BRANDING.fullLogoUrl,
+    darkUrl: settings?.sidebarLogoDarkUrl ?? PLOMUM_BRANDING.fullLogoDarkUrl,
   };
 }
 

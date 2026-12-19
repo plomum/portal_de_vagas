@@ -47,12 +47,6 @@ export async function POST(request: NextRequest) {
       ? createImageStorageKey(context.organization.id, parsed.data.filename)
       : createResumeStorageKey(context.organization.id, parsed.data.filename);
 
-  const result = await storage.getPresignedUploadUrl({
-    key,
-    contentType: parsed.data.contentType,
-    contentLength: parsed.data.contentLength,
-  });
-
   const intent = createStorageUploadIntent({
     workspaceId: context.organization.id,
     key,
@@ -60,9 +54,33 @@ export async function POST(request: NextRequest) {
     contentLength: parsed.data.contentLength,
     expiresAt: Date.now() + 10 * 60_000,
   });
+
+  if (kind === "image") {
+    // Logos/banners/avatars upload through this Worker, same origin. A
+    // direct browser PUT to R2 depends on bucket CORS (and a public bucket
+    // domain for the resulting URL), neither of which the private
+    // people-plomum-files bucket has — uploads died in the browser before
+    // reaching any handler. The Worker writes to R2 server-side and serves
+    // the image back from /api/storage/image.
+    const uploadUrl = appendStorageUploadIntent(
+      `/api/storage/upload?key=${encodeURIComponent(key)}`,
+      intent,
+    );
+    return NextResponse.json({
+      uploadUrl,
+      fileUrl: `/api/storage/image?key=${encodeURIComponent(key)}`,
+      key,
+    });
+  }
+
+  const result = await storage.getPresignedUploadUrl({
+    key,
+    contentType: parsed.data.contentType,
+    contentLength: parsed.data.contentLength,
+  });
   return NextResponse.json({
     ...result,
-    fileUrl: kind === "resume" ? privateResumeFileUrl(key) : result.fileUrl,
+    fileUrl: privateResumeFileUrl(key),
     uploadUrl:
       storageProvider === "local"
         ? appendStorageUploadIntent(result.uploadUrl, intent)

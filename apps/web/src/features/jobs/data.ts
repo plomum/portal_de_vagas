@@ -40,6 +40,7 @@ import {
   normalizePrimaryColor,
   type WorkspaceBoardBranding,
 } from "@/features/workspaces/board";
+import { PLOMUM_BRANDING } from "@/features/workspaces/plomum-branding";
 import { getWorkspaceContext } from "@/features/workspaces/context";
 import { jobScopeSql } from "@/features/search/scope";
 import { resolveSearchActor } from "@/features/search/workspace-search";
@@ -106,13 +107,13 @@ export function toBoardBranding(
 ): WorkspaceBoardBranding & { id: string } {
   return {
     id: row.id,
-    name: row.name,
+    name: row.name?.trim() || PLOMUM_BRANDING.name,
     slug: row.slug,
-    logoUrl: row.logoUrl,
-    fullLogoUrl: row.fullLogoUrl ?? null,
-    tagline: row.tagline,
+    logoUrl: row.logoUrl ?? PLOMUM_BRANDING.logoUrl,
+    fullLogoUrl: row.fullLogoUrl ?? PLOMUM_BRANDING.fullLogoUrl,
+    tagline: row.tagline ?? PLOMUM_BRANDING.tagline,
     description: row.description,
-    websiteUrl: row.websiteUrl,
+    websiteUrl: row.websiteUrl ?? PLOMUM_BRANDING.websiteUrl,
     primaryColor: normalizePrimaryColor(row.primaryColor),
     heroImageUrl: row.heroImageUrl,
     boardStyle: normalizeBoardStyle(row.boardStyle),
@@ -120,7 +121,7 @@ export function toBoardBranding(
     legalConfigured: row.legalConfigured ?? false,
     consentCheckboxText: row.consentCheckboxText ?? null,
     legalPages: row.legalPages ?? null,
-    hideHarlyBranding: row.hideHarlyBranding ?? false,
+    hideHarlyBranding: row.hideHarlyBranding ?? true,
   };
 }
 

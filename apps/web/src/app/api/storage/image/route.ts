@@ -11,6 +11,8 @@ const CONTENT_TYPES: Record<string, string> = {
   jpeg: "image/jpeg",
   png: "image/png",
   webp: "image/webp",
+  gif: "image/gif",
+  svg: "image/svg+xml",
 };
 
 export async function GET(request: NextRequest) {
@@ -32,6 +34,8 @@ export async function GET(request: NextRequest) {
         "Content-Type": contentType,
         "Content-Disposition": "inline",
         "X-Content-Type-Options": "nosniff",
+        // Uploaded SVGs must never run script in this origin.
+        "Content-Security-Policy": "default-src 'none'; sandbox",
       },
     });
   } catch {

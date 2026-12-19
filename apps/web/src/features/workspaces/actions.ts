@@ -118,6 +118,8 @@ function optionalUploadUrl(t: ServerTranslator) {
     (value) =>
       value === null ||
       value.startsWith("/uploads/") ||
+      value.startsWith("/api/storage/image?") ||
+      value.startsWith("/plomum/") ||
       /^https?:\/\//.test(value),
     t("logoMustBeValidUrl"),
   );
@@ -137,6 +139,8 @@ function workspaceProfileSchema(t: ServerTranslator) {
       (value) =>
         value === "" ||
         value.startsWith("/uploads/") ||
+        value.startsWith("/api/storage/image?") ||
+        value.startsWith("/plomum/") ||
         /^https?:\/\//.test(value),
       t("logoMustBeValidUrl"),
     ),

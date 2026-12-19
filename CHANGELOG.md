@@ -35,6 +35,7 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Fixed
 
+- Logo/branding uploads no longer die in the browser: staff images (logo, sidebar wordmarks, banner, avatars) upload same-origin through the Worker, which writes to R2/S3 server-side and serves them from `/api/storage/image` (SVG sandboxed), instead of a direct browser PUT that required bucket CORS and a public bucket domain. Plomum branding (official signatures, Azul Elétrico, tagline, website, America/Sao_Paulo) is now the default everywhere, so no manual upload is needed. The middleware workspace-security-policy lookup is cached per session with one retry and stale-if-error, so a transient database/Hyperdrive blip no longer 503s the staff area; with no cached policy it still fails closed.
 - Auth, invite/join, candidate portal sign-in and public footers/legal pages no longer show Harly branding or illegible white-on-light brand panels: panels are fixed Grafite with the official Plomum light signature, light surfaces use the dark signature, pt-BR/en interface text says Plomum / Plomum People (functional `HARLY_*` env names and `harly` CLI commands in operator hints are unchanged), and text/control contrast meets WCAG AA with 48px touch targets on those screens.
 - Plomum logo now follows the theme: `plomum_light.svg` on dark backgrounds, `plomum_dark.svg` on light (auth lockup, onboarding fallback, favicon by color scheme).
 

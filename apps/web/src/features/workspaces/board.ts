@@ -8,7 +8,7 @@ export type BoardStyle = (typeof boardStyles)[number];
 export const logoStyles = ["bordered", "full"] as const;
 export type LogoStyle = (typeof logoStyles)[number];
 
-export const DEFAULT_BOARD_PRIMARY_COLOR = "#18181b";
+export const DEFAULT_BOARD_PRIMARY_COLOR = "#2F63FF";
 
 export type WorkspaceBoardBranding = {
   name: string;
@@ -60,7 +60,11 @@ const optionalUrl = z
         return true;
       }
       // Locally-uploaded assets are served as relative paths under /uploads.
-      if (value.startsWith("/uploads/")) {
+      if (
+        value.startsWith("/uploads/") ||
+        value.startsWith("/api/storage/image?") ||
+        value.startsWith("/plomum/")
+      ) {
         return true;
       }
       try {

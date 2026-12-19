@@ -13,18 +13,13 @@ import {
   maxResumeFileSize,
 } from "@/lib/storage-validation";
 import { verifyStorageUploadIntent } from "@/lib/storage-upload-intent";
+import { storage, storageProvider } from "@/lib/storage";
 import { clientIp, enforceRateLimit } from "@/server/api/ratelimit";
 import { corsPreflight, withApi } from "@/server/api/respond";
 
 export const runtime = "nodejs";
 
 async function handleUpload(request: NextRequest) {
-  if (process.env.STORAGE_PROVIDER === "s3") {
-    return NextResponse.json(
-      { error: "Local uploads are disabled." },
-      { status: 404 },
-    );
-  }
 
   const key = request.nextUrl.searchParams.get("key");
   const intent = verifyStorageUploadIntent(
@@ -105,9 +100,14 @@ async function handleUpload(request: NextRequest) {
     return NextResponse.json({ error: "File too large." }, { status: 400 });
   }
 
-  const uploadPath = getLocalUploadPath(key);
-  await mkdir(dirname(uploadPath), { recursive: true });
-  await writeFile(uploadPath, fileBuffer);
+  if (storageProvider === "s3") {
+    // Server-side write to R2/S3: no bucket CORS or public domain needed.
+    await storage.put(key, fileBuffer, contentType);
+  } else {
+    const uploadPath = getLocalUploadPath(key);
+    await mkdir(dirname(uploadPath), { recursive: true });
+    await writeFile(uploadPath, fileBuffer);
+  }
 
   return NextResponse.json({ ok: true });
 }
