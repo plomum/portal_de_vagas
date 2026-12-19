@@ -33,10 +33,6 @@
       "organizationSettings": "Organisatie-instellingen",
       "inviteTeammates": "Teamleden uitnodigen",
       "showSetupChecklist": "Installatiechecklist tonen",
-      "starOnGithub": "Geef een ster op GitHub",
-      "publicBeta": "Openbare bèta",
-      "documentation": "Documentatie",
-      "reportIssue": "Een probleem melden",
       "signingOut": "Bezig met afmelden…",
       "signOut": "Afmelden",
       "roles": {
@@ -111,7 +107,6 @@
       "candidatesGroup": "Kandidaten",
       "automationGroup": "Automatisering en AI",
       "securityGroup": "Beveiliging en compliance",
-      "installation": "Installatie",
       "company": "Bedrijf en merk",
       "companyHint": "Logo, naam, merkkleur en links die in heel Harly en op je carrièrepagina worden gebruikt.",
       "members": "Leden en rollen",
@@ -134,8 +129,6 @@
       "securityHint": "2FA, SSO, passkeys en toegangslogboeken.",
       "legal": "Juridisch en compliance",
       "legalHint": "Rechtspersoon, bewaarbeleid, privacy en voorwaarden.",
-      "updates": "Updates",
-      "updatesHint": "Harly-versie en automatische updates of updates met één klik.",
       "allSettings": "Alle instellingen",
       "searchSettings": "Instellingen zoeken",
       "searchPlaceholder": "Instelling zoeken",
@@ -1114,46 +1107,6 @@
     "signingOut": "Uitloggen…",
     "signOut": "Uitloggen"
   },
-  "accessSetup": {
-    "visit": "Harly, ga naar harly.dev",
-    "firstRun": "Eerste installatie",
-    "heading": "Stel Harly in",
-    "instructions": "Bij het uitvoeren van <code>harly init</code> is een eenmalige installatietoken getoond. Plak deze hieronder om deze installatie te claimen. De token is 15 minuten geldig.",
-    "failed": "De installatie kon niet worden geautoriseerd.",
-    "token": "Installatietoken",
-    "tokenPlaceholder": "Plak je eenmalige token",
-    "authorized": "Geautoriseerd",
-    "authorizing": "Autoriseren…",
-    "authorize": "Installatie autoriseren",
-    "ownerOnly": "Autorisatie is beperkt tot het e-mailadres van de eigenaar dat tijdens <code>init</code> is ingesteld.",
-    "pointOneTitle": "Jouw ATS, jouw server",
-    "pointOneBody": "Open source en zelf gehost. Kandidaatgegevens verlaten je infrastructuur niet.",
-    "pointTwoTitle": "Werven met minder routinewerk",
-    "pointTwoBody": "Selectie, planning en voortgang op één plek.",
-    "pointThreeTitle": "Zelf in beheer",
-    "pointThreeBody": "Geen prijs per gebruiker en geen leveranciersafhankelijkheid. Nodig je team uit en begin met werven.",
-    "brandHeading": "Laten we je werkomgeving voor recruitment instellen.",
-    "tagline": "Open source systeem voor sollicitatiebeheer",
-    "github": "Harly op GitHub"
-  },
-  "accessDemo": {
-    "title": "Demo openen",
-    "back": "Terug naar vacatures",
-    "intro": "Verken een ingerichte werkomgeving voor recruitment. Pas vacatures aan, verplaats kandidaten en probeer de hulpmiddelen. Niets wordt blijvend opgeslagen.",
-    "verificationFailed": "De verificatie is niet gelukt. Probeer het opnieuw.",
-    "capacity": "De demo zit momenteel vol. Probeer het over een paar minuten opnieuw.",
-    "turnstileMissing": "Turnstile is niet ingesteld (sitesleutel ontbreekt).",
-    "entering": "Demo openen…",
-    "verifying": "Verifiëren…",
-    "badge": "Productdemo",
-    "brandHeading": "Probeer Harly uit.",
-    "pointOneTitle": "Er valt veel te ontdekken",
-    "pointOneBody": "Kandidaten, vacatures, gesprekken, aanbiedingen, automatiseringen, formulieren, analyses en meer staan al klaar.",
-    "pointTwoTitle": "Probeer de automatiseringen",
-    "pointTwoBody": "Maak er zelf een of bewerk een bestaande workflow om te zien wat er gebeurt.",
-    "pointThreeTitle": "Bekijk de vacaturepagina",
-    "pointThreeBody": "Open het openbare vacatureoverzicht zoals een kandidaat dat zou doen en solliciteer daarna van begin tot eind op een vacature."
-  },
   "accessInvitation": {
     "joinFailed": "Deelnemen aan de werkruimte is niet gelukt.",
     "acceptFailed": "De uitnodiging kon niet worden geaccepteerd.",
@@ -1234,62 +1187,6 @@
     "secure": "Bescherm je account",
     "securityActive": "Tweestapsverificatie is actief.",
     "or": "of"
-  },
-  "accessOwnerOnboarding": {
-    "company": "Bedrijf",
-    "companyDesc": "Geef je recruitmentwerkruimte een naam",
-    "branding": "Huisstijl",
-    "brandingDesc": "Logo, kleur en slogan",
-    "you": "Jij",
-    "youDesc": "Foto en functietitel",
-    "createFailed": "Je werkruimte kon niet worden aangemaakt.",
-    "brandingFailed": "De huisstijl kon niet worden opgeslagen.",
-    "titleFailed": "Je functietitel kon niet worden opgeslagen.",
-    "photoFailed": "Je foto kon niet worden opgeslagen.",
-    "finishFailed": "De installatie kon niet worden afgerond.",
-    "finish": "Installatie afronden",
-    "continue": "Doorgaan",
-    "railTitle": "Aan de slag",
-    "railFootnote": "Elke stap is optioneel en duurt enkele seconden. Je kunt alles later wijzigen in Instellingen.",
-    "greeting": "Welkom, {name}",
-    "companyQuestion": "Hoe heet je bedrijf?",
-    "companyHelp": "Kandidaten zien deze naam op je vacaturepagina en in e-mails. Als je dit overslaat, gebruiken we een tijdelijke naam die je later kunt wijzigen.",
-    "companyName": "Bedrijfsnaam",
-    "brandHeading": "Maak het eigen",
-    "brandHelp": "Voeg je logo, een slogan en een accentkleur toe. Alles is optioneel en later aan te passen.",
-    "logoHint": "Vierkant logo · PNG, JPG, SVG of WEBP",
-    "taglinePlaceholder": "Een korte zin over je bedrijf",
-    "customColor": "Aangepaste kleur",
-    "profileHeading": "Geef je naam een gezicht",
-    "profileHelp": "Je foto en functietitel staan bij je activiteiten en zijn zichtbaar voor het recruitmentteam. Optioneel.",
-    "photoHint": "Profielfoto · PNG, JPG of WEBP",
-    "titlePlaceholder": "Hoofd recruitment",
-    "useColor": "{color} gebruiken",
-    "companyLogo": "Bedrijfslogo",
-    "tagline": "Slogan vacaturepagina",
-    "accent": "Merkkleur",
-    "custom": "Aangepast",
-    "photo": "Profielfoto",
-    "jobTitle": "Je functietitel",
-    "logoHelp": "Wordt gebruikt als app-pictogram en op de vacaturepagina. Een vierkant logo werkt het best.",
-    "photoHelp": "Wordt getoond op je profiel en bij je activiteiten.",
-    "createJob": "Maak je eerste vacature",
-    "createJobHelp": "Beschrijf de vacature en publiceer die daarna",
-    "invite": "Nodig je team uit",
-    "inviteHelp": "Optioneel. Voeg collega's toe wanneer je wilt",
-    "import": "Importeer kandidaten",
-    "importHelp": "Vanuit een CSV-bestand",
-    "connectAi": "Koppel AI (optioneel)",
-    "connectAiHelp": "Gebruik je eigen aanbieder voor selectie en concepten",
-    "workspaceCreated": "Werkruimte aangemaakt",
-    "brandingSaved": "Vacaturepagina ingericht",
-    "profileSaved": "Profiel bijgewerkt",
-    "ready": "{workspace} is klaar",
-    "workspace": "Je werkruimte",
-    "readyHelp": "Je kunt direct beginnen met werven. Dit is gedaan en dit kun je hierna doen.",
-    "dashboard": "Naar dashboard",
-    "companyPlaceholder": "Acme Recruiting",
-    "defaultWorkspaceName": "Werkruimte van {name}"
   },
   "accessAuthErrors": {
     "invalidEmail": "Vul een geldig e-mailadres in.",
@@ -6024,9 +5921,6 @@
       }
     },
     "demo": {
-      "demoEntryButton": {
-        "cta": "Verken de ATS"
-      },
       "sandboxBoardRibbon": {
         "preview": "Voorbeeld van de Harly-demosandbox",
         "expires": "verloopt {time} UTC",
@@ -6035,19 +5929,6 @@
       },
       "demoLockedNotice": {
         "default": "Uitgeschakeld in de demo: deze actie zou de accountbeveiliging wijzigen of gegevens buiten je sandbox versturen."
-      },
-      "demoCandidatePortalCard": {
-        "title": "Zie wat deze kandidaat ziet",
-        "description": "Open het kandidatenportaal als deze voorbeeldkandidaat: sollicitaties, fasen, gesprekken en documentverzoeken. Geen e-mail of inlog nodig.",
-        "open": "Bekijken als kandidaat",
-        "error": "Het kandidatenportaal kon niet worden geopend. Probeer het opnieuw."
-      },
-      "demoPortalEntry": {
-        "title": "Verken je de demo?",
-        "description": "Sla het inloggen over en bekijk het portaal als een van de voorbeeldkandidaten: sollicitaties, gesprekken en documentverzoeken.",
-        "open": "Verkennen als voorbeeldkandidaat",
-        "opening": "Openen…",
-        "error": "Het kandidatenportaal kon niet worden geopend. Probeer het opnieuw."
       }
     },
     "developers": {
@@ -6218,7 +6099,7 @@
         "createEndpointFailed": "Kon het endpoint niet aanmaken.",
         "endpointFormDescription": "Harly stuurt voor elke gebeurtenis die je selecteert een JSON-payload naar deze URL.",
         "endpointUrl": "Endpoint-URL",
-        "endpointUrlPlaceholder": "https://example.com/webhooks/harly",
+        "endpointUrlPlaceholder": "https://example.com/webhooks/plomum",
         "endpointUrlHelp": "Moet een openbaar HTTPS-adres zijn. Privé- en lokale adressen worden geblokkeerd.",
         "descriptionOptional": "Beschrijving (optioneel)",
         "descriptionPlaceholder": "bijv. Slack-meldingen",
@@ -9181,80 +9062,6 @@
       },
       "taskUi": {
         "noDate": "Geen datum"
-      }
-    },
-    "updates": {
-      "autoUpdateCard": {
-        "title": "Updates buiten werkuren automatisch installeren",
-        "description": "Zodra een release is gepubliceerd, installeert de updater die binnen het onderstaande tijdvak. Harly is een paar minuten niet beschikbaar terwijl het opnieuw opstart. Er wordt eerst een back-up gemaakt.",
-        "enableAriaLabel": "Updates automatisch installeren",
-        "on": "Aan",
-        "off": "Uit",
-        "whichReleases": "Welke releases",
-        "patchOnly": "Alleen patchreleases (0.2.4 → 0.2.5)",
-        "patchAndMinor": "Patch- en minorreleases (0.2.4 → 0.3.0)",
-        "releasesNote": "Majorreleases worden nooit automatisch geïnstalleerd. Een versie die eerder is mislukt, wordt ook niet automatisch opnieuw geprobeerd.",
-        "daysLabel": "Dagen",
-        "weekdays": {
-          "mon": "Ma",
-          "tue": "Di",
-          "wed": "Wo",
-          "thu": "Do",
-          "fri": "Vr",
-          "sat": "Za",
-          "sun": "Zo"
-        },
-        "from": "Van",
-        "until": "Tot",
-        "timeZone": "Tijdzone",
-        "overnightNote": "Dit tijdvak loopt ’s nachts door: het begint op een gekozen dag en eindigt de volgende ochtend.",
-        "hoursMustDiffer": "Begin- en eindtijd moeten verschillen.",
-        "pickDay": "Kies minstens één dag.",
-        "nextWindow": "Het volgende tijdvak begint {when} ({timeZone}).",
-        "nothingInstalled": "Zolang dit uit staat, wordt er niets automatisch geïnstalleerd.",
-        "save": "Opslaan",
-        "saved": "Instellingen voor automatische updates opgeslagen."
-      },
-      "updatesPanel": {
-        "checkedToast": "Releasekanaal gecontroleerd.",
-        "updateQueuedToast": "Update ingepland. De updater start hem binnen een minuut.",
-        "updateAvailable": "{version} beschikbaar",
-        "upToDate": "Up-to-date",
-        "notChecked": "Nog niet gecontroleerd",
-        "title": "Harly-versie",
-        "description": "Updates worden geïnstalleerd door de updater die op je server draait. Harly maakt eerst een back-up, haalt daarna de nieuwe release op, migreert de database en herstart.",
-        "checkNow": "Nu controleren",
-        "running": "Draait",
-        "latestStable": "Laatste stabiele versie",
-        "unknown": "Onbekend",
-        "lastChecked": "Laatst gecontroleerd",
-        "never": "Nooit",
-        "checksDisabledTitle": "Updatecontroles zijn uitgeschakeld",
-        "checksDisabled": "Op deze installatie is HARLY_DISABLE_UPDATE_CHECK ingesteld, dus er wordt nooit contact gezocht met het releasekanaal. Voer <code>harly update</code> uit op de server om handmatig bij te werken.",
-        "checkErrorTitle": "Het releasekanaal is niet bereikbaar",
-        "checkError": "{error}. Harly probeert het zo dadelijk opnieuw.",
-        "versionAvailable": "Harly {version} is beschikbaar",
-        "versionAvailableMajor": "Harly {version} is beschikbaar (majorrelease)",
-        "readReleaseNotes": "Lees de releasenotities",
-        "updateNow": "Nu bijwerken",
-        "updaterOfflineTitle": "De updater op de server draait niet",
-        "updaterOffline": "{lastSeen, select, yes {Hij heeft zich voor het laatst gemeld op {when}.} other {Hij heeft zich nog nooit gemeld.}} Voer op de server <code>harly updater install-service</code> uit (of <code>harly updater run</code> in een terminal) om updates met één klik en automatische updates mogelijk te maken. Tot die tijd werk je bij met <code>harly update</code>.",
-        "recentUpdates": "Recente updates",
-        "automatic": "automatisch",
-        "manual": "handmatig",
-        "updaterLog": "Updaterlogboek",
-        "updateDialogTitle": "Harly bijwerken naar {version}?",
-        "latestVersionFallback": "de nieuwste versie",
-        "updateDialogDescription": "Harly is een paar minuten niet beschikbaar terwijl het opnieuw opstart. Iedereen die het gebruikt, ook kandidaten op sollicitatieformulieren, krijgt een foutmelding tot het weer beschikbaar is.",
-        "acknowledge": "Ik begrijp dat Harly kort niet beschikbaar is",
-        "backupStep": "Eerst wordt een back-up van de database en uploads gemaakt. Die wordt bewaard in de map <code>backups</code> op de server.",
-        "downloadStep": "De nieuwe release wordt gedownload en de database wordt gemigreerd.",
-        "rollbackStep": "Als de update na dat punt mislukt, zet de updater de back-up terug en start hij de vorige versie weer op.",
-        "activeTitle": "{status}: {from} → {to}",
-        "waitingForUpdater": "Wachten op de updater.",
-        "activeRequested": "{message} Aangevraagd {when}.",
-        "activeDowntime": "{message} Aangevraagd {when}. Harly is een paar minuten niet beschikbaar. Deze pagina maakt zelf weer verbinding.",
-        "cancelRequest": "Verzoek annuleren"
       }
     },
     "workspaces": {
@@ -12658,17 +12465,6 @@
         "start": "Starten"
       }
     },
-    "updates": {
-      "status": {
-        "pending": "Wachten op de updater",
-        "claimed": "Starten",
-        "running": "Bezig met updaten",
-        "succeeded": "Bijgewerkt",
-        "failed": "Mislukt",
-        "rolled_back": "Teruggezet",
-        "cancelled": "Geannuleerd"
-      }
-    },
     "storageValidation": {
       "resumeType": "Upload een cv in PDF-, DOC- of DOCX-formaat.",
       "resumeTooLarge": "Het cv mag niet groter zijn dan 10 MB.",
@@ -14360,25 +14156,6 @@
         "failed": "Er ging iets mis. Probeer het opnieuw."
       }
     },
-    "updates": {
-      "actions": {
-        "onlyOwners": "Alleen eigenaren van de werkruimte kunnen updates beheren.",
-        "somethingWrong": "Er ging iets mis.",
-        "checkFailed": "Updates controleren mislukt: {reason}",
-        "upToDate": "Harly is al up-to-date.",
-        "versionChanged": "Versie {version} is gepubliceerd terwijl deze pagina open stond. Bekijk hem en bevestig opnieuw.",
-        "updaterNotConnected": "De updater op de host is niet verbonden. Start hem met `harly updater run` en probeer het opnieuw.",
-        "alreadyInProgress": "Er loopt al een update.",
-        "alreadyPickedUp": "De updater heeft dit verzoek al opgepakt, dus het kan niet meer worden geannuleerd.",
-        "invalidSettings": "Deze instellingen zijn niet geldig.",
-        "window": {
-          "noDays": "Kies minstens één dag.",
-          "hours": "Uren moeten tussen 0 en 23 liggen.",
-          "sameHours": "Het venster heeft een starttijd nodig die anders is dan de eindtijd.",
-          "timezone": "Onbekende tijdzone."
-        }
-      }
-    },
     "people": {
       "username": {
         "tooShort": "De gebruikersnaam moet minstens {min} tekens lang zijn.",
@@ -14399,13 +14176,6 @@
         "nameRequired": "Geef je assistent een naam.",
         "nameTooLong": "Gebruik {max} tekens of minder.",
         "avatarUrlInvalid": "De avatar moet een geldige URL zijn."
-      }
-    },
-    "demo": {
-      "candidatePortal": {
-        "unavailable": "Het portaal bekijken als kandidaat kan alleen in je demowerkruimte.",
-        "seededOnly": "Alleen de voorbeeldkandidaten van de demo kunnen in het portaal worden bekeken.",
-        "portalOff": "Zet het kandidatenportaal aan in Instellingen om het als kandidaat te bekijken."
       }
     },
     "compliance": {
