@@ -1,12 +1,26 @@
 {
+  // Portal de vagas/people da Plomum — Harly em Cloudflare Workers (OpenNext).
+  // Base: apps/web/wrangler.jsonc do upstream v0.6.2, com nome, domínio e
+  // rotas da Plomum. SEM segredos: valores sensíveis entram via
+  // `wrangler secret put` (ver IMPLANTACAO-PEOPLE-PLOMUM.md).
+  //
+  // Uso: copiar para apps/web/wrangler.jsonc no fork plomum/portal_de_vagas
+  // (o build OpenNext espera a config ao lado de cloudflare/worker.js),
+  // ou apontar `wrangler deploy --config` para este arquivo a partir de
+  // apps/web ajustando os caminhos relativos (main/assets).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "harly-workers",
+  "name": "portal-de-vagas",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "harly-workers" }],
+  // Self-reference precisa apontar para o MESMO nome do Worker.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portal-de-vagas" }],
+  // Domínio principal. Custom domain cria o registro DNS e o certificado.
+  "routes": [{ "pattern": "people.plomum.com", "custom_domain": true }],
+  // Cron de 1 min semeia os Durable Objects de jobs (19 jobs do Harly).
   "triggers": { "crons": ["* * * * *"] },
+  // Cloudflare Images (conversão de imagens). Requer Images habilitado na conta.
   "images": { "binding": "HARLY_IMAGES" },
   "durable_objects": {
     "bindings": [
@@ -16,10 +30,21 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HarlyJob", "HarlyRealtime"] }],
   "minify": true,
+  // cpu_ms 300000 (5 min) exige Workers Paid. No plano gratuito o limite é
+  // 10 ms de CPU por requisição — inviável para o Harly. Ver relatório.
   "limits": { "cpu_ms": 300000 },
   "observability": { "enabled": true },
   "vars": {
     "STORAGE_PROVIDER": "s3",
-    "RATE_LIMIT_STORE": "database"
+    "RATE_LIMIT_STORE": "database",
+    "HARLY_URL": "https://people.plomum.com",
+    "HARLY_APP_NAME": "Plomum People",
+    "HARLY_ORG_NAME": "Plomum",
+    "EMAIL_FROM": "Plomum People <noreply@plomum.com>"
   }
+  // NÃO há binding Hyperdrive: o Harly usa locks de sessão e NOTIFY do
+  // PostgreSQL; pooler transacional (Hyperdrive) quebra esse comportamento
+  // (apps/docs/deployment/cloudflare.mdx). DATABASE_URL aponta direto para o
+  // endpoint direto/session pooler do Supabase ou Neon, com sslmode=verify-full.
+  // NÃO há binding R2: o storage usa a API S3 do R2 via variáveis S3_*.
 }

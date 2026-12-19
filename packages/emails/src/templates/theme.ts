@@ -19,21 +19,21 @@ import { pixelBasedPreset, type TailwindConfig } from "react-email";
 
 const colors = {
   // Surfaces
-  canvas: "#f5f5f4", // warm off-white canvas (--paper)
+  canvas: "#f5f6f8", // warm off-white canvas (--paper)
   bg: "#ffffff", // pure white card (--paper-raised)
-  "bg-2": "#efefed", // muted band surface (--kraft)
+  "bg-2": "#eceef1", // muted band surface (--kraft)
   // Ink
-  fg: "#171717", // near-black headings (--ink)
-  "fg-2": "#56564f", // mid grey body text (warmer, ≥4.5:1 on white)
-  "fg-3": "#8a8a83", // footer / meta (≥4.5:1 on paper)
-  "fg-inverted": "#fbfff9", // text on pine
-  stroke: "#ececea", // hairline border (--hairline)
+  fg: "#14171b", // near-black headings (--ink)
+  "fg-2": "#4a525d", // mid grey body text (warmer, ≥4.5:1 on white)
+  "fg-3": "#5e6875", // footer / meta (≥4.5:1 on paper)
+  "fg-inverted": "#ffffff", // text on pine
+  stroke: "#d9dde2", // hairline border (--hairline)
   // Evergreen accent
-  brand: "#3f6212", // pine (--pine)
-  "brand-strong": "#365314", // pressed/hover (--pine-strong)
-  sage: "#eaf6c8", // lime wash (--sage)
-  "sage-ink": "#44520f", // text on lime wash (--sage-ink)
-  rust: "#d6453a", // destructive / withdrawal (--rust)
+  brand: "#2f63ff", // pine (--pine)
+  "brand-strong": "#1a4bf0", // pressed/hover (--pine-strong)
+  sage: "#dce7ff", // lime wash (--sage)
+  "sage-ink": "#172f7a", // text on lime wash (--sage-ink)
+  rust: "#b91c1c", // destructive / withdrawal (--rust)
   clay: "#b45309", // warning (--clay)
 } as const;
 
@@ -48,7 +48,7 @@ export const harlyTailwindConfig: TailwindConfig = {
       // (Outlook Windows) degrade to a flat white card — acceptable.
       boxShadow: {
         "harly-card":
-          "0px 76px 21px 0px rgba(63,98,18,0), 0px 49px 19px 0px rgba(63,98,18,0.01), 0px 27px 16px 0px rgba(63,98,18,0.05), 0px 12px 12px 0px rgba(63,98,18,0.09), 0px 3px 7px 0px rgba(17,17,17,0.10)",
+          "0px 76px 21px 0px rgba(47,99,255,0), 0px 49px 19px 0px rgba(47,99,255,0.01), 0px 27px 16px 0px rgba(47,99,255,0.05), 0px 12px 12px 0px rgba(47,99,255,0.09), 0px 3px 7px 0px rgba(20,23,27,0.10)",
       },
       fontFamily: {
         sans: ["Arial", "Helvetica", "sans-serif"],

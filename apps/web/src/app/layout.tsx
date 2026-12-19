@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 
 import Script from "next/script";
@@ -15,18 +15,9 @@ import { themeBootstrapScript } from "@/lib/theme-bootstrap";
 
 import "./globals.css";
 
-// Instrument Sans is the UI family: one variable face (wght 400–700) covers
-// body, chrome labels and display. Self-hosted so the build never reaches
-// fonts.googleapis.com.
-const instrumentSans = localFont({
-  src: [
-    { path: "./fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2", weight: "400 700", style: "normal" },
-    { path: "./fonts/instrument-sans/instrument-sans-latin-wght-italic.woff2", weight: "400 700", style: "italic" },
-  ],
-  variable: "--font-instrument",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-});
+// Plomum (manual v2.1): Geist e a familia de interface e texto; Geist Mono
+// para numeros, dados e rotulos tecnicos. Pesos 400/500/600; 700 so em
+// numeros de destaque. Self-hosted pelo pacote geist, sem Google Fonts.
 
 export const dynamic = "force-dynamic";
 
@@ -35,21 +26,21 @@ export const dynamic = "force-dynamic";
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#161614" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f6f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#14171b" },
   ],
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(getHarlyPublicOrigin()),
-    title: "Harly",
+    title: "Plomum People",
     // No default description: one host serves the career site and the staff
     // app, so a product description here would become the search snippet of
     // any public page that does not set its own. Career pages describe the
     // hiring company (features/career-page/seo.ts); staff pages are noindex.
     icons: {
-      icon: "/favicon.svg",
+      icon: "/plomum/icon_dark.svg",
     },
     // iOS Safari otherwise rewrites phone numbers, dates and addresses into
     // links before hydration, which breaks it (seen on candidate pages).
@@ -67,7 +58,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${instrumentSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
       <head>

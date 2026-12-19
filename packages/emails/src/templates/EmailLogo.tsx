@@ -4,9 +4,9 @@ import { emailTranslator } from "../i18n";
 // Harly full wordmark served from the product CDN (raster PNG — Gmail and
 // Outlook won't render an inline SVG <img>, so the brand logo must be PNG).
 // Source asset is 1672×941; rendered at height 62 → width ≈ 110.
-const HARLY_LOGO_URL = "https://cdn.harly.dev/harly-full-logo-transparent-black.png";
-const HARLY_LOGO_WIDTH = 110;
-const HARLY_LOGO_HEIGHT = 62;
+const HARLY_LOGO_URL = "https://cdn.plomum.com/images/png/plomum_dark.png"; // assinatura oficial Plomum (fundo claro)
+const HARLY_LOGO_WIDTH = 145;
+const HARLY_LOGO_HEIGHT = 40;
 
 type EmailLogoProps = {
   /** Absolute URL to a raster (PNG/JPG/WebP) logo. SVG won't render in Gmail. */
@@ -44,7 +44,7 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
     return (
       <Img
         src={HARLY_LOGO_URL}
-        alt="Harly"
+        alt="Plomum"
         width={HARLY_LOGO_WIDTH}
         height={HARLY_LOGO_HEIGHT}
         style={{ display: "block" }}
@@ -59,9 +59,9 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
     <Text className="m-0 text-fg" style={{ margin: "0" }}>
       <span
         style={{
-          backgroundColor: "#3f6212",
+          backgroundColor: "#2f63ff",
           borderRadius: "7px",
-          color: "#eaf6c8",
+          color: "#ffffff",
           display: "inline-block",
           fontSize: "14px",
           fontWeight: 700,
@@ -76,7 +76,7 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
       </span>
       <span
         style={{
-          color: "#171717",
+          color: "#14171b",
           fontSize: "16px",
           fontWeight: 700,
           letterSpacing: "-0.02em",
@@ -102,7 +102,7 @@ export function poweredByHarlyInline(label = "Powered by") {
       <Link
         href="https://harly.dev"
         style={{
-          color: "#44520f",
+          color: "#2f63ff",
           fontWeight: 600,
           textDecoration: "underline",
         }}

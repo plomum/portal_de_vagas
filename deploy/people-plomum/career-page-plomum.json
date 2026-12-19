@@ -1,0 +1,101 @@
+{
+  "_uso": "Seed da página pública de carreiras do Plomum People (people.plomum.com). Aplicar no builder/workspaceSettings.careerPageConfig após o primeiro acesso. Voz Plomum v2.1: benefício primeiro, você, sem emojis, frases curtas, sentence case.",
+  "cta": {
+    "body": "Conte o que você gostaria de construir com a gente. Guardamos seu perfil para as próximas aberturas.",
+    "buttonText": "Fale conosco",
+    "color": null,
+    "enabled": true,
+    "title": "Não encontrou sua vaga?",
+    "url": "https://www.plomum.com"
+  },
+  "hero": {
+    "ctaButtonText": "Ver vagas abertas",
+    "eyebrow": "Plomum People",
+    "headline": "Construa com a Plomum",
+    "logoPosition": "left",
+    "showHeadline": true,
+    "showName": true,
+    "subhead": "Automação e inteligência artificial que sustentam empresas de saúde, indústria e setor público. Veja as vagas abertas e candidate-se em poucos minutos."
+  },
+  "intro": {
+    "body": "Somos uma startup de Belo Horizonte. Criamos agentes e automações integrados aos sistemas que as empresas já usam, com segurança, governança e resultado mensurável. Aqui, você aprende construindo, com acompanhamento de quem faz.",
+    "chips": [
+      {
+        "icon": "map-pin",
+        "label": "Belo Horizonte, MG"
+      },
+      {
+        "icon": "sparkles",
+        "label": "Inteligência que sustenta"
+      }
+    ]
+  },
+  "language": "pt-BR",
+  "positions": {
+    "filters": [
+      "department",
+      "location",
+      "type"
+    ],
+    "title": "Vagas abertas"
+  },
+  "process": {
+    "enabled": true,
+    "steps": [
+      {
+        "body": "Envie currículo e carta de apresentação pela vaga. Leva poucos minutos.",
+        "title": "Candidatura"
+      },
+      {
+        "body": "Lemos cada candidatura. Você recebe retorno por e-mail em cada etapa.",
+        "title": "Triagem"
+      },
+      {
+        "body": "Uma conversa direta sobre a vaga, sua experiência e o que você quer construir.",
+        "title": "Conversa"
+      },
+      {
+        "body": "Resposta clara, com o próximo passo. Para estágio, formalizamos com a sua instituição de ensino.",
+        "title": "Decisão"
+      }
+    ],
+    "title": "Como contratamos"
+  },
+  "seo": {
+    "description": "Vagas abertas na Plomum, startup de automacao e IA de Belo Horizonte. Candidate-se em poucos minutos e acompanhe cada etapa por e-mail.",
+    "faviconUrl": "/plomum/icon_dark.svg",
+    "indexable": true,
+    "socialImageUrl": null,
+    "title": "Carreiras · Plomum"
+  },
+  "template": "minimal",
+  "theme": {
+    "accent": "#2f63ff",
+    "background": "#ffffff",
+    "font": "sans",
+    "mode": "light",
+    "rounded": "soft"
+  },
+  "values": {
+    "enabled": true,
+    "items": [
+      {
+        "body": "Benefício antes da técnica. Se não ajuda a decidir ou agir, sai.",
+        "title": "Clareza primeiro"
+      },
+      {
+        "body": "Prometemos o que medimos. Número, prazo e resultado verificáveis.",
+        "title": "Sólido e honesto"
+      },
+      {
+        "body": "A IA sugere; você decide. Automação com governança, nunca no automatico.",
+        "title": "A pessoa decide"
+      },
+      {
+        "body": "Sustentabilidade, ética, inovação e bem-estar guiam o trabalho em equipe.",
+        "title": "Companheirismo"
+      }
+    ],
+    "title": "Como trabalhamos"
+  }
+}

@@ -294,7 +294,7 @@ export const CAREER_PRESETS: Record<
         body: copy.playfulCtaBody,
         buttonText: copy.getInTouch,
       },
-      theme: { mode: "light", background: "#FFF9E6", font: "sans", accent: "#f4c100", rounded: "soft" },
+      theme: { mode: "light", background: "#ffffff", font: "sans", accent: "#2f63ff", rounded: "soft" },
     };
   },
   ashby: (copy = ENGLISH_PRESET_COPY, language = defaultLocale) => {
@@ -350,7 +350,7 @@ export const CAREER_PRESETS: Record<
         buttonText: copy.getInTouch,
         url: "",
       },
-      theme: { mode: "light", background: "#f5f5f4", font: "sans", accent: null, rounded: "soft" },
+      theme: { mode: "light", background: "#f5f6f8", font: "sans", accent: "#2f63ff", rounded: "soft" },
     };
   },
 };

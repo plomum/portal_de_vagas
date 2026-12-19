@@ -16,10 +16,12 @@ export type AuthBranding = {
   tagline: string | null;
 };
 
+// Plomum People: sem workspace configurado, a marca e a da Plomum
+// (assinatura oficial para fundo claro, nunca redesenhada).
 const HARLY_FALLBACK: AuthBranding = {
-  name: "Harly",
-  logoUrl: null,
-  tagline: null,
+  name: "Plomum People",
+  logoUrl: "/plomum/plomum_dark.svg",
+  tagline: "Inteligência que sustenta.",
 };
 
 /**
@@ -49,8 +51,8 @@ export async function getAuthBranding(): Promise<AuthBranding> {
     if (!row) return HARLY_FALLBACK;
 
     return {
-      name: row.name?.trim() || "Harly",
-      logoUrl: row.sidebarLogoUrl?.trim() || row.logo?.trim() || null,
+      name: row.name?.trim() || "Plomum People",
+      logoUrl: row.sidebarLogoUrl?.trim() || row.logo?.trim() || "/plomum/plomum_dark.svg",
       tagline: row.tagline?.trim() || null,
     };
   } catch (error) {

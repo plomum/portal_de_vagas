@@ -13,6 +13,15 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ## [Unreleased]
 
+### Changed
+
+- Plomum People branding: Plomum design system v2.1 applied across the app, career pages, auth screens and emails (Azul Eletrico primary, Grafite surfaces, Geist/Geist Mono, pill buttons, 12px cards, official Plomum logo), with pt-BR as the default locale.
+- The Cloudflare Workers bundle no longer embeds the offline AI model snapshot or the es/de/fr/nl email catalogs (live catalog fetch and English fallback instead), bringing the upload under Cloudflare's 64 MiB limit.
+
+### Fixed
+
+- The Cloudflare Workers package no longer bundles every locale catalog into the Worker script: imports through the `@/i18n/catalogs` alias now use the asset-backed catalogs like the relative imports already did, bringing the upload back under Cloudflare's 64 MiB limit. All languages keep working on Workers.
+
 ## [0.6.2] - 2026-12-10
 
 This patch restores visual consistency across the recruiting dashboard and makes demo verification recoverable when it fails or stalls. Upgrading from 0.6.1 requires no new database migrations.

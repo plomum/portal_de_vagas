@@ -63,8 +63,8 @@ export function AuthBrandLockup({ branding }: { branding: AuthBranding }) {
         </>
       ) : (
         <Image
-          src="/harly-full-black.svg"
-          alt="Harly"
+          src="/plomum/plomum_dark.svg"
+          alt="Plomum"
           width={120}
           height={30}
           className="h-[30px] w-auto"

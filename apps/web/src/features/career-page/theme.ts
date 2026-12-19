@@ -5,7 +5,7 @@ import { isLightColor, MODE_BG, type CareerPageConfig } from "./config";
 
 /** App-aligned dark canvas (DESIGN.md `--warm-paper` in dark). The stored
  *  default dark background is the legacy near-black, which we map to this. */
-const DARK_CANVAS = "#161614";
+const DARK_CANVAS = "#14171b"; // Grafite Plomum
 const LEGACY_DARK_CANVAS = MODE_BG.dark.toLowerCase();
 
 /**
@@ -54,7 +54,7 @@ export function effectiveRounded(config: CareerPageConfig): "soft" | "sharp" {
 function radiusVars(config: CareerPageConfig): { card: string; inner: string; btn: string } {
   if (config.template === "playful") return { card: "24px", inner: "12px", btn: "12px" };
   if (effectiveRounded(config) === "sharp") return { card: "0px", inner: "0px", btn: "0px" };
-  return { card: "16px", inner: "12px", btn: "10px" };
+  return { card: "12px", inner: "8px", btn: "9999px" }; // manual: card 12, campo 8, botao pill
 }
 
 /**
@@ -62,7 +62,7 @@ function radiusVars(config: CareerPageConfig): { card: string; inner: string; bt
  * the handful of values every template and block needs, with contrast checked.
  */
 export function careerTheme(config: CareerPageConfig, brandColor: string): CareerTheme {
-  const accent = normalizeHex(config.theme.accent ?? brandColor, "#18181b");
+  const accent = normalizeHex(config.theme.accent ?? brandColor, "#2f63ff");
   const canvas = resolveCanvas(config);
   const isDark = config.theme.mode === "dark";
   const sharp = effectiveRounded(config) === "sharp";

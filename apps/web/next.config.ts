@@ -115,13 +115,29 @@ const nextConfig: NextConfig = {
           /code-highlight-client$/,
           path.join(process.cwd(), "cloudflare/shiki-server.ts"),
         ));
+        // Both spellings: relative imports inside src/i18n and the "@/"
+        // alias used elsewhere. Missing the alias bundled every locale
+        // catalog into the Worker script instead of serving them as assets.
         config.plugins.push(new webpack.NormalModuleReplacementPlugin(
-          /^\.\/catalogs$/,
+          /^(?:\.\/catalogs|@\/i18n\/catalogs)$/,
           path.join(process.cwd(), "src/i18n/catalogs-workers.ts"),
         ));
         config.plugins.push(new webpack.NormalModuleReplacementPlugin(
           /(?:image-processor-node|unicode-font-node)$/,
           path.join(process.cwd(), "src/lib/image-processor-workers.ts"),
+        ));
+        // Plomum People bundle prune (Worker 64 MiB limit): the AI model
+        // snapshot (755 KiB) is only an offline fallback; Workers fetch the
+        // live catalog from models.dev, so ship an empty snapshot stub.
+        config.plugins.push(new webpack.NormalModuleReplacementPlugin(
+          /models-snapshot\.json$/,
+          path.join(process.cwd(), "cloudflare/models-snapshot-stub.json"),
+        ));
+        // Email catalogs: portal operates in pt-BR + en; other locales fall
+        // back to English instead of bundling four extra catalogs.
+        config.plugins.push(new webpack.NormalModuleReplacementPlugin(
+          /packages\/emails\/messages\/(?:es|de|fr|nl-NL)\.json$/,
+          path.join(process.cwd(), "../../packages/emails/messages/en.json"),
         ));
       }
       return config;
