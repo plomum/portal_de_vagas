@@ -77,7 +77,11 @@
     "EMAIL_FROM": "Plomum People <noreply@plomum.com>",
     // Vars públicas (não-segredo) declaradas aqui para o deploy não apagar
     // as que foram criadas no dashboard. Segredos ficam via secret put.
-    "HARLY_INITIAL_ADMIN_EMAIL": "pedro.rosemberg@plomum.com",
+    // Staff SOMENTE via Cloudflare Access (Google METADAX, @plomum.com /
+    // @plomum.com.br): sem login/senha do app. CF_ACCESS_TEAM_DOMAIN e
+    // CF_ACCESS_AUD entram via `wrangler secret put` (ou vars aqui, quando
+    // conhecidos) — sem eles o staff falha fechado (503), nunca cai p/ /login.
+    "CF_ACCESS_REQUIRED": "true",
     "S3_BUCKET": "people-plomum-files",
     "S3_ENDPOINT": "https://0f0701dff973e70115d89abf55ed224d.r2.cloudflarestorage.com",
     "S3_REGION": "auto"
