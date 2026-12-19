@@ -494,7 +494,9 @@ export async function submitApplicationAction(
     // a first application, so the form cannot be used to test who has applied.
     const indistinguishable =
       !result.ok &&
-      (result.code === "alreadyApplied" || result.code === "duplicateApplication");
+      (result.code === "alreadyApplied" ||
+        result.code === "duplicateApplication" ||
+        result.code === "candidateBeingCreated");
     if (!result.ok && !indistinguishable) {
       return {
         status: "error",

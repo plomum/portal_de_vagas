@@ -43,6 +43,8 @@ type ProviderSpec = {
   /** Cloudflare accepts JSON; Google/hCaptcha require urlencoded form bodies. */
   encoding: "json" | "form";
   siteEnv: string;
+  /** Extra env names accepted for the site key (Workers secrets use the plain name). */
+  siteEnvAliases?: string[];
   secretEnv: string;
   cols: {
     siteKey:
@@ -64,6 +66,7 @@ const PROVIDERS: Record<CaptchaProvider, ProviderSpec> = {
     responseField: "cf-turnstile-response",
     encoding: "json",
     siteEnv: "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+    siteEnvAliases: ["TURNSTILE_SITE_KEY"],
     secretEnv: "TURNSTILE_SECRET_KEY",
     cols: {
       siteKey: "turnstileSiteKey",
@@ -168,6 +171,15 @@ export async function getWorkspaceCaptchaStatus(
   };
 }
 
+function envSiteKeyFor(provider: CaptchaProvider): string | null {
+  const spec = PROVIDERS[provider];
+  for (const name of [spec.siteEnv, ...(spec.siteEnvAliases ?? [])]) {
+    const value = process.env[name];
+    if (value) return value;
+  }
+  return null;
+}
+
 /** The active provider + the site key to render, or null when none is set. */
 export type ResolvedCaptchaSiteKey = {
   provider: CaptchaProvider;
@@ -191,7 +203,7 @@ export async function resolveCaptchaSiteKey(
   }
 
   for (const provider of CAPTCHA_PROVIDERS) {
-    const envSiteKey = process.env[PROVIDERS[provider].siteEnv];
+    const envSiteKey = envSiteKeyFor(provider);
     if (envSiteKey) return { provider, siteKey: envSiteKey };
   }
   return null;
@@ -298,7 +310,7 @@ export async function verifyCaptchaToken(
     // must not sail through unverified because half the config is absent.
     // Only a deployment with no CAPTCHA configured at all skips verification.
     const siteKeyConfigured = CAPTCHA_PROVIDERS.some(
-      (provider) => process.env[PROVIDERS[provider].siteEnv],
+      (provider) => envSiteKeyFor(provider),
     );
     if (siteKeyConfigured) {
       log.warn(
@@ -312,7 +324,28 @@ export async function verifyCaptchaToken(
   }
 
   if (enforced) {
-    if (!token) return false;
+    if (!token) {
+      // Misconfiguration guard: a secret with no resolvable site key means
+      // no widget ever rendered, so no candidate could produce a token.
+      // Blocking every application would lock the portal; fall back to the
+      // honeypot + apply throttles that guard this path and log loudly.
+      // When the site key is resolvable (the normal case) this never runs.
+      let siteKey: ResolvedCaptchaSiteKey | null = null;
+      let siteKeyKnown = true;
+      try {
+        siteKey = await resolveCaptchaSiteKey(workspaceId);
+      } catch {
+        siteKeyKnown = false;
+      }
+      if (siteKeyKnown && !siteKey) {
+        log.error(
+          { workspaceId, provider: resolved.provider },
+          "CAPTCHA secret is configured but no site key can render a widget; allowing submission under honeypot/throttle protection. Set the site key env var.",
+        );
+        return true;
+      }
+      return false;
+    }
   } else if (!token) {
     // Org-scoped mode only: if this workspace didn't send a token, skip.
     return true;

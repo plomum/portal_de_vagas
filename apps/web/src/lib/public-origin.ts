@@ -78,6 +78,12 @@ export function getHarlyPublicOrigin(): string {
     throw new Error("HARLY_URL must use HTTPS in production.");
   }
 
+  // Canonical host is people.plomum.com. A legacy .com.br value in the
+  // panel/env must never canonicalize or redirect the portal to a host
+  // without DNS.
+  if (url.hostname === "people.plomum.com.br" || url.hostname.endsWith(".plomum.com.br")) {
+    return "https://people.plomum.com";
+  }
   return url.origin;
 }
 

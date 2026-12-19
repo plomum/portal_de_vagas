@@ -242,7 +242,7 @@ describe("POST /api/public/v1/jobs/[slug]/applications", () => {
     ["resumeRequired", 422],
     ["consentRequired", 422],
     ["notAccepting", 409],
-    ["candidateBeingCreated", 409],
+    ["candidateBeingCreated", 201],
   ])("maps %s to HTTP %i", async (code, status) => {
     mocks.createPublicApplication.mockResolvedValue({ ok: false, code, message: code });
 

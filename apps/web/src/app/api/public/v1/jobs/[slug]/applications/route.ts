@@ -31,7 +31,7 @@ type Context = { params: Promise<{ slug: string }> };
  * answering "you already applied" would tell anyone which email addresses have.
  */
 function failureToApiError(
-  code: Exclude<PublicApplicationFailureCode, "alreadyApplied" | "duplicateApplication">,
+  code: Exclude<PublicApplicationFailureCode, "alreadyApplied" | "duplicateApplication" | "candidateBeingCreated">,
   message: string,
 ): ApiError {
   switch (code) {
@@ -41,7 +41,6 @@ function failureToApiError(
     case "resumeInvalid":
     case "consentRequired":
       return ApiError.unprocessable(message);
-    case "candidateBeingCreated":
     case "notAccepting":
       return ApiError.conflict(message);
   }
@@ -177,7 +176,11 @@ export const POST = withApi(
       },
     );
     if (!result.ok) {
-      if (result.code === "alreadyApplied" || result.code === "duplicateApplication") {
+      if (
+        result.code === "alreadyApplied" ||
+        result.code === "duplicateApplication" ||
+        result.code === "candidateBeingCreated"
+      ) {
         // Indistinguishable from a first application.
         return apiOk(
           { received: true, message: "Application received." },

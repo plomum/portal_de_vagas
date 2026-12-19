@@ -31,7 +31,7 @@ import { normalizeEmailLocale, type EmailLocale } from "@harly/config/email-loca
 import { isJobOpenForApplications } from "@/features/jobs/visibility";
 import { normalizeJobApplicationConfig } from "@/features/jobs/config";
 import { lockApplicationPipelineOrder } from "@/features/applications/pipeline-order";
-import { resolveEntryStage } from "@/features/pipeline/stage-resolver";
+import { ensureStageOfKind, resolveEntryStage } from "@/features/pipeline/stage-resolver";
 import {
   verifyResumeUpload,
   type VerifiedResumeUpload,
@@ -298,7 +298,16 @@ export async function createApplication(
     if (conflict) return { ok: false, code: conflict };
     throw error;
   }
-  if (outcome.ok) await outcome.effects.run();
+  if (outcome.ok) {
+    // The application is committed. A follow-up failure (email, webhook,
+    // realtime) must never crash the submission or make a retry look like a
+    // duplicate conflict.
+    try {
+      await outcome.effects.run();
+    } catch (error) {
+      log.error({ error }, "application created but follow-up effects failed");
+    }
+  }
   return outcome;
 }
 
@@ -420,8 +429,12 @@ export async function createApplicationInTx(
     .limit(1);
   if (duplicate) return { ok: false, code: "alreadyApplied" };
 
-  const firstStage = await resolveEntryStage(tx, { workspaceId, jobId: job.id });
-  if (!firstStage) return { ok: false, code: "notAccepting" };
+  // A published job with no open stage (pipeline never seeded or every stage
+  // archived) must not 409 the candidate: create the default entry stage in
+  // this transaction, the same way terminal stages are ensured on moves.
+  const firstStage =
+    (await resolveEntryStage(tx, { workspaceId, jobId: job.id })) ??
+    (await ensureStageOfKind(tx, { workspaceId, jobId: job.id, kind: "applied" }));
 
   await lockApplicationPipelineOrder(tx, workspaceId, firstStage.id);
   const [nextOrder] = await tx

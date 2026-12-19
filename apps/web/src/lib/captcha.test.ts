@@ -4,7 +4,16 @@ const m = vi.hoisted(() => ({ warn: vi.fn() }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("drizzle-orm", () => ({ eq: vi.fn() }));
-vi.mock("@harly/db", () => ({ db: {}, workspaceSettings: {} }));
+vi.mock("@harly/db", () => ({
+  db: {
+    select: () => ({
+      from: () => ({ where: () => ({ limit: async () => [] }) }),
+    }),
+  },
+  workspaceSettings: {
+    organizationId: "organizationId",
+  },
+}));
 vi.mock("@/lib/crypto", () => ({
   decryptSecret: vi.fn(),
   isEncryptionConfigured: () => false,
@@ -13,7 +22,7 @@ vi.mock("@/lib/logger", () => ({
   createLogger: () => ({ warn: m.warn, error: vi.fn(), info: vi.fn() }),
 }));
 
-import { verifyCaptchaToken } from "./captcha";
+import { resolveCaptchaSiteKey, verifyCaptchaToken } from "./captcha";
 
 const fetchMock = vi.fn();
 
@@ -54,7 +63,8 @@ describe("verifyCaptchaToken", () => {
     expect(await verifyCaptchaToken("tok", "ws1")).toBe(false);
   });
 
-  it("requires a token when enforced", async () => {
+  it("requires a token when enforced and a widget can render", async () => {
+    vi.stubEnv("TURNSTILE_SITE_KEY", "site-key-for-tests");
     expect(await verifyCaptchaToken(null, "ws1")).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -65,6 +75,24 @@ describe("verifyCaptchaToken", () => {
     vi.stubEnv("HCAPTCHA_SECRET_KEY", "");
     vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "site-key-for-tests");
     expect(await verifyCaptchaToken("tok", "ws1")).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("resolves the Turnstile site key from the plain Workers env name", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "");
+    vi.stubEnv("TURNSTILE_SITE_KEY", "site-key-for-tests");
+    await expect(resolveCaptchaSiteKey("ws1")).resolves.toEqual({
+      provider: "turnstile",
+      siteKey: "site-key-for-tests",
+    });
+    expect(await verifyCaptchaToken(null, "ws1")).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does not lock candidates out when a secret exists but no widget can render", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "");
+    vi.stubEnv("TURNSTILE_SITE_KEY", "");
+    expect(await verifyCaptchaToken(null, "ws1")).toBe(true);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Turnstile } from "@marsidev/react-turnstile";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -31,11 +32,26 @@ export function CaptchaWidget({
    */
   resetKey?: number;
 }) {
+  const [turnstileToken, setTurnstileToken] = useState("");
   if (!provider || !siteKey) return null;
 
   switch (provider) {
     case "turnstile":
-      return <Turnstile key={resetKey} siteKey={siteKey} />;
+      // Always-visible widget, and the token is mirrored into our own hidden
+      // field so the manually-built FormData on submit always carries it.
+      return (
+        <>
+          <Turnstile
+            key={resetKey}
+            siteKey={siteKey}
+            options={{ appearance: "always", size: "flexible", theme: "auto" }}
+            onSuccess={setTurnstileToken}
+            onExpire={() => setTurnstileToken("")}
+            onError={() => setTurnstileToken("")}
+          />
+          <input type="hidden" name="cf-turnstile-response" value={turnstileToken} />
+        </>
+      );
     case "recaptcha":
       return <ReCAPTCHA key={resetKey} sitekey={siteKey} />;
     case "hcaptcha":

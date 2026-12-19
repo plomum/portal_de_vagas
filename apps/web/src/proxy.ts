@@ -58,7 +58,11 @@ function publicRedirectUrl(request: NextRequest, pathname: string): URL {
     process.env.HARLY_URL ??
     process.env.NEXT_PUBLIC_APP_URL ??
     process.env.BETTER_AUTH_URL;
-  return new URL(pathname, configuredOrigin ?? request.nextUrl.origin);
+  const origin =
+    configuredOrigin && new URL(configuredOrigin).hostname.endsWith(".plomum.com.br")
+      ? "https://people.plomum.com"
+      : (configuredOrigin ?? request.nextUrl.origin);
+  return new URL(pathname, origin);
 }
 
 /**
@@ -320,6 +324,15 @@ export async function proxy(request: NextRequest) {
 
 async function route(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
+
+  // Canonical host: people.plomum.com only. Any .plomum.com.br alias that
+  // reaches the Worker moves to the canonical host; the canonical host
+  // itself is never redirected away.
+  if (request.nextUrl.hostname.endsWith(".plomum.com.br")) {
+    const canonical = new URL(pathname, "https://people.plomum.com");
+    canonical.search = request.nextUrl.search;
+    return NextResponse.redirect(canonical, { status: 301 });
+  }
 
   // ── Candidate portal protected routes (cookie-only, no DB) ──────────────
   if (isPortalProtected(pathname)) {
