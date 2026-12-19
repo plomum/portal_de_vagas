@@ -4,9 +4,8 @@ import {
   createResumeStorageKey,
   resumeUploadRequestSchema,
 } from "@/lib/storage-validation";
-import { storage, storageProvider } from "@/lib/storage";
 import { privateResumeFileUrl } from "@/lib/resume/storage-key";
-import { appendStorageUploadIntent, createStorageUploadIntent } from "@/lib/storage-upload-intent";
+import { createStorageUploadIntent, workerStorageUploadUrl } from "@/lib/storage-upload-intent";
 import { toHarlyPublicUrl } from "@/lib/public-origin";
 import { resolvePublicWorkspace } from "@/server/api/public";
 import { readJsonBody } from "@/server/api/body";
@@ -37,14 +36,12 @@ export const POST = withApi(async (request) => {
   }
 
   const key = createResumeStorageKey(workspace.workspaceId, parsed.data.filename);
-  const result = await storage.getPresignedUploadUrl({
-    key,
-    contentType: parsed.data.contentType,
-    contentLength: parsed.data.contentLength,
-  });
-
   const intent = createStorageUploadIntent({ workspaceId: workspace.workspaceId, key, contentType: parsed.data.contentType, contentLength: parsed.data.contentLength, expiresAt: Date.now() + 10 * 60_000 });
-  return apiOk({ ...result, fileUrl: toHarlyPublicUrl(privateResumeFileUrl(key)), uploadUrl: storageProvider === "local" ? toHarlyPublicUrl(appendStorageUploadIntent(result.uploadUrl, intent)) : result.uploadUrl, key }, { cors: true });
+  // Upload through this Worker (same origin as the apply form; absolute on
+  // the public origin for the cross-origin embed, whose PUT the upload
+  // route answers with CORS). A direct presigned R2 PUT dies in the browser
+  // on bucket CORS ("Failed to fetch") — the private bucket has none.
+  return apiOk({ fileUrl: toHarlyPublicUrl(privateResumeFileUrl(key)), uploadUrl: toHarlyPublicUrl(workerStorageUploadUrl(key, intent)), key }, { cors: true });
 }, { cors: true });
 
 export function OPTIONS() {

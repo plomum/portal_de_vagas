@@ -29,6 +29,13 @@ import {
   validateApplicationQuestionAnswers,
 } from "@/lib/validations/applications";
 import { getPublicJobApplicationContext } from "@/features/applications/data";
+import {
+  isFieldEnabled,
+  isFieldRequired,
+  normalizeResumeFileFormats,
+  resumeFilenameMatchesFormats,
+  resumeFormatsLabel,
+} from "@/features/jobs/config";
 import { storage } from "@/lib/storage";
 import { extractResumeText } from "@/lib/resume/extract-text";
 import {
@@ -380,9 +387,43 @@ export async function submitApplicationAction(
       return undefined;
     })(),
   };
-  // Plomum People requirements, enforced server-side too.
-  if (!/linkedin\.com\//i.test(String(values.linkedinUrl ?? "")) || !String(values.coverLetter ?? "").includes("(PDF):") || !/\.pdf$/i.test(String(values.resumeFileName ?? ""))) {
-    return { status: "error", message: "Envie currículo em PDF, link do LinkedIn e carta de apresentação em PDF." };
+  // Requirements come from the job's application-form settings (admin),
+  // enforced server-side too: résumé required + accepted formats (default
+  // PDF/DOC/DOCX), LinkedIn when required, cover-letter PDF when required.
+  const applicationConfig = jobContext.applicationConfig;
+  const sections = applicationConfig.sections;
+  const resumeFormats = normalizeResumeFileFormats(
+    applicationConfig.resumeFormats,
+  );
+  const resumeFileName = String(values.resumeFileName ?? "");
+  if (
+    (!sections || isFieldEnabled(sections.profile.resume)) &&
+    resumeFileName &&
+    !resumeFilenameMatchesFormats(resumeFileName, resumeFormats)
+  ) {
+    return {
+      status: "error",
+      message: `Envie o currículo em ${resumeFormatsLabel(resumeFormats)}.`,
+    };
+  }
+  if (
+    applicationConfig.profileLinks?.linkedin.required &&
+    !/linkedin\.com\//i.test(String(values.linkedinUrl ?? ""))
+  ) {
+    return {
+      status: "error",
+      message: "Informe o link do seu perfil no LinkedIn.",
+    };
+  }
+  if (
+    sections &&
+    isFieldRequired(sections.details.coverLetter) &&
+    !String(values.coverLetter ?? "").includes("(PDF):")
+  ) {
+    return {
+      status: "error",
+      message: "Envie a carta de apresentação em PDF.",
+    };
   }
 
   const parsed = applicationFormSchema.safeParse(values);

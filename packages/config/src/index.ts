@@ -310,10 +310,21 @@ export function loadHarlyConfig(
       `[Harly] ${deprecatedUrlVariables.join(", ")} is deprecated for the public origin; set HARLY_URL instead.`,
     );
   }
+  // Canonical host is people.plomum.com only. A legacy plomum.com.br value
+  // (bare domain or any subdomain, e.g. people/vagas/pessoas) left in the
+  // panel/env must never become the auth/public origin: that host has no
+  // DNS for this portal and home/jobs would redirect into the void.
+  // Staff email domains (@plomum.com.br) are unaffected.
+  const resolved = new URL(resolvedUrl);
+  const canonicalUrl =
+    resolved.hostname === "plomum.com.br" ||
+    resolved.hostname.endsWith(".plomum.com.br")
+      ? "https://people.plomum.com"
+      : resolvedUrl.replace(/\/$/, "");
   return {
     ...parsed,
-    HARLY_URL: resolvedUrl.replace(/\/$/, ""),
-    publicUrl: new URL(resolvedUrl),
+    HARLY_URL: canonicalUrl,
+    publicUrl: new URL(canonicalUrl),
     deprecatedUrlVariables,
   };
 }

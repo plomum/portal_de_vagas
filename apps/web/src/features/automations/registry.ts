@@ -697,8 +697,8 @@ const stageKindSchema = z.enum([
 
 /**
  * How an application is sent to a rejected stage or rejected by status. Both
- * default to reason "other"; `sendEmail` defaults differ by action (see each
- * handler) and are documented in the automation docs.
+ * default to reason "other" and to emailing the candidate (`sendEmail`
+ * omitted means the rejection email goes out).
  */
 const rejectionConfigShape = {
   /** Reason code from the workspace's rejection reasons. Default: "other". */

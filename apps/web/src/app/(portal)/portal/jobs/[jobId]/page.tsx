@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { eq, and, inArray, isNull } from "drizzle-orm";
 import type { Route } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { localizeApplicationConfig, localizePublicJob } from "@/features/career-page/localize";
+import { storedEnglishTranslation } from "@/features/jobs/translation";
 import { enumLabels } from "@/lib/enum-labels";
 
 import {
@@ -69,7 +71,7 @@ export default async function JobDetailPage({ params }: PageProps) {
   const session = await resolvePortalSession(token);
   if (!session) redirect("/portal/login" as Route);
 
-  const [job] = await db
+  const [rawJob] = await db
     .select({
       id: jobs.id,
       applicationConfig: jobs.applicationConfig,
@@ -83,6 +85,13 @@ export default async function JobDetailPage({ params }: PageProps) {
       salaryMax: jobs.salaryMax,
       currency: jobs.currency,
       salaryPeriod: jobs.salaryPeriod,
+      requirements: jobs.requirements,
+      benefits: jobs.benefits,
+      contentSections: jobs.contentSections,
+      experienceLevel: jobs.experienceLevel,
+      sector: jobs.sector,
+      education: jobs.education,
+      translations: jobs.translations,
     })
     .from(jobs)
     .where(
@@ -94,7 +103,9 @@ export default async function JobDetailPage({ params }: PageProps) {
     )
     .limit(1);
 
-  if (!job) redirect("/portal/jobs" as Route);
+  if (!rawJob) redirect("/portal/jobs" as Route);
+  const locale = await getLocale();
+  const job = await localizePublicJob(rawJob, locale, "pt-BR");
 
   // The same privacy text the hosted form shows and records.
   const [legal] = await db
@@ -127,7 +138,7 @@ export default async function JobDetailPage({ params }: PageProps) {
     )
     .limit(1);
 
-  const questions = normalizeJobApplicationConfig(job.applicationConfig).questions.map(
+  const questions = (await localizeApplicationConfig(normalizeJobApplicationConfig(rawJob.applicationConfig), locale, "pt-BR", storedEnglishTranslation(rawJob.translations)?.questions)).questions.map(
     (question) => ({
       id: question.id,
       key: question.id,

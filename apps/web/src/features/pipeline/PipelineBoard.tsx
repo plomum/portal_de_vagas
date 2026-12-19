@@ -586,8 +586,8 @@ export function PipelineBoard({
       return;
     }
 
-    // Quiet unless the recruiter opts in; a stage that suggests an email
-    // (forward move for anyone selected) asks first.
+    // A stage that suggests an email (forward move for anyone selected)
+    // asks first, with the email on by default.
     const offersEmail = selectedApplications.some((application) =>
       stageMoveOffersEmail({
         fromOrder: stages.find((stage) => stage.id === application.currentStageId)?.order ?? null,

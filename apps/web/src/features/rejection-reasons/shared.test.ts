@@ -38,10 +38,10 @@ describe("default catalog", () => {
 });
 
 describe("rejectionDecisionSchema", () => {
-  it("requires a reason code and an explicit email choice", () => {
+  it("requires a reason code; the rejection email is on by default", () => {
     expect(rejectionDecisionSchema.safeParse({ sendEmail: true }).success).toBe(false);
     expect(rejectionDecisionSchema.safeParse({ reasonCode: "", sendEmail: true }).success).toBe(false);
-    expect(rejectionDecisionSchema.safeParse({ reasonCode: "other" }).success).toBe(false);
+    expect(rejectionDecisionSchema.parse({ reasonCode: "other" }).sendEmail).toBe(true);
     expect(
       rejectionDecisionSchema.safeParse({ reasonCode: "other", sendEmail: false }).success,
     ).toBe(true);

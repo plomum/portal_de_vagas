@@ -8,6 +8,7 @@ const PAGE_DESCRIPTION_KEYS: Record<string, string> = {
   "privacy-policy": "privacyPolicy",
   "terms-of-service": "termsOfService",
   "cookie-policy": "cookiePolicy",
+  "security-policy": "securityPolicy",
   "candidate-notice": "candidateNotice",
   "ai-transparency-notice": "aiTransparencyNotice",
 };

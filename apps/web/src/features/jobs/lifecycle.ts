@@ -28,6 +28,7 @@ import {
   type JobTrashImpact,
 } from "./lifecycle-constants";
 import { serializeJob } from "./serialize";
+import { ensureJobEnglishTranslation } from "./translation";
 import { getPublishBlockers, type JobStatus } from "./validation";
 
 /**
@@ -328,6 +329,12 @@ export async function changeJobStatus(
   const result = await db.transaction((tx) => applyJobStatusChange(tx, input));
   if (!result.ok) return result;
   if (result.effects) await result.effects.publish();
+  // Publishing stores the English translation (Workers AI, best-effort):
+  // the English portal then reads from the database, never translating on
+  // the read path. Failure leaves the pt-BR fallback in place.
+  if (result.job.status === "open") {
+    await ensureJobEnglishTranslation(result.job);
+  }
   return {
     ok: true,
     job: result.job,

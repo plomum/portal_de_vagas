@@ -16,8 +16,14 @@ describe("public provider origin", () => {
 
   it("canonicalizes legacy .plomum.com.br origins to people.plomum.com", () => {
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("HARLY_URL", "https://people.plomum.com.br");
-    expect(getHarlyPublicOrigin()).toBe("https://people.plomum.com");
+    for (const url of [
+      "https://people.plomum.com.br",
+      "https://vagas.plomum.com.br",
+      "https://plomum.com.br",
+    ]) {
+      vi.stubEnv("HARLY_URL", url);
+      expect(getHarlyPublicOrigin(), url).toBe("https://people.plomum.com");
+    }
   });
 
   it("rejects insecure production origins", () => {

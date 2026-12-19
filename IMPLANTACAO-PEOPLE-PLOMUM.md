@@ -1,8 +1,9 @@
 # Implantação people.plomum.com — Harly em Cloudflare Workers + PostgreSQL gratuito
 
 Data: 2026-12-19 · Código: Harly v0.6.2 (clone local = fork `plomum/portal_de_vagas`)
-Decisão de Pedro: Cloudflare Workers + Postgres gratuito. Domínio principal **people.plomum.com**;
-secundários **vagas.plomum.com.br** e **pessoas.plomum.com.br** redirecionando (301) para o principal.
+Decisão de Pedro: Cloudflare Workers + Postgres gratuito. Domínio único do Worker:
+**people.plomum.com**. `plomum.com.br` NÃO é domínio do Worker (sem rotas, sem redirect
+worker); `@plomum.com.br` segue válido apenas como domínio de e-mail da equipe no Access.
 Escopo desta preparação: nenhum deploy feito, nenhuma conta criada, nenhum segredo exposto.
 
 ## ⚠️ Correção de rota importante: Hyperdrive NÃO entra
@@ -45,8 +46,6 @@ Em `deploy/people-plomum/`:
 | Arquivo | O quê |
 |---|---|
 | `wrangler.jsonc` | Config do Worker `people-plomum`: main `cloudflare/worker.js`, assets `.open-next/assets`, self-reference, custom domain `people.plomum.com`, cron `* * * * *`, Images, Durable Objects + migration v1, vars públicas (HARLY_URL, app/org name, EMAIL_FROM). Copiar para `apps/web/wrangler.jsonc` no fork antes do deploy. |
-| `redirect-worker.js` | Worker mínimo: 301 de vagas/pessoas.plomum.com.br preservando caminho e query. |
-| `wrangler.redirect.jsonc` | Config do Worker `people-plomum-redirect` com os dois custom domains. Alternativa: Redirect Rules/Bulk Redirects no painel, sem Worker. |
 
 ## Variáveis e segredos do Worker
 
@@ -102,8 +101,9 @@ anti-bot no formulário público), OAuth Google/Microsoft/GitHub/LinkedIn.
    ambiente do processo): `pnpm --filter web migrate:workers`.
 8. **Deploy**: `pnpm --filter web deploy:workers` (roda o check de pacote e
    `wrangler deploy`). Custom domain `people.plomum.com` cria DNS + certificado.
-9. **Redirects**: `wrangler deploy --config deploy/people-plomum/wrangler.redirect.jsonc`
-   ou Redirect Rules no painel para vagas/pessoas.plomum.com.br → people.plomum.com.
+9. **Sem redirects .com.br**: nenhum Worker/rota em `plomum.com.br`. Se um valor
+   legado `.com.br` aparecer em `HARLY_URL`/aliases, o app canoniza para
+   `https://people.plomum.com` (proxy, public-origin e `@harly/config`).
 10. **Primeiro acesso**: `GET /api/health/ready` verde → `/setup` reivindicar o
     owner com `HARLY_SETUP_SECRET` → login do admin → workspace Plomum com marca.
 11. **Validação ponta a ponta**: publicar vaga de teste, candidatura sintética com

@@ -32,15 +32,15 @@ vi.mock("@/lib/storage-validation", () => ({
   resumeUploadRequestSchema: { safeParse: vi.fn() },
 }));
 vi.mock("@/lib/storage", () => ({
-  storageProvider: "local",
+  storageProvider: "s3",
   storage: { getPresignedUploadUrl: mocks.getPresignedUploadUrl },
 }));
 vi.mock("@/lib/resume/storage-key", () => ({
   privateResumeFileUrl: vi.fn(),
 }));
 vi.mock("@/lib/storage-upload-intent", () => ({
-  appendStorageUploadIntent: vi.fn(),
   createStorageUploadIntent: vi.fn(),
+  workerStorageUploadUrl: vi.fn(),
 }));
 
 import { ApiError } from "@harly/api";
@@ -77,9 +77,11 @@ describe("POST /api/public/v1/resume/presign", () => {
 
   it("uses the configured public origin instead of the proxy request origin", async () => {
     mocks.resolvePublicWorkspace.mockResolvedValue({ workspaceId: "workspace-1" });
+    // Even on S3/R2 the browser must upload through the Worker: a direct
+    // presigned bucket PUT dies on bucket CORS ("Failed to fetch").
     mocks.getPresignedUploadUrl.mockResolvedValue({
-      uploadUrl: "/api/storage/upload?key=workspaces%2Fworkspace-1%2Fresumes%2Fresume.pdf",
-      fileUrl: "/uploads/workspaces/workspace-1/resumes/resume.pdf",
+      uploadUrl: "https://bucket.example.test/direct-put",
+      fileUrl: "https://bucket.example.test/resume.pdf",
     });
     const storageValidation = await import("@/lib/storage-validation");
     vi.mocked(storageValidation.createResumeStorageKey).mockReturnValue(
@@ -87,7 +89,7 @@ describe("POST /api/public/v1/resume/presign", () => {
     );
     const intent = await import("@/lib/storage-upload-intent");
     vi.mocked(intent.createStorageUploadIntent).mockReturnValue("signed-intent");
-    vi.mocked(intent.appendStorageUploadIntent).mockReturnValue(
+    vi.mocked(intent.workerStorageUploadUrl).mockReturnValue(
       "/api/storage/upload?key=workspaces%2Fworkspace-1%2Fresumes%2Fresume.pdf&intent=signed-intent",
     );
     const resumeStorageKey = await import("@/lib/resume/storage-key");
@@ -119,5 +121,8 @@ describe("POST /api/public/v1/resume/presign", () => {
     expect(body.data.uploadUrl).toMatch(/^https:\/\/harly\.example\.com\//);
     expect(body.data.fileUrl).toBe("https://harly.example.com/api/storage/private/resume.pdf");
     expect(body.data.uploadUrl).not.toContain("0.0.0.0");
+    expect(body.data.uploadUrl).toContain("/api/storage/upload?");
+    expect(body.data.uploadUrl).not.toContain("bucket.example.test");
+    expect(mocks.getPresignedUploadUrl).not.toHaveBeenCalled();
   });
 });

@@ -543,6 +543,7 @@ export function JobForm({
       applicationPhotoVisibility: fd.get("applicationPhotoVisibility"),
       applicationHeadlineVisibility: fd.get("applicationHeadlineVisibility"),
       applicationResumeVisibility: fd.get("applicationResumeVisibility"),
+      applicationResumeFormats: fd.getAll("applicationResumeFormats"),
       applicationLinkedinVisibility: fd.get("applicationLinkedinVisibility"),
       applicationGithubVisibility: fd.get("applicationGithubVisibility"),
       applicationWebsiteVisibility: fd.get("applicationWebsiteVisibility"),

@@ -304,8 +304,8 @@ export function PipelineList({
       void applyStatus(ids, outcome);
       return;
     }
-    // A move never emails the candidate unless the recruiter opts in; a stage
-    // that suggests an email (forward move) asks first.
+    // A stage that suggests an email (forward move) asks first, with the
+    // email on by default; other moves never email.
     const offersEmail = ids.some((id) =>
       stageMoveOffersEmail({
         fromOrder: stages.find((s) => s.id === applicationsById.get(id)?.currentStageId)?.order ?? null,

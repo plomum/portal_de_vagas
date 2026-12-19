@@ -31,6 +31,10 @@ import {
   hasRequiredProfileLink,
   isFieldEnabled,
   isFieldRequired,
+  normalizeResumeFileFormats,
+  resumeFilenameMatchesFormats,
+  resumeFormatsAccept,
+  resumeFormatsLabel,
   type JobApplicationConfig,
   type JobApplicationQuestion,
 } from "@/features/jobs/config";
@@ -809,6 +813,20 @@ export function ApplyForm({
   const showCoverLetter = isFieldEnabled(
     applicationConfig.sections.details.coverLetter,
   );
+  // Résumé formats/required come from the job's application-form settings
+  // (admin), defaulting to PDF/DOC/DOCX — never hardcoded here.
+  const resumeFormats = normalizeResumeFileFormats(
+    applicationConfig.resumeFormats,
+  );
+  const resumeRequired = isFieldRequired(
+    applicationConfig.sections.profile.resume,
+  );
+  const coverLetterRequired = isFieldRequired(
+    applicationConfig.sections.details.coverLetter,
+  );
+  const resumeRequiredMark = resumeRequired ? (
+    <span className={requiredMarkClass}> *</span>
+  ) : null;
 
   function focusTargetForField(field: string | undefined) {
     if (!field) {
@@ -1093,6 +1111,16 @@ export function ApplyForm({
       return;
     }
 
+    if (!resumeFilenameMatchesFormats(file.name, resumeFormats)) {
+      setResumeFile(null);
+      setResumeError(
+        t("errors.resumeFormat", {
+          formats: resumeFormatsLabel(resumeFormats),
+        }),
+      );
+      return;
+    }
+
     const validationError = getResumeFileValidationError(file, tStorage);
 
     if (validationError) {
@@ -1127,14 +1155,10 @@ export function ApplyForm({
       }
 
       applyAutofill(parseResult.fields);
-    } catch (error) {
+    } catch {
       setResumeFile(null);
       setUploadedResume(null);
-      setResumeError(
-        error instanceof Error
-          ? error.message
-          : t("errors.resumeRead"),
-      );
+      setResumeError(t("errors.resumeRetry"));
     } finally {
       setIsUploadingResume(false);
     }
@@ -1297,16 +1321,38 @@ export function ApplyForm({
       return;
     }
 
-    if (!resumeFile || !/\.pdf$/i.test(resumeFile.name)) {
-      setResumeError("Envie o currículo em PDF.");
+    if (showResume && resumeRequired && !resumeFile) {
+      setResumeError(t("errors.resumeRequired"));
       return;
     }
-    if (!coverLetterFile || !/\.pdf$/i.test(coverLetterFile.name)) {
-      setCoverLetterError("Envie a carta de apresentação em PDF.");
+    if (
+      resumeFile &&
+      !resumeFilenameMatchesFormats(resumeFile.name, resumeFormats)
+    ) {
+      setResumeError(
+        t("errors.resumeFormat", {
+          formats: resumeFormatsLabel(resumeFormats),
+        }),
+      );
       return;
     }
-    if (!/linkedin\.com\//i.test(fields.linkedinUrl)) {
-      setCoverLetterError("Informe o link do seu perfil no LinkedIn.");
+    if (showCoverLetter && coverLetterRequired && !coverLetterFile) {
+      setCoverLetterError(t("errors.coverLetterRequired"));
+      return;
+    }
+    if (coverLetterFile && !/\.pdf$/i.test(coverLetterFile.name)) {
+      setCoverLetterError(t("errors.coverLetterFormat"));
+      return;
+    }
+    if (
+      applicationConfig.profileLinks.linkedin.required &&
+      !/linkedin\.com\//i.test(fields.linkedinUrl)
+    ) {
+      dispatch({
+        type: "SET_FIELD_ERRORS",
+        errors: { linkedinUrl: [t("errors.linkedinRequired")] },
+      });
+      focusField("linkedinUrl");
       return;
     }
 
@@ -1906,7 +1952,7 @@ export function ApplyForm({
       <input
         id="resumeFile"
         type="file"
-        accept="application/pdf,.pdf"
+        accept={resumeFormatsAccept(resumeFormats)}
         className="sr-only"
         onChange={(event) => {
           void handleResumeChange(event.target.files?.[0] ?? null);
@@ -1950,6 +1996,7 @@ export function ApplyForm({
                 <div className="border-b border-zinc-200 pb-2.5 dark:border-zinc-800">
                   <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                     {t("resume.heading")}
+                    {resumeRequiredMark}
                   </h2>
                 </div>
                 {resumeFile ? (
@@ -2006,7 +2053,7 @@ export function ApplyForm({
                           })}
                     </p>
                     <p className="text-xs text-zinc-400 dark:text-zinc-500">
-                      {t("resume.formats")}
+                      {t("resume.formatsWith", { formats: resumeFormatsLabel(resumeFormats) })}
                     </p>
                   </label>
                 )}
@@ -2032,7 +2079,8 @@ export function ApplyForm({
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                        {t("resume.autofillTitle")}
+                        {t("resume.heading")}
+                        {resumeRequiredMark}
                       </p>
                       <p className="mt-1 max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                         {t("resume.autofillHint")}
@@ -2097,7 +2145,7 @@ export function ApplyForm({
                 )}
                 {!resumeFile ? (
                   <p className="mt-2 text-center text-xs text-zinc-400 dark:text-zinc-500 sm:text-left">
-                    {t("resume.formats")}
+                    {t("resume.formatsWith", { formats: resumeFormatsLabel(resumeFormats) })}
                   </p>
                 ) : null}
                 {resumeStatus}
@@ -2526,7 +2574,7 @@ export function ApplyForm({
                     >
                       {t("coverLetter.label")}
                     </FieldLabel>
-                    <input id="coverLetterFile" name="coverLetterFile" type="file" accept="application/pdf,.pdf" required aria-label={t("coverLetter.label")} onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full min-h-11 rounded-lg border border-zinc-300 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#2F63FF] file:px-4 file:py-1.5 file:font-semibold file:text-white dark:border-zinc-700" />
+                    <input id="coverLetterFile" name="coverLetterFile" type="file" accept="application/pdf,.pdf" required={coverLetterRequired} aria-label={t("coverLetter.label")} onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full min-h-11 rounded-lg border border-zinc-300 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#2F63FF] file:px-4 file:py-1.5 file:font-semibold file:text-white dark:border-zinc-700" />
                     {coverLetterFile ? <span className="mt-1 block text-xs">{coverLetterFile.name}</span> : null}
                     {coverLetterError ? <span role="alert" className="mt-1 block text-xs font-medium text-red-600">{coverLetterError}</span> : null}
                     <FieldError errors={fieldErrorsFor(state, "coverLetter")} />
@@ -2768,6 +2816,7 @@ export function ApplyForm({
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-zinc-900 dark:text-zinc-100">
                     {t("resume.heading")}
+                    {resumeRequiredMark}
                   </p>
                   <p className="mt-1.5 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                     {t("resume.defaultHint")}
@@ -2838,7 +2887,7 @@ export function ApplyForm({
                         })}
                   </p>
                   <p className="mt-1 text-xs text-zinc-400 dark:text-zinc-500">
-                    {t("resume.formats")}
+                    {t("resume.formatsWith", { formats: resumeFormatsLabel(resumeFormats) })}
                   </p>
                 </label>
               )}
@@ -3219,7 +3268,7 @@ export function ApplyForm({
                     >
                       {t("coverLetter.label")}
                     </FieldLabel>
-                    <input id="coverLetterFile" name="coverLetterFile" type="file" accept="application/pdf,.pdf" required aria-label={t("coverLetter.label")} onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full min-h-11 rounded-lg border border-zinc-300 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#2F63FF] file:px-4 file:py-1.5 file:font-semibold file:text-white dark:border-zinc-700" />
+                    <input id="coverLetterFile" name="coverLetterFile" type="file" accept="application/pdf,.pdf" required={coverLetterRequired} aria-label={t("coverLetter.label")} onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full min-h-11 rounded-lg border border-zinc-300 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#2F63FF] file:px-4 file:py-1.5 file:font-semibold file:text-white dark:border-zinc-700" />
                     {coverLetterFile ? <span className="mt-1 block text-xs">{coverLetterFile.name}</span> : null}
                     {coverLetterError ? <span role="alert" className="mt-1 block text-xs font-medium text-red-600">{coverLetterError}</span> : null}
                     <FieldError errors={fieldErrorsFor(state, "coverLetter")} />

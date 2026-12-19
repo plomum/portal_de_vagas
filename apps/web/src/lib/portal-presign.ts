@@ -5,10 +5,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { ZodType } from "zod";
 
 import { PORTAL_SESSION_COOKIE, resolvePortalSession } from "@/lib/portal-auth";
-import { storage, storageProvider } from "@/lib/storage";
+import { storage } from "@/lib/storage";
 import {
-  appendStorageUploadIntent,
   createStorageUploadIntent,
+  workerStorageUploadUrl,
 } from "@/lib/storage-upload-intent";
 import { readJsonBody } from "@/server/api/body";
 import {
@@ -91,10 +91,8 @@ export async function handlePortalPresign<T extends UploadRequest>(
   return NextResponse.json({
     ...result,
     ...options.extra?.(key),
-    uploadUrl:
-      storageProvider === "local"
-        ? appendStorageUploadIntent(result.uploadUrl, intent)
-        : result.uploadUrl,
+    // Worker-routed upload, same origin (no bucket CORS needed).
+    uploadUrl: workerStorageUploadUrl(key, intent),
     key,
   });
 }

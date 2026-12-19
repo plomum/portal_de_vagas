@@ -43,8 +43,8 @@ describe("career site language for a request", () => {
     expect(m.lastSlug).toBe("acme");
   });
 
-  it("uses the board's workspace on /board pages, English when never chosen", async () => {
-    expect(await careerSiteLocaleForPath("/board/beta/jobs/engineer")).toBe("en");
+  it("uses the board's workspace on /board pages, pt-BR when never chosen", async () => {
+    expect(await careerSiteLocaleForPath("/board/beta/jobs/engineer")).toBe("pt-BR");
   });
 
   it("returns null outside career pages and for unknown boards", async () => {

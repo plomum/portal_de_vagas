@@ -15,6 +15,8 @@ import {
 } from "@/lib/evaluation/mode";
 import {
   defaultJobApplicationConfig,
+  normalizeResumeFileFormats,
+  resumeFileFormats,
   parseJobApplicationQuestionsStrict,
   parseJobContentSections,
   parseKeywords,
@@ -145,6 +147,20 @@ export const jobFormSchema = z
     applicationResumeVisibility: fieldVisibility(
       defaultJobApplicationConfig.sections.profile.resume.visibility,
     ),
+    // Checkboxes in the application-form settings; absent (older clients)
+    // or empty means the default PDF/DOC/DOCX set.
+    applicationResumeFormats: z.preprocess(
+      (value) =>
+        value == null
+          ? undefined
+          : Array.isArray(value)
+            ? value
+            : String(value).split(","),
+      z
+        .array(z.enum(resumeFileFormats))
+        .optional()
+        .transform((formats) => normalizeResumeFileFormats(formats)),
+    ),
     applicationLinkedinVisibility: fieldVisibility(
       defaultJobApplicationConfig.sections.profile.linkedinUrl.visibility,
     ),
@@ -216,6 +232,7 @@ export const jobFormSchema = z
   .transform((values) => {
     const applicationConfig: JobApplicationConfig = {
       resumeRequired: values.applicationResumeVisibility === "required",
+      resumeFormats: values.applicationResumeFormats,
       profileLinks: {
         linkedin: {
           enabled: values.applicationLinkedinVisibility !== "disabled",

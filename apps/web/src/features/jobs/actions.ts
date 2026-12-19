@@ -79,6 +79,7 @@ function parseJobFormData(formData: FormData) {
       "applicationHeadlineVisibility",
     ),
     applicationResumeVisibility: formData.get("applicationResumeVisibility"),
+    applicationResumeFormats: formData.getAll("applicationResumeFormats"),
     applicationLinkedinVisibility: formData.get(
       "applicationLinkedinVisibility",
     ),

@@ -11,10 +11,11 @@ import type { ConfigUpdater } from "../types";
 import { Field, ListEditor, ToggleRow, move } from "../primitives";
 import { Group, PanelHeader } from "./PanelKit";
 
-const LEGAL_SLUG_KEYS: Record<string, "privacyPolicy" | "termsOfService" | "cookiePolicy" | "candidateNotice" | "aiTransparency"> = {
+const LEGAL_SLUG_KEYS: Record<string, "privacyPolicy" | "termsOfService" | "cookiePolicy" | "securityPolicy" | "candidateNotice" | "aiTransparency"> = {
   "privacy-policy": "privacyPolicy",
   "terms-of-service": "termsOfService",
   "cookie-policy": "cookiePolicy",
+  "security-policy": "securityPolicy",
   "candidate-notice": "candidateNotice",
   "ai-transparency-notice": "aiTransparency",
 };

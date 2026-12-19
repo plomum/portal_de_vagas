@@ -349,6 +349,8 @@ Turnstile key pair) to show a challenge on the public application form.
 | `HARLY_MODELS_DEV_TTL_HOURS` | `24` | How long the downloaded model catalog is cached. |
 | `HARLY_MODELS_DEV_URL` | `https://models.dev/api.json` | Alternative catalog URL; must be `https`. |
 | `API_V1_SUNSET` | unset | An HTTP date. When set, every `/api/v1` response carries `Deprecation: true` and this `Sunset` header. |
+| `LIBRETRANSLATE_URL` | unset | Optional self-hosted LibreTranslate endpoint (free, AGPL) used as a fallback for career-page copy without a stored translation. Job content is translated at publish/edit time through the Cloudflare Workers AI `AI` binding (`@cf/meta/m2m100-1.2b`, 10,000 free neurons/day) and stored in `jobs.translations`; the English portal reads it from the database and falls back to pt-BR when absent. Unset, an embedded glossary covers structured fields and headings and free text stays in the original language. |
+| `LIBRETRANSLATE_API_KEY` | unset | API key, only when your LibreTranslate instance requires one. |
 
 ## Runtime and host settings
 

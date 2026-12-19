@@ -5,20 +5,22 @@ import { cookies, headers } from "next/headers";
 import { careerSiteLocaleForPath } from "@/features/career-page/site-locale";
 import { REQUEST_PATHNAME_HEADER } from "@/lib/proxy-routes";
 
-import { defaultLocale, isLocale, type Locale } from "./config";
+import { defaultLocale, isLocale, resolvePublicLocale, type Locale } from "./config";
 import { messagesFor } from "./catalogs";
 import { negotiateLocale } from "./negotiate";
 
 export default getRequestConfig(async () => {
   const requestHeaders = await headers();
-  // A public career page (board, job, apply and legal pages) renders in the
-  // language its recruiter chose for the career site, for every visitor:
-  // chrome, labels, validation, <html lang> and the cookie banner included.
+  // A public career page (board, job, apply and legal pages) renders in
+  // pt-BR by default — jobs are authored in pt-BR first — or in English when
+  // the visitor explicitly picked it: chrome, labels, validation,
+  // <html lang> and the cookie banner included. Dynamic content follows the
+  // same locale via career-page/localize.ts.
   const careerLocale = await careerSiteLocaleForPath(requestHeaders.get(REQUEST_PATHNAME_HEADER));
   const preference = (await cookies()).get("harly_locale")?.value;
   if (careerLocale) {
     // Public candidate portal: pt-BR by default, English when chosen. Only these two.
-    const locale: Locale = preference === "en" ? "en" : "pt-BR";
+    const locale: Locale = resolvePublicLocale(preference);
     return { locale, messages: messagesFor(locale) };
   }
 

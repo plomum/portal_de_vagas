@@ -7,12 +7,13 @@ import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { SocialIcon, socialLabel } from "@/features/career-page/social-icons";
 import type { CareerSocialLink } from "@/features/career-page/config";
 
-type LegalLinkKey = "privacyPolicy" | "termsOfService" | "cookiePolicy" | "candidateNotice" | "aiTransparency";
+type LegalLinkKey = "privacyPolicy" | "termsOfService" | "cookiePolicy" | "securityPolicy" | "candidateNotice" | "aiTransparency";
 
 const LEGAL_LINK_KEYS: Record<string, LegalLinkKey> = {
   "privacy-policy": "privacyPolicy",
   "terms-of-service": "termsOfService",
   "cookie-policy": "cookiePolicy",
+  "security-policy": "securityPolicy",
   "candidate-notice": "candidateNotice",
   "ai-transparency-notice": "aiTransparency",
 };

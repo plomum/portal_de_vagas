@@ -94,7 +94,8 @@ export const rejectionDecisionSchema = z
       .max(2000, "Keep the note under 2,000 characters.")
       .optional()
       .transform((value) => (value ? value : undefined)),
-    sendEmail: z.boolean(),
+    /** Candidate rejection email; on by default when the caller omits it. */
+    sendEmail: z.boolean().default(true),
     /**
      * Email template to send. A template id, `null` for Harly's built-in
      * rejection email, or omitted for the workspace's active rejection

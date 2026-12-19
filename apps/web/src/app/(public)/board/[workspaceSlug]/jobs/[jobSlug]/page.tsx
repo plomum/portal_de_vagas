@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { PublicJobOverview } from "@/features/career-page/job/PublicJobOverview";
 import { publicJobMetadata } from "@/features/career-page/seo";
+import { getLocale } from "@/i18n/server";
 import { getPublicJobDetail } from "@/features/jobs/data";
 import { isPortalEnabled } from "@/lib/portal-auth";
 import { redirectRootWorkspaceBoard } from "@/lib/public-urls";
@@ -20,7 +21,7 @@ async function getDetail(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const detail = await getDetail(params);
-  return detail ? publicJobMetadata(detail.workspace, detail.config, detail.job) : {};
+  return detail ? publicJobMetadata(detail.workspace, detail.config, detail.job, await getLocale()) : {};
 }
 
 export default async function BoardJobPage({ params, searchParams }: Props) {

@@ -3,8 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   defaultJobApplicationConfig,
   normalizeJobApplicationConfig,
+  normalizeResumeFileFormats,
   parseJobApplicationQuestions,
   parseJobApplicationQuestionsStrict,
+  resumeFilenameMatchesFormats,
+  resumeFormatsAccept,
 } from "./config";
 
 describe("normalizeJobApplicationConfig", () => {
@@ -83,6 +86,43 @@ describe("normalizeJobApplicationConfig", () => {
         website: { enabled: true, required: true },
       },
     });
+  });
+});
+
+describe("resume formats", () => {
+  it("defaults to PDF/DOC/DOCX when the job config does not narrow it", () => {
+    expect(normalizeJobApplicationConfig(null).resumeFormats).toEqual([
+      "pdf",
+      "doc",
+      "docx",
+    ]);
+    expect(normalizeJobApplicationConfig({ questions: [] }).resumeFormats).toEqual([
+      "pdf",
+      "doc",
+      "docx",
+    ]);
+    expect(normalizeResumeFileFormats([])).toEqual(["pdf", "doc", "docx"]);
+    expect(normalizeResumeFileFormats(["exe"])).toEqual(["pdf", "doc", "docx"]);
+  });
+
+  it("keeps an admin-narrowed format set in canonical order", () => {
+    expect(
+      normalizeJobApplicationConfig({
+        resumeFormats: ["docx", "pdf", "pdf"],
+        questions: [],
+      }).resumeFormats,
+    ).toEqual(["pdf", "docx"]);
+    expect(
+      normalizeJobApplicationConfig({ resumeFormats: ["pdf"], questions: [] })
+        .resumeFormats,
+    ).toEqual(["pdf"]);
+  });
+
+  it("matches filenames and builds the accept attribute from the formats", () => {
+    expect(resumeFilenameMatchesFormats("cv.DOCX", ["pdf", "docx"])).toBe(true);
+    expect(resumeFilenameMatchesFormats("cv.doc", ["pdf", "docx"])).toBe(false);
+    expect(resumeFormatsAccept(["pdf"])).toBe("application/pdf,.pdf");
+    expect(resumeFormatsAccept(["pdf", "doc", "docx"])).toContain(".docx");
   });
 });
 

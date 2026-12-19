@@ -1860,6 +1860,8 @@
       "profileDescription": "Choisissez si vous souhaitez demander un CV et des liens de profil.",
       "resume": "CV",
       "resumeDescription": "Les candidats peuvent envoyer un fichier PDF, DOC ou DOCX.",
+      "resumeFormats": "Formats de CV acceptés",
+      "resumeFormatsDescription": "Les candidats ne peuvent envoyer que les formats sélectionnés. Laissez tout sélectionné pour PDF, DOC et DOCX.",
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "website": "Site web / portfolio",
@@ -3492,6 +3494,10 @@
           "questionRequired": "Cette question est obligatoire.",
           "consentQuestion": "Vous devez accepter pour poursuivre votre candidature.",
           "resumeRequired": "Le CV est obligatoire.",
+          "resumeFormat": "Envoyez votre CV au format {formats}.",
+          "coverLetterRequired": "La lettre de motivation est obligatoire.",
+          "coverLetterFormat": "Envoyez la lettre de motivation en PDF.",
+          "linkedinRequired": "Indiquez le lien de votre profil LinkedIn.",
           "consentRequired": "Vous devez accepter la politique de confidentialité pour envoyer votre candidature.",
           "formUnavailable": "Le formulaire de candidature n’est pas disponible.",
           "resumePrepare": "Impossible de préparer l’envoi du CV.",
@@ -3546,6 +3552,7 @@
           "uploadFile": "Importer un fichier",
           "uploaded": "Importé : {name} ({size})",
           "formats": "PDF, DOC ou DOCX · 10 Mo maximum",
+          "formatsWith": "{formats} · 10 Mo maximum",
           "reading": "Lecture de votre CV…",
           "autofillTitle": "Remplir à partir du CV",
           "autofillHint": "Importez votre CV pour remplir automatiquement les principaux champs de la candidature.",
@@ -5430,10 +5437,26 @@
         "poweredBy": "Propulsé par",
         "copyright": "© {year} {workspaceName}",
         "candidatePortal": "Portail candidat",
+        "groups": {
+          "plomum": "Plomum",
+          "presence": "Présence",
+          "legal": "Mentions légales"
+        },
+        "links": {
+          "homepage": "Page d'accueil",
+          "portal": "Portail",
+          "suite": "Suite",
+          "crunchbase": "Crunchbase",
+          "startupBase": "StartupBase",
+          "linkedin": "LinkedIn",
+          "instagram": "Instagram",
+          "github": "GitHub"
+        },
         "legal": {
           "privacyPolicy": "Politique de confidentialité",
           "termsOfService": "Conditions d’utilisation",
           "cookiePolicy": "Politique relative aux cookies",
+          "securityPolicy": "Sécurité",
           "candidateNotice": "Information aux candidats",
           "aiTransparencyNotice": "Transparence sur l’IA"
         }
@@ -5638,6 +5661,7 @@
           "privacyPolicy": "Politique de confidentialité",
           "termsOfService": "Conditions d’utilisation",
           "cookiePolicy": "Politique relative aux cookies",
+          "securityPolicy": "Sécurité",
           "candidateNotice": "Information aux candidats",
           "aiTransparency": "Transparence sur l’IA"
         }
@@ -5890,6 +5914,137 @@
       },
       "careerGallery": {
         "label": "Galerie de photos"
+      }
+    },
+    "compliance": {
+      "notices": {
+        "titles": {
+          "accommodation": "Mesures d’adaptation",
+          "privacy": "Confidentialité de votre candidature",
+          "eeo": "Égalité des chances",
+          "payTransparency": "Transparence salariale",
+          "aiInHiring": "Recours à l’IA dans le recrutement"
+        },
+        "label": "Mentions de recrutement"
+      },
+      "noticeSettings": {
+        "hints": {
+          "accommodation": "Indique aux candidats que des mesures d’adaptation sont offertes dans votre processus de recrutement. Certains territoires l’exigent, par exemple les normes d’accessibilité de l’Ontario pour le recrutement.",
+          "privacy": "Explique pourquoi et comment vous recueillez les renseignements des candidats et quels droits ils ont, par exemple en vertu de la loi québécoise sur la protection des renseignements personnels dans le secteur privé.",
+          "eeo": "Votre déclaration d’égalité des chances en matière d’emploi.",
+          "payTransparency": "Comment la rémunération est fixée et le fait que les candidats peuvent en discuter. Certains pays exigent d’indiquer les fourchettes de rémunération dans les offres.",
+          "aiInHiring": "Informe les candidats que l’IA peut aider à examiner les candidatures (par exemple au titre de la Local Law 144 de la ville de New York ou des règles de transparence de l’AI Act de l’UE)."
+        },
+        "templates": {
+          "accommodation": "{company} accueille avec plaisir les candidatures de personnes en situation de handicap. Si vous avez besoin de mesures d’adaptation à une étape de notre processus de recrutement, répondez au courriel de confirmation pour nous en informer.",
+          "privacy": "{company} recueille les renseignements que vous fournissez dans cette candidature afin de l’évaluer, de vous contacter à ce sujet et de conserver des dossiers de notre processus de recrutement. Vous pouvez demander à consulter ou à corriger vos renseignements, ou retirer votre consentement à leur utilisation, en répondant au courriel de confirmation.",
+          "eeo": "{company} est un employeur garantissant l’égalité des chances. Nous examinons toutes les candidatures qualifiées sans distinction de race, de couleur, de religion, de sexe, d’orientation sexuelle, d’identité de genre, d’origine nationale, d’âge, de handicap, de statut d’ancien combattant ou de toute autre caractéristique protégée par la loi.",
+          "payTransparency": "La fourchette de rémunération indiquée pour ce poste correspond à ce que nous prévoyons raisonnablement de verser. L’offre finale dépend des compétences, de l’expérience et du lieu. Nous ne licencierons ni ne discriminerons de quelque manière que ce soit les candidats qui s’informent sur leur propre rémunération ou celle d’autres candidats, en discutent ou la divulguent.",
+          "aiInHiring": "{company} peut utiliser des outils assistés par l’IA pour aider à examiner les candidatures à ce poste, par exemple pour comparer une candidature aux exigences du poste. Des personnes examinent les résultats et prennent chaque décision de recrutement. Si vous souhaitez être évalué(e) autrement, ou si vous avez besoin d’un aménagement, répondez à l’e-mail de confirmation pour nous en informer."
+        },
+        "description": "Mentions affichées sur les pages d’offres et dans le formulaire de candidature.",
+        "everyJob": "Tous les postes",
+        "placeholder": "Rédigez la mention ou partez du modèle.",
+        "placement": "Afficher sur",
+        "resetTemplate": "Revenir au modèle",
+        "saveFailed": "Impossible d’enregistrer les mentions",
+        "saved": "Mentions enregistrées",
+        "templateNote": "Les modèles sont un point de départ, pas un avis juridique. Chaque poste peut activer ou désactiver chaque mention.",
+        "text": "Texte",
+        "title": "Mentions sur les offres d’emploi",
+        "useTemplate": "Utiliser le modèle",
+        "placements": {
+          "job": "Page de l’offre",
+          "form": "Formulaire de candidature",
+          "both": "Page de l’offre et formulaire de candidature"
+        }
+      },
+      "canada": {
+        "templateLabel": "Modèle canadien",
+        "templatePlaceholder": "Modèle canadien",
+        "templateOption": "{jurisdiction} ({language})",
+        "jurisdictions": {
+          "AB": "Alberta",
+          "BC": "Colombie-Britannique",
+          "MB": "Manitoba",
+          "NB": "Nouveau-Brunswick",
+          "NL": "Terre-Neuve-et-Labrador",
+          "NS": "Nouvelle-Écosse",
+          "NT": "Territoires du Nord-Ouest",
+          "NU": "Nunavut",
+          "ON": "Ontario",
+          "PE": "Île-du-Prince-Édouard",
+          "QC": "Québec",
+          "SK": "Saskatchewan",
+          "YT": "Yukon",
+          "CA": "Canada (général)"
+        },
+        "languages": {
+          "en": "Anglais",
+          "fr": "Français"
+        },
+        "warningsTitle": "Règles de publication pour ce lieu",
+        "warningsNote": "Ce sont des rappels et non des conseils juridiques, et ils ne vous empêchent jamais d’enregistrer ou de publier. Vérifiez auprès d’un conseiller juridique ce qui s’applique à votre organisation, y compris les exemptions pour les petits employeurs.",
+        "issues": {
+          "payRangeMissing": "Les offres en {province} doivent indiquer la rémunération prévue ou une fourchette de salaire. Ajoutez-la sous Rémunération.",
+          "payRangeOpenEnded": "Une fourchette de salaire doit comporter un minimum et un maximum, ou un seul montant. Les montants « à partir de » ou « jusqu’à » ne respectent pas la règle de {province}.",
+          "payRangeTooWide": "En {province}, la fourchette de salaire ne peut pas dépasser 50 000 $ par an. Les salaires mensuels et horaires sont convertis en salaire annuel pour la comparaison.",
+          "payHistoryQuestion": "{province} n’autorise pas à interroger les candidats sur leur historique de rémunération. Supprimez la question sur la rémunération actuelle ou passée.",
+          "canadianExperience": "{province} n’autorise pas d’exiger une expérience canadienne dans une offre ou son formulaire de candidature. Supprimez cette exigence.",
+          "aiDisclosureMissing": "L’IA est configurée dans cet espace de travail et peut aider à présélectionner les candidats pour ce poste. {province} exige une mention dans l’offre lorsque l’IA sert à présélectionner, évaluer ou choisir des candidats. Activez l’avis sur l’IA pour ce poste ou ajoutez la mention à la description.",
+          "vacancyStatementMissing": "{province} exige que l’offre précise s’il s’agit d’un poste vacant existant. Ajoutez une phrase à la description.",
+          "accommodationNoticeMissing": "Indiquez que des mesures d’adaptation sont offertes aux candidats en situation de handicap dans votre processus de recrutement, dans la description ou avec l’avis sur les mesures d’adaptation.",
+          "frenchPostingMissing": "Les offres et les formulaires de candidature en {province} doivent être en français (une autre langue peut s’y ajouter). Cette offre ne semble pas rédigée en français.",
+          "otherLanguageRequirement": "Cette offre semble exiger la connaissance d’une langue autre que le français. En {province}, l’offre doit énoncer les motifs de cette exigence.",
+          "privacyNoticeMissing": "Activez l’avis de confidentialité dans le formulaire de candidature : {province} exige d’informer les candidats des raisons et de la manière dont leurs renseignements sont recueillis."
+        }
+      },
+      "jobFields": {
+        "inherit": "Suivre le paramètre de l’espace de travail",
+        "inheritOff": "Paramètre de l’espace de travail (désactivé)",
+        "inheritOn": "Paramètre de l’espace de travail (activé)",
+        "noticeNotWritten": "Pas encore rédigée : ajoutez d’abord le texte dans Paramètres > Recrutement.",
+        "off": "Désactivé pour ce poste",
+        "on": "Activé pour ce poste",
+        "selfId": "Auto-identification volontaire",
+        "selfIdHint": "Questions facultatives sur l’égalité des chances à la fin du formulaire.",
+        "settingsLink": "Les questions et les textes des mentions se définissent dans <link>Paramètres > Recrutement</link>."
+      },
+      "selfIdSettings": {
+        "customDeclineNote": "Chaque question propose aussi le choix « Je ne souhaite pas répondre ».",
+        "customOptions": "Réponses, une par ligne (jusqu’à {max})",
+        "customQuestion": "Question",
+        "description": "Invitez les candidats à répondre à des questions sur l’égalité des chances à la fin du formulaire de candidature. Les réponses sont facultatives, conservées séparément de la candidature, jamais visibles des personnes qui l’évaluent, et n’apparaissent dans le rapport sur la diversité que sous forme agrégée. Si cette option est désactivée, vous pouvez quand même l’activer pour certains postes dans leur formulaire de candidature.",
+        "jobOverrideHint": "Chaque poste peut activer ou désactiver cette option dans son formulaire de candidature.",
+        "legalBody": "Les lois sur la protection des données considèrent les réponses relatives à l’origine ethnique, à la santé ou au handicap comme des données sensibles (catégories particulières). Selon le RGPD de l’UE et du Royaume-Uni, vous avez besoin du consentement explicite du candidat, que le formulaire demande, et certains pays restreignent toute question sur l’origine ethnique. Vérifiez avec votre conseil juridique quelles questions vous pouvez poser dans les zones où vous recrutez.",
+        "legalStorage": "Harly conserve les réponses séparément, les supprime lorsque le candidat est effacé ou anonymisé, et ne communique que les groupes de cinq personnes ou plus.",
+        "legalTitle": "Données sensibles : vérifiez avec votre conseil juridique",
+        "nothingToAsk": "Activez au moins une question avec des réponses, sinon les candidats ne verront rien.",
+        "previewTitle": "Questions posées aux candidats",
+        "regionDescription": "Choisissez l’ensemble de questions officiel correspondant à votre zone de recrutement, ou rédigez le vôtre.",
+        "regionTitle": "Questions",
+        "saveFailed": "Impossible d’enregistrer les paramètres d’auto-identification",
+        "saved": "Paramètres d’auto-identification enregistrés",
+        "sources": "Formulation officielle, conservée en anglais :",
+        "title": "Auto-identification volontaire",
+        "regions": {
+          "us": "États-Unis",
+          "uk": "Royaume-Uni",
+          "ca": "Canada",
+          "custom": "Personnalisé"
+        },
+        "regionNotes": {
+          "us": "Format EEO-1 : sexe, « Are you Hispanic or Latino? » et origine raciale avec les définitions de l’EEOC, ainsi que statut d’ancien combattant protégé avec l’invitation préalable à l’offre et les définitions du VEVRAA. L’OFCCP a abandonné le formulaire sur le handicap (CC-305) le 21 septembre 2026 ; ce préréglage ne pose donc pas de question sur le handicap.",
+          "uk": "Suivi de l’égalité : sexe, groupe ethnique selon les catégories du recensement de 2021 pour l’Angleterre et le pays de Galles, et handicap tel que défini par l’Equality Act 2010.",
+          "ca": "Équité en matière d’emploi : les quatre groupes désignés de la Loi sur l’équité en matière d’emploi (femmes, Autochtones, personnes handicapées et membres des minorités visibles), avec les définitions de la Loi.",
+          "custom": "Choisissez les sujets à aborder et rédigez la question et les réponses avec vos propres mots, dans la langue du site carrières."
+        },
+        "dimensions": {
+          "gender": "Genre",
+          "ethnicity": "Origine ethnique",
+          "disability": "Handicap",
+          "veteranStatus": "Statut d’ancien combattant"
+        }
       }
     },
     "dashboard": {
@@ -7142,6 +7297,7 @@
           "termsOfService": "Les règles et conditions d’utilisation de ce service.",
           "cookiePolicy": "Comment les cookies et technologies similaires sont utilisés.",
           "candidateNotice": "Informations de confidentialité destinées aux candidats.",
+          "securityPolicy": "How we protect the portal, accounts and candidate data.",
           "aiTransparencyNotice": "Comment l’IA est utilisée et relue dans les décisions de recrutement."
         }
       },
@@ -8143,6 +8299,7 @@
         "termsOfService": "Conditions d’utilisation",
         "cookiePolicy": "Politique relative aux cookies",
         "candidateNotice": "Information aux candidats",
+        "securityPolicy": "Sécurité",
         "aiTransparency": "Transparence sur l’IA"
       },
       "PortalLoginForm": {
@@ -9712,6 +9869,7 @@
           "termsOfService": "Conditions d’utilisation",
           "cookiePolicy": "Politique relative aux cookies",
           "candidateNotice": "Avis de confidentialité pour les candidats",
+          "securityPolicy": "Politique de sécurité",
           "aiTransparencyNotice": "Avis de transparence sur l’IA"
         },
         "pagePlaceholders": {
@@ -9719,6 +9877,7 @@
           "termsOfService": "Rédigez ici vos conditions d’utilisation…",
           "cookiePolicy": "Rédigez ici votre politique relative aux cookies…",
           "candidateNotice": "Rédigez ici votre avis de confidentialité pour les candidats…",
+          "securityPolicy": "Write your security policy here...",
           "aiTransparencyNotice": "Rédigez ici votre avis de transparence sur l’IA…"
         },
         "placeholders": {
@@ -10395,137 +10554,6 @@
       "cancel": "Annuler",
       "renameView": "Renommer {name}",
       "deleteView": "Supprimer {name}"
-    },
-    "compliance": {
-      "jobFields": {
-        "inherit": "Suivre le paramètre de l’espace de travail",
-        "inheritOff": "Paramètre de l’espace de travail (désactivé)",
-        "inheritOn": "Paramètre de l’espace de travail (activé)",
-        "noticeNotWritten": "Pas encore rédigée : ajoutez d’abord le texte dans Paramètres > Recrutement.",
-        "off": "Désactivé pour ce poste",
-        "on": "Activé pour ce poste",
-        "selfId": "Auto-identification volontaire",
-        "selfIdHint": "Questions facultatives sur l’égalité des chances à la fin du formulaire.",
-        "settingsLink": "Les questions et les textes des mentions se définissent dans <link>Paramètres > Recrutement</link>."
-      },
-      "noticeSettings": {
-        "hints": {
-          "accommodation": "Indique aux candidats que des mesures d’adaptation sont offertes dans votre processus de recrutement. Certains territoires l’exigent, par exemple les normes d’accessibilité de l’Ontario pour le recrutement.",
-          "privacy": "Explique pourquoi et comment vous recueillez les renseignements des candidats et quels droits ils ont, par exemple en vertu de la loi québécoise sur la protection des renseignements personnels dans le secteur privé.",
-          "eeo": "Votre déclaration d’égalité des chances en matière d’emploi.",
-          "payTransparency": "Comment la rémunération est fixée et le fait que les candidats peuvent en discuter. Certains pays exigent d’indiquer les fourchettes de rémunération dans les offres.",
-          "aiInHiring": "Informe les candidats que l’IA peut aider à examiner les candidatures (par exemple au titre de la Local Law 144 de la ville de New York ou des règles de transparence de l’AI Act de l’UE)."
-        },
-        "templates": {
-          "accommodation": "{company} accueille avec plaisir les candidatures de personnes en situation de handicap. Si vous avez besoin de mesures d’adaptation à une étape de notre processus de recrutement, répondez au courriel de confirmation pour nous en informer.",
-          "privacy": "{company} recueille les renseignements que vous fournissez dans cette candidature afin de l’évaluer, de vous contacter à ce sujet et de conserver des dossiers de notre processus de recrutement. Vous pouvez demander à consulter ou à corriger vos renseignements, ou retirer votre consentement à leur utilisation, en répondant au courriel de confirmation.",
-          "eeo": "{company} est un employeur garantissant l’égalité des chances. Nous examinons toutes les candidatures qualifiées sans distinction de race, de couleur, de religion, de sexe, d’orientation sexuelle, d’identité de genre, d’origine nationale, d’âge, de handicap, de statut d’ancien combattant ou de toute autre caractéristique protégée par la loi.",
-          "payTransparency": "La fourchette de rémunération indiquée pour ce poste correspond à ce que nous prévoyons raisonnablement de verser. L’offre finale dépend des compétences, de l’expérience et du lieu. Nous ne licencierons ni ne discriminerons de quelque manière que ce soit les candidats qui s’informent sur leur propre rémunération ou celle d’autres candidats, en discutent ou la divulguent.",
-          "aiInHiring": "{company} peut utiliser des outils assistés par l’IA pour aider à examiner les candidatures à ce poste, par exemple pour comparer une candidature aux exigences du poste. Des personnes examinent les résultats et prennent chaque décision de recrutement. Si vous souhaitez être évalué(e) autrement, ou si vous avez besoin d’un aménagement, répondez à l’e-mail de confirmation pour nous en informer."
-        },
-        "description": "Mentions affichées sur les pages d’offres et dans le formulaire de candidature.",
-        "everyJob": "Tous les postes",
-        "placeholder": "Rédigez la mention ou partez du modèle.",
-        "placement": "Afficher sur",
-        "resetTemplate": "Revenir au modèle",
-        "saveFailed": "Impossible d’enregistrer les mentions",
-        "saved": "Mentions enregistrées",
-        "templateNote": "Les modèles sont un point de départ, pas un avis juridique. Chaque poste peut activer ou désactiver chaque mention.",
-        "text": "Texte",
-        "title": "Mentions sur les offres d’emploi",
-        "useTemplate": "Utiliser le modèle",
-        "placements": {
-          "job": "Page de l’offre",
-          "form": "Formulaire de candidature",
-          "both": "Page de l’offre et formulaire de candidature"
-        }
-      },
-      "notices": {
-        "titles": {
-          "accommodation": "Mesures d’adaptation",
-          "privacy": "Confidentialité de votre candidature",
-          "eeo": "Égalité des chances",
-          "payTransparency": "Transparence salariale",
-          "aiInHiring": "Recours à l’IA dans le recrutement"
-        },
-        "label": "Mentions de recrutement"
-      },
-      "canada": {
-        "templateLabel": "Modèle canadien",
-        "templatePlaceholder": "Modèle canadien",
-        "templateOption": "{jurisdiction} ({language})",
-        "jurisdictions": {
-          "AB": "Alberta",
-          "BC": "Colombie-Britannique",
-          "MB": "Manitoba",
-          "NB": "Nouveau-Brunswick",
-          "NL": "Terre-Neuve-et-Labrador",
-          "NS": "Nouvelle-Écosse",
-          "NT": "Territoires du Nord-Ouest",
-          "NU": "Nunavut",
-          "ON": "Ontario",
-          "PE": "Île-du-Prince-Édouard",
-          "QC": "Québec",
-          "SK": "Saskatchewan",
-          "YT": "Yukon",
-          "CA": "Canada (général)"
-        },
-        "languages": {
-          "en": "Anglais",
-          "fr": "Français"
-        },
-        "warningsTitle": "Règles de publication pour ce lieu",
-        "warningsNote": "Ce sont des rappels et non des conseils juridiques, et ils ne vous empêchent jamais d’enregistrer ou de publier. Vérifiez auprès d’un conseiller juridique ce qui s’applique à votre organisation, y compris les exemptions pour les petits employeurs.",
-        "issues": {
-          "payRangeMissing": "Les offres en {province} doivent indiquer la rémunération prévue ou une fourchette de salaire. Ajoutez-la sous Rémunération.",
-          "payRangeOpenEnded": "Une fourchette de salaire doit comporter un minimum et un maximum, ou un seul montant. Les montants « à partir de » ou « jusqu’à » ne respectent pas la règle de {province}.",
-          "payRangeTooWide": "En {province}, la fourchette de salaire ne peut pas dépasser 50 000 $ par an. Les salaires mensuels et horaires sont convertis en salaire annuel pour la comparaison.",
-          "payHistoryQuestion": "{province} n’autorise pas à interroger les candidats sur leur historique de rémunération. Supprimez la question sur la rémunération actuelle ou passée.",
-          "canadianExperience": "{province} n’autorise pas d’exiger une expérience canadienne dans une offre ou son formulaire de candidature. Supprimez cette exigence.",
-          "aiDisclosureMissing": "L’IA est configurée dans cet espace de travail et peut aider à présélectionner les candidats pour ce poste. {province} exige une mention dans l’offre lorsque l’IA sert à présélectionner, évaluer ou choisir des candidats. Activez l’avis sur l’IA pour ce poste ou ajoutez la mention à la description.",
-          "vacancyStatementMissing": "{province} exige que l’offre précise s’il s’agit d’un poste vacant existant. Ajoutez une phrase à la description.",
-          "accommodationNoticeMissing": "Indiquez que des mesures d’adaptation sont offertes aux candidats en situation de handicap dans votre processus de recrutement, dans la description ou avec l’avis sur les mesures d’adaptation.",
-          "frenchPostingMissing": "Les offres et les formulaires de candidature en {province} doivent être en français (une autre langue peut s’y ajouter). Cette offre ne semble pas rédigée en français.",
-          "otherLanguageRequirement": "Cette offre semble exiger la connaissance d’une langue autre que le français. En {province}, l’offre doit énoncer les motifs de cette exigence.",
-          "privacyNoticeMissing": "Activez l’avis de confidentialité dans le formulaire de candidature : {province} exige d’informer les candidats des raisons et de la manière dont leurs renseignements sont recueillis."
-        }
-      },
-      "selfIdSettings": {
-        "customDeclineNote": "Chaque question propose aussi le choix « Je ne souhaite pas répondre ».",
-        "customOptions": "Réponses, une par ligne (jusqu’à {max})",
-        "customQuestion": "Question",
-        "description": "Invitez les candidats à répondre à des questions sur l’égalité des chances à la fin du formulaire de candidature. Les réponses sont facultatives, conservées séparément de la candidature, jamais visibles des personnes qui l’évaluent, et n’apparaissent dans le rapport sur la diversité que sous forme agrégée. Si cette option est désactivée, vous pouvez quand même l’activer pour certains postes dans leur formulaire de candidature.",
-        "jobOverrideHint": "Chaque poste peut activer ou désactiver cette option dans son formulaire de candidature.",
-        "legalBody": "Les lois sur la protection des données considèrent les réponses relatives à l’origine ethnique, à la santé ou au handicap comme des données sensibles (catégories particulières). Selon le RGPD de l’UE et du Royaume-Uni, vous avez besoin du consentement explicite du candidat, que le formulaire demande, et certains pays restreignent toute question sur l’origine ethnique. Vérifiez avec votre conseil juridique quelles questions vous pouvez poser dans les zones où vous recrutez.",
-        "legalStorage": "Harly conserve les réponses séparément, les supprime lorsque le candidat est effacé ou anonymisé, et ne communique que les groupes de cinq personnes ou plus.",
-        "legalTitle": "Données sensibles : vérifiez avec votre conseil juridique",
-        "nothingToAsk": "Activez au moins une question avec des réponses, sinon les candidats ne verront rien.",
-        "previewTitle": "Questions posées aux candidats",
-        "regionDescription": "Choisissez l’ensemble de questions officiel correspondant à votre zone de recrutement, ou rédigez le vôtre.",
-        "regionTitle": "Questions",
-        "saveFailed": "Impossible d’enregistrer les paramètres d’auto-identification",
-        "saved": "Paramètres d’auto-identification enregistrés",
-        "sources": "Formulation officielle, conservée en anglais :",
-        "title": "Auto-identification volontaire",
-        "regions": {
-          "us": "États-Unis",
-          "uk": "Royaume-Uni",
-          "ca": "Canada",
-          "custom": "Personnalisé"
-        },
-        "regionNotes": {
-          "us": "Format EEO-1 : sexe, « Are you Hispanic or Latino? » et origine raciale avec les définitions de l’EEOC, ainsi que statut d’ancien combattant protégé avec l’invitation préalable à l’offre et les définitions du VEVRAA. L’OFCCP a abandonné le formulaire sur le handicap (CC-305) le 21 septembre 2026 ; ce préréglage ne pose donc pas de question sur le handicap.",
-          "uk": "Suivi de l’égalité : sexe, groupe ethnique selon les catégories du recensement de 2021 pour l’Angleterre et le pays de Galles, et handicap tel que défini par l’Equality Act 2010.",
-          "ca": "Équité en matière d’emploi : les quatre groupes désignés de la Loi sur l’équité en matière d’emploi (femmes, Autochtones, personnes handicapées et membres des minorités visibles), avec les définitions de la Loi.",
-          "custom": "Choisissez les sujets à aborder et rédigez la question et les réponses avec vos propres mots, dans la langue du site carrières."
-        },
-        "dimensions": {
-          "gender": "Genre",
-          "ethnicity": "Origine ethnique",
-          "disability": "Handicap",
-          "veteranStatus": "Statut d’ancien combattant"
-        }
-      }
     }
   },
   "labels": {
@@ -11376,6 +11404,7 @@
           "termsOfService": "Conditions d’utilisation",
           "cookiePolicy": "Politique relative aux cookies",
           "candidateNotice": "Information sur la confidentialité des candidats",
+          "securityPolicy": "Politique de sécurité",
           "aiTransparencyNotice": "Information sur la transparence de l’IA"
         }
       }
@@ -11844,6 +11873,7 @@
         "termsOfService": "Conditions d’utilisation",
         "cookiePolicy": "Politique relative aux cookies",
         "candidateNotice": "Avis de confidentialité pour les candidats",
+        "securityPolicy": "Politique de sécurité",
         "aiTransparencyNotice": "Avis sur la transparence de l’IA"
       }
     },
@@ -12471,6 +12501,10 @@
       "resumeType": "Importez un CV au format PDF, DOC ou DOCX.",
       "resumeTooLarge": "Le CV doit faire 10 Mo maximum.",
       "resumeRequired": "Le CV est requis.",
+      "resumeFormat": "Envoyez votre CV au format {formats}.",
+      "coverLetterRequired": "La lettre de motivation est obligatoire.",
+      "coverLetterFormat": "Envoyez la lettre de motivation en PDF.",
+      "linkedinRequired": "Indiquez le lien de votre profil LinkedIn.",
       "imageType": "Importez une image PNG, JPG, SVG ou WEBP.",
       "imageTooLarge": "L'image doit faire 5 Mo maximum.",
       "imageRequired": "L'image est requise."
@@ -13523,6 +13557,10 @@
       },
       "applicationValidation": {
         "resumeRequired": "Le CV est obligatoire.",
+        "resumeFormat": "Envoyez votre CV au format {formats}.",
+        "coverLetterRequired": "La lettre de motivation est obligatoire.",
+        "coverLetterFormat": "Envoyez la lettre de motivation en PDF.",
+        "linkedinRequired": "Indiquez le lien de votre profil LinkedIn.",
         "resumeInvalid": "Le CV envoyé n’est pas valide.",
         "questionRequired": "Cette question est obligatoire.",
         "consentRequired": "Vous devez accepter pour continuer votre candidature.",
@@ -13628,6 +13666,10 @@
         "failures": {
           "jobUnavailable": "Poste non disponible.",
           "resumeRequired": "Le CV est obligatoire.",
+          "resumeFormat": "Envoyez votre CV au format {formats}.",
+          "coverLetterRequired": "La lettre de motivation est obligatoire.",
+          "coverLetterFormat": "Envoyez la lettre de motivation en PDF.",
+          "linkedinRequired": "Indiquez le lien de votre profil LinkedIn.",
           "resumeInvalid": "Le CV envoyé n’est pas valide.",
           "consentRequired": "Vous devez accepter la politique de confidentialité pour envoyer votre candidature.",
           "alreadyApplied": "Vous avez déjà postulé à ce poste.",
@@ -13649,6 +13691,10 @@
         "urlInvalid": "Saisissez une URL valide.",
         "urlNotHttps": "L'URL doit commencer par https://",
         "resumeRequired": "Le CV est requis.",
+        "resumeFormat": "Envoyez votre CV au format {formats}.",
+        "coverLetterRequired": "La lettre de motivation est requise.",
+        "coverLetterFormat": "Envoyez la lettre de motivation en PDF.",
+        "linkedinRequired": "Le profil LinkedIn est requis.",
         "resumeInvalid": "Le fichier du CV n'est pas valide.",
         "resumeFilenameRequired": "Le CV doit avoir un nom de fichier.",
         "resumeTooLarge": "Le CV doit faire 10 Mo maximum.",
@@ -13663,10 +13709,8 @@
         "addressRequired": "L'adresse est requise.",
         "headlineRequired": "Le titre est requis.",
         "photoRequired": "La photo est requise.",
-        "linkedinRequired": "Le profil LinkedIn est requis.",
         "githubRequired": "Le profil GitHub est requis.",
         "websiteRequired": "Le site web est requis.",
-        "coverLetterRequired": "La lettre de motivation est requise.",
         "educationRequired": "Ajoutez au moins une formation.",
         "experienceRequired": "Ajoutez au moins une expérience professionnelle.",
         "questionRequired": "Cette question est obligatoire.",

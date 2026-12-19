@@ -8,7 +8,10 @@ import { PORTAL_SESSION_COOKIE, resolvePortalSession } from "@/lib/portal-auth";
 import { PortalShellClient } from "@/features/portal/PortalShell";
 import { PortalSignOutButton } from "@/features/portal/PortalSignOutButton";
 import { getCandidatePortalUnreadNotificationCount } from "@/features/portal/notification-data";
-import { normalizeCareerPageConfig } from "@/features/career-page/config";
+import {
+  footerLegalLinks,
+  normalizeCareerPageConfig,
+} from "@/features/career-page/config";
 import { PLOMUM_BRANDING } from "@/features/workspaces/plomum-branding";
 
 function getInitials(first: string, last: string): string {
@@ -71,7 +74,7 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
       unreadNotificationCount={unreadNotificationCount}
       signOutForm={<PortalSignOutButton />}
       socials={careerConfig.footer.socials}
-      legalLinks={careerConfig.footer.legalLinks}
+      legalLinks={footerLegalLinks(careerConfig.footer.legalLinks)}
       year={new Date().getFullYear()}
       hideHarlyBranding={org?.hideHarlyBranding ?? true}
     >

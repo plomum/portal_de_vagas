@@ -11,8 +11,9 @@ import { getPublicWorkspaceSlug } from "@/lib/public-workspace";
 import { normalizeCareerPageConfig } from "./config";
 
 /**
- * The language a workspace's career site renders in (CareerPageConfig.language,
- * English when never set), or null when the workspace does not exist.
+ * The language a workspace's career content was authored in
+ * (CareerPageConfig.language, pt-BR when never set), or null when the
+ * workspace does not exist. Visitors see pt-BR unless they pick English.
  */
 export const getCareerSiteLocale = cache(async function getCareerSiteLocale(
   workspaceSlug: string,
@@ -28,9 +29,9 @@ export const getCareerSiteLocale = cache(async function getCareerSiteLocale(
 });
 
 /**
- * The career-site language for a request path, or null when the path is not
- * a public career page (the app, the portal and the API keep the visitor's
- * own language).
+ * The career-site authored language for a request path, or null when the
+ * path is not a public career page (the app and the candidate portal keep
+ * the visitor's own language).
  */
 export async function careerSiteLocaleForPath(pathname: string | null | undefined): Promise<Locale | null> {
   const site = careerSiteForPath(pathname);

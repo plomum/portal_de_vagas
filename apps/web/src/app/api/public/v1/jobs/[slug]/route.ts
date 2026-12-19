@@ -6,7 +6,8 @@ import { resolvePublicWorkspace } from "@/server/api/public";
 import { getPublicBoardLinks } from "@/lib/public-urls";
 import { getCareerSiteLocale } from "@/features/career-page/site-locale";
 import { embedWidgetStrings } from "@/features/career-page/widget-strings";
-import { defaultLocale } from "@/i18n/config";
+import { publicDefaultLocale, resolvePublicLocale } from "@/i18n/config";
+import { localizeApplicationConfig, localizePublicJob } from "@/features/career-page/localize";
 import { clientIp, enforceRateLimit } from "@/server/api/ratelimit";
 import { apiOk, corsPreflight, withApi } from "@/server/api/respond";
 import { resolveCaptchaSiteKey } from "@/lib/captcha";
@@ -45,12 +46,28 @@ export const GET = withApi(async (request, context) => {
     getPublicBoardLinks(workspace.slug),
     getCareerSiteLocale(workspace.slug),
   ]);
-  const language = siteLocale ?? defaultLocale;
+  const requestedLanguage = new URL(request.url).searchParams.get("lang");
+  const language = requestedLanguage
+    ? resolvePublicLocale(requestedLanguage)
+    : (siteLocale ?? publicDefaultLocale);
+  const sourceLanguage = siteLocale ?? publicDefaultLocale;
 
   return apiOk(
     {
-      job: serializePublicJob(detail.job, links),
-      applicationConfig: applicationContext?.applicationConfig ?? null,
+      job: serializePublicJob(
+        await localizePublicJob(detail.job, language, sourceLanguage),
+        links,
+      ),
+      applicationConfig: applicationContext?.applicationConfig
+        ? {
+            ...applicationContext.applicationConfig,
+            ...(await localizeApplicationConfig(
+              applicationContext.applicationConfig,
+              language,
+              sourceLanguage,
+            )),
+          }
+        : null,
       captchaProvider: captcha?.provider ?? null,
       captchaSiteKey: captcha?.siteKey ?? null,
       turnstileSiteKey: captcha?.provider === "turnstile" ? captcha.siteKey : null,

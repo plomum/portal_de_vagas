@@ -1212,6 +1212,13 @@
       "when": 1797702953296,
       "tag": "0172_sticky_iceman",
       "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1797720529586,
+      "tag": "0173_job_translations",
+      "breakpoints": true
     }
   ]
 }

@@ -23,6 +23,7 @@ import {
   type JobStatusFailureCode,
 } from "./lifecycle";
 import { getPublishBlockers, publishBlockerMessage, type JobStatus } from "./validation";
+import { ensureJobEnglishTranslation } from "./translation";
 import { jobScopeSql } from "@/features/search/scope";
 import { type ActorAccess } from "@/features/workspaces/actor-access";
 
@@ -195,6 +196,7 @@ export async function createJobForApi(input: {
   });
 
   await effects?.publish();
+  if (job.status === "open") await ensureJobEnglishTranslation(job);
   return job;
 }
 
@@ -289,6 +291,7 @@ export async function updateJobForApi(input: {
   });
 
   for (const effect of effects) await effect.publish();
+  if (updated.status === "open") await ensureJobEnglishTranslation(updated);
   return updated;
 }
 

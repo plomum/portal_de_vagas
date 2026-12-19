@@ -6,7 +6,7 @@ vi.mock("./JobChrome", () => ({
   JobChrome: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 vi.mock("./JobOverviewBody", () => ({ JobOverviewBody: () => <p>body</p> }));
-vi.mock("@/i18n/server", () => ({ getTranslations: async () => (k: string) => k }));
+vi.mock("@/i18n/server", () => ({ getTranslations: async () => (k: string) => k, getLocale: async () => "pt-BR" }));
 vi.mock("@/lib/public-urls", () => ({
   // Acme is the workspace served at the site root.
   getPublicBoardBase: async (slug: string) => (slug === "acme" ? "" : `/board/${slug}`),

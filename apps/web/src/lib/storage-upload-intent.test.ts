@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   createStorageUploadIntent,
   verifyStorageUploadIntent,
+  workerStorageUploadUrl,
 } from "./storage-upload-intent";
 
 const originalSecret = process.env.STORAGE_UPLOAD_SECRET;
@@ -29,6 +30,17 @@ describe("storage upload intents", () => {
       contentType: "application/pdf",
       contentLength: 42,
     });
+  });
+
+  it("builds a same-origin Worker upload URL carrying the intent", () => {
+    expect(
+      workerStorageUploadUrl(
+        "workspaces/workspace-a/resumes/file/resume.pdf",
+        "signed-intent",
+      ),
+    ).toBe(
+      "/api/storage/upload?key=workspaces%2Fworkspace-a%2Fresumes%2Ffile%2Fresume.pdf&intent=signed-intent",
+    );
   });
 
   it("rejects a tampered intent", () => {

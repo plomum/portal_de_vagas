@@ -4,7 +4,75 @@ export type Jurisdiction = "eu" | "us" | "cl" | "br" | "other";
 
 type LegalTemplate = Record<LegalPageKey, string>;
 
+const SECURITY_TEMPLATE_EN = `# Security Policy
+
+**Last updated:** {{DATE}}
+
+This page summarises how **{{ENTITY_NAME}}** protects this careers portal, candidate accounts and application data.
+
+## Access and accounts
+
+- Staff access requires corporate authentication; there is no shared staff password.
+- Candidates sign in with a magic link sent to their registered email.
+- Sessions expire and can be revoked.
+
+## Data protection
+
+- Traffic is encrypted with HTTPS/TLS.
+- Resumes and documents live in private storage, accessible only to authorised staff.
+- We collect only the data needed for hiring, as described in our [Privacy Policy](/legal/privacy-policy).
+
+## Reporting a problem
+
+Found a vulnerability or something suspicious? Contact **{{ENTITY_NAME}}** at [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}}) before disclosing publicly, so we can fix it safely.`;
+
+const SECURITY_TEMPLATE_PT = `# Política de Segurança
+
+**Última atualização:** {{DATE}}
+
+Esta página resume como a **{{ENTITY_NAME}}** protege este portal de vagas, as contas de candidatos e os dados de candidaturas.
+
+## Acesso e contas
+
+- O acesso da equipe exige autenticação corporativa; não há senha compartilhada da equipe.
+- Candidatos entram por link mágico enviado ao e-mail cadastrado.
+- Sessões expiram e podem ser revogadas.
+
+## Proteção de dados
+
+- O tráfego é criptografado com HTTPS/TLS.
+- Currículos e documentos ficam em armazenamento privado, acessível apenas à equipe autorizada.
+- Coletamos somente os dados necessários ao processo seletivo, conforme a [Política de Privacidade](/legal/privacy-policy).
+
+## Relatar um problema
+
+Encontrou uma vulnerabilidade ou algo suspeito? Fale com a **{{ENTITY_NAME}}** em [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}}) antes de divulgar publicamente, para corrigirmos com segurança.`;
+
+const SECURITY_TEMPLATE_ES = `# Política de Seguridad
+
+**Última actualización:** {{DATE}}
+
+Esta página resume cómo **{{ENTITY_NAME}}** protege este portal de empleo, las cuentas de candidatos y los datos de postulaciones.
+
+## Acceso y cuentas
+
+- El acceso del equipo requiere autenticación corporativa; no hay contraseña compartida.
+- Los candidatos ingresan con un enlace mágico enviado a su correo registrado.
+- Las sesiones expiran y pueden revocarse.
+
+## Protección de datos
+
+- El tráfico está cifrado con HTTPS/TLS.
+- Los currículos y documentos viven en almacenamiento privado, accesible solo al equipo autorizado.
+- Recopilamos solo los datos necesarios para contratar, según la [Política de Privacidad](/legal/privacy-policy).
+
+## Reportar un problema
+
+¿Encontraste una vulnerabilidad o algo sospechoso? Contacta a **{{ENTITY_NAME}}** en [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}}) antes de divulgarlo públicamente.`;
+
+
 const EU_TEMPLATE: LegalTemplate = {
+  securityPolicy: SECURITY_TEMPLATE_EN,
   privacyPolicy: `# Privacy Policy
 
 **Last updated:** {{DATE}}
@@ -330,6 +398,7 @@ We're happy to explain how AI is used in any specific part of the process. Just 
 };
 
 const US_TEMPLATE: LegalTemplate = {
+  securityPolicy: SECURITY_TEMPLATE_EN,
   privacyPolicy: `# Privacy Policy
 
 **Last updated:** {{DATE}}
@@ -585,6 +654,7 @@ You may request an explanation of how AI was used in your application process, a
 };
 
 const OTHER_TEMPLATE: LegalTemplate = {
+  securityPolicy: SECURITY_TEMPLATE_EN,
   privacyPolicy: `# Privacy Policy
 
 **Last updated:** {{DATE}}
@@ -732,6 +802,7 @@ To ask about how AI was used in your application, contact [{{ENTITY_EMAIL}}](mai
 // Chilean privacy copy. Terms, the cookie policy, and the notices that carry
 // country-specific data-protection obligations are overridden.
 const CHILE_TEMPLATE: LegalTemplate = {
+  securityPolicy: SECURITY_TEMPLATE_ES,
   ...OTHER_TEMPLATE,
   termsOfService: `# Términos de Servicio
 
@@ -880,6 +951,7 @@ Podemos usar herramientas de IA para extraer información del currículum y orga
 
 // Brazilian privacy copy under Lei Geral de Proteção de Dados (LGPD).
 const BRAZIL_TEMPLATE: LegalTemplate = {
+  securityPolicy: SECURITY_TEMPLATE_PT,
   ...OTHER_TEMPLATE,
   termsOfService: `# Termos de Serviço
 

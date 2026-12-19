@@ -11,6 +11,8 @@ export type Job = {
   location: string | null;
   employmentType: string;
   workplaceType: string;
+  /** Stored machine translations (jobs.translations); English read from here. */
+  translations?: unknown;
   /** Optional compensation. Templates show a salary only when the route's
    *  job mapper passes these through (Showcase does; the others ignore them). */
   salaryMin?: number | null;

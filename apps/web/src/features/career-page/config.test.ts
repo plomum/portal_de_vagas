@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import en from "../../../messages/en.json";
+import ptBR from "../../../messages/pt-BR.json";
 
 import {
   CAREER_PRESETS,
   ENGLISH_PRESET_COPY,
+  PT_BR_PRESET_COPY,
   careerTemplates,
   careerPageConfigSchema,
   MAX_PROCESS_STEPS,
@@ -47,8 +49,41 @@ describe("career page config safety", () => {
     expect(config.hero.imageUrl).toBeNull();
     expect(config.hero.overlayFrom).toBeNull();
     expect(config.gallery.images).toEqual([]);
-    expect(config.footer.legalLinks).toEqual([]);
+    // Privacy/terms/cookies/security are automatic footer links.
+    expect(config.footer.legalLinks).toEqual([
+      "privacy-policy",
+      "terms-of-service",
+      "cookie-policy",
+      "security-policy",
+    ]);
     expect(config.theme.background).toBe("#ffffff");
+  });
+
+  it("seeds footer defaults and dedupes stored socials/legal links", () => {
+    const preset = CAREER_PRESETS.minimal();
+    expect(preset.footer.socials.map((s) => s.platform)).toEqual([
+      "linkedin",
+      "instagram",
+      "github",
+    ]);
+    const config = normalizeCareerPageConfig({
+      footer: {
+        socials: [
+          { platform: "website", url: "https://www.plomum.com/" },
+          { platform: "website", url: "https://www.plomum.com" },
+          { platform: "linkedin", url: "https://www.linkedin.com/company/plomum82" },
+        ],
+        legalLinks: ["candidate-notice", "privacy-policy"],
+      },
+    });
+    expect(config.footer.socials).toHaveLength(2);
+    expect(config.footer.legalLinks).toEqual([
+      "privacy-policy",
+      "terms-of-service",
+      "cookie-policy",
+      "security-policy",
+      "candidate-notice",
+    ]);
   });
 
   it("rejects unsafe assets at the save boundary", () => {
@@ -68,7 +103,7 @@ describe("career page config: additive Showcase fields", () => {
     const config = normalizeCareerPageConfig(legacy);
     expect(config.hero.eyebrow).toBe("");
     expect(config.cta.url).toBe("");
-    expect(config.process).toEqual({ enabled: false, title: "How we hire", steps: [] });
+    expect(config.process).toEqual({ enabled: false, title: "Como contratamos", steps: [] });
     expect(careerPageConfigSchema.safeParse(config).success).toBe(true);
   });
 
@@ -135,32 +170,33 @@ describe("career page config: additive Showcase fields", () => {
     expect(preset.overview.stats).toEqual([]);
     expect(preset.values.items).toEqual([]);
     expect(preset.testimonials.items).toEqual([]);
-    expect(preset.process).toEqual({ enabled: false, title: "How we hire", steps: [] });
+    expect(preset.process).toEqual({ enabled: false, title: "Como contratamos", steps: [] });
     expect(preset.positions.filters).toEqual(["department", "location", "type"]);
   });
 
 });
 
 describe("career site language", () => {
-  it("defaults to English for existing workspaces and unknown values", () => {
-    expect(normalizeCareerPageConfig(null).language).toBe("en");
-    expect(normalizeCareerPageConfig({ template: "minimal" }).language).toBe("en");
-    expect(normalizeCareerPageConfig({ language: "xx" }).language).toBe("en");
-    expect(normalizeCareerPageConfig({ language: 42 }).language).toBe("en");
+  it("defaults to pt-BR (jobs are authored in pt-BR first) for missing/unknown values", () => {
+    expect(normalizeCareerPageConfig(null).language).toBe("pt-BR");
+    expect(normalizeCareerPageConfig({ template: "minimal" }).language).toBe("pt-BR");
+    expect(normalizeCareerPageConfig({ language: "xx" }).language).toBe("pt-BR");
+    expect(normalizeCareerPageConfig({ language: 42 }).language).toBe("pt-BR");
     expect(normalizeCareerPageConfig({ language: "pt-BR" }).language).toBe("pt-BR");
   });
 
-  it("validates the language on save, defaulting a missing one to English", () => {
+  it("validates the language on save, defaulting a missing one to pt-BR", () => {
     const withoutLanguage: Partial<ReturnType<typeof CAREER_PRESETS.minimal>> = CAREER_PRESETS.minimal();
     delete withoutLanguage.language;
     const parsed = careerPageConfigSchema.safeParse(withoutLanguage);
-    expect(parsed.success && parsed.data.language).toBe("en");
+    expect(parsed.success && parsed.data.language).toBe("pt-BR");
     expect(careerPageConfigSchema.safeParse({ ...CAREER_PRESETS.minimal(), language: "es" }).success).toBe(true);
     expect(careerPageConfigSchema.safeParse({ ...CAREER_PRESETS.minimal(), language: "klingon" }).success).toBe(false);
   });
 
-  it("keeps the English seed text identical to en.json", () => {
+  it("keeps the seed text identical to the catalogs", () => {
     expect(en.careerPagePresets).toEqual(ENGLISH_PRESET_COPY);
+    expect(ptBR.careerPagePresets).toEqual(PT_BR_PRESET_COPY);
   });
 
   it("seeds presets in the given language and keeps the language on the result", () => {
@@ -169,6 +205,6 @@ describe("career site language", () => {
     expect(preset.language).toBe("es");
     expect(preset.hero.headline).toBe("Únete a nosotros");
     expect(preset.values.title).toBe("Nuestros valores");
-    expect(CAREER_PRESETS.playful().language).toBe("en");
+    expect(CAREER_PRESETS.playful().language).toBe("pt-BR");
   });
 });

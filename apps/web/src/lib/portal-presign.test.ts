@@ -24,7 +24,8 @@ vi.mock("@/lib/storage", () => ({
 }));
 vi.mock("@/lib/storage-upload-intent", () => ({
   createStorageUploadIntent: () => "intent",
-  appendStorageUploadIntent: (url: string) => url,
+  workerStorageUploadUrl: (key: string, intent: string) =>
+    `/api/storage/upload?key=${encodeURIComponent(key)}&intent=${intent}`,
 }));
 vi.mock("@/server/api/ratelimit", () => ({
   enforceRateLimit: m.enforceRateLimit,
@@ -104,6 +105,10 @@ describe("handlePortalPresign", () => {
     const json = await res.json();
     expect(json.key).toBe("ws1/cv.pdf");
     expect(json.fileUrl).toBe("private:ws1/cv.pdf");
+    // Same-origin Worker upload even on S3 — never the direct bucket URL.
+    expect(json.uploadUrl).toBe(
+      "/api/storage/upload?key=ws1%2Fcv.pdf&intent=intent",
+    );
     expect(m.enforceRateLimit).toHaveBeenCalledWith(
       "portal:presign:ws1:c1",
       expect.objectContaining({ limit: 30 }),

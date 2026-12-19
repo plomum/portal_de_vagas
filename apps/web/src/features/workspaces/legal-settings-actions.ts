@@ -16,6 +16,7 @@ export type LegalPageKey =
   | "privacyPolicy"
   | "termsOfService"
   | "cookiePolicy"
+  | "securityPolicy"
   | "candidateNotice"
   | "aiTransparencyNotice";
 

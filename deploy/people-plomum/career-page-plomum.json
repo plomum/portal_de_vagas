@@ -97,5 +97,27 @@
       }
     ],
     "title": "Como trabalhamos"
+  },
+  "footer": {
+    "socials": [
+      {
+        "platform": "linkedin",
+        "url": "https://www.linkedin.com/company/plomum82"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/plomum82"
+      },
+      {
+        "platform": "github",
+        "url": "https://github.com/plomum"
+      }
+    ],
+    "legalLinks": [
+      "privacy-policy",
+      "terms-of-service",
+      "cookie-policy",
+      "security-policy"
+    ]
   }
 }

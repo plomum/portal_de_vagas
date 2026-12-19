@@ -1860,6 +1860,8 @@
       "profileDescription": "Kies of je een cv en profiellinks wilt vragen.",
       "resume": "Cv",
       "resumeDescription": "Kandidaten kunnen een pdf-, doc- of docx-bestand uploaden.",
+      "resumeFormats": "Geaccepteerde cv-formaten",
+      "resumeFormatsDescription": "Kandidaten kunnen alleen de geselecteerde formaten uploaden. Laat alles geselecteerd voor PDF, DOC en DOCX.",
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "website": "Website / portfolio",
@@ -3492,6 +3494,10 @@
           "questionRequired": "Deze vraag is verplicht.",
           "consentQuestion": "Je moet akkoord gaan om door te gaan met je sollicitatie.",
           "resumeRequired": "Cv is verplicht.",
+          "resumeFormat": "Upload je cv als {formats}.",
+          "coverLetterRequired": "De motivatiebrief is verplicht.",
+          "coverLetterFormat": "Upload de motivatiebrief als pdf.",
+          "linkedinRequired": "Vul de link naar je LinkedIn-profiel in.",
           "consentRequired": "Je moet akkoord gaan met het privacybeleid om je sollicitatie te versturen.",
           "formUnavailable": "Het sollicitatieformulier is niet beschikbaar.",
           "resumePrepare": "Het uploaden van je cv kan niet worden voorbereid.",
@@ -3546,6 +3552,7 @@
           "uploadFile": "Bestand uploaden",
           "uploaded": "Geüpload: {name} ({size})",
           "formats": "PDF, DOC of DOCX · maximaal 10 MB",
+          "formatsWith": "{formats} · maximaal 10 MB",
           "reading": "Je cv wordt gelezen…",
           "autofillTitle": "Automatisch invullen op basis van cv",
           "autofillHint": "Upload je cv om de belangrijkste velden van de sollicitatie automatisch in te vullen.",
@@ -5430,10 +5437,26 @@
         "poweredBy": "Mogelijk gemaakt door",
         "copyright": "© {year} {workspaceName}",
         "candidatePortal": "Kandidatenportaal",
+        "groups": {
+          "plomum": "Plomum",
+          "presence": "Aanwezigheid",
+          "legal": "Juridisch"
+        },
+        "links": {
+          "homepage": "Homepage",
+          "portal": "Portaal",
+          "suite": "Suite",
+          "crunchbase": "Crunchbase",
+          "startupBase": "StartupBase",
+          "linkedin": "LinkedIn",
+          "instagram": "Instagram",
+          "github": "GitHub"
+        },
         "legal": {
           "privacyPolicy": "Privacybeleid",
           "termsOfService": "Algemene voorwaarden",
           "cookiePolicy": "Cookiebeleid",
+          "securityPolicy": "Beveiliging",
           "candidateNotice": "Kennisgeving voor kandidaten",
           "aiTransparencyNotice": "Transparantie over AI"
         }
@@ -5638,6 +5661,7 @@
           "privacyPolicy": "Privacybeleid",
           "termsOfService": "Algemene voorwaarden",
           "cookiePolicy": "Cookiebeleid",
+          "securityPolicy": "Beveiliging",
           "candidateNotice": "Kennisgeving voor kandidaten",
           "aiTransparency": "Transparantie over AI"
         }
@@ -5890,6 +5914,137 @@
       },
       "careerGallery": {
         "label": "Fotogalerij"
+      }
+    },
+    "compliance": {
+      "notices": {
+        "titles": {
+          "accommodation": "Aanpassingen",
+          "privacy": "Privacy bij je sollicitatie",
+          "eeo": "Gelijke kansen",
+          "payTransparency": "Loontransparantie",
+          "aiInHiring": "Gebruik van AI bij werving"
+        },
+        "label": "Wervingsmededelingen"
+      },
+      "noticeSettings": {
+        "hints": {
+          "accommodation": "Laat sollicitanten weten dat er aanpassingen mogelijk zijn in je wervingsproces. Op sommige plaatsen is dat verplicht, bijvoorbeeld in de toegankelijkheidsnormen van Ontario voor werving.",
+          "privacy": "Legt uit waarom en hoe je de gegevens van sollicitanten verzamelt en welke rechten ze hebben, bijvoorbeeld op grond van de privacywet voor de private sector in Québec.",
+          "eeo": "Je verklaring over gelijke kansen op het werk.",
+          "payTransparency": "Hoe het salaris wordt bepaald en dat kandidaten over salaris mogen praten. Sommige regio's eisen salarisranges bij vacatures.",
+          "aiInHiring": "Laat kandidaten weten dat AI kan helpen bij het beoordelen van sollicitaties (bijvoorbeeld op grond van New York City Local Law 144 of de transparantieregels van de EU AI Act)."
+        },
+        "templates": {
+          "accommodation": "{company} verwelkomt sollicitanten met een beperking. Als je in een fase van ons wervingsproces een aanpassing nodig hebt, antwoord dan op de bevestigingsmail en laat het ons weten.",
+          "privacy": "{company} verzamelt de gegevens die je in deze sollicitatie invult om die te beoordelen, om contact met je op te nemen en om ons wervingsproces vast te leggen. Je kunt je gegevens inzien of laten corrigeren, of je toestemming voor het gebruik ervan intrekken, door te antwoorden op de bevestigingsmail.",
+          "eeo": "{company} is een werkgever die gelijke kansen biedt. We beoordelen alle gekwalificeerde sollicitanten zonder onderscheid naar ras, kleur, religie, geslacht, seksuele geaardheid, genderidentiteit, nationale afkomst, leeftijd, beperking, veteranenstatus of enig ander kenmerk dat bij wet wordt beschermd.",
+          "payTransparency": "De salarisrange die bij deze functie wordt getoond, is wat we redelijkerwijs verwachten te betalen. Het uiteindelijke aanbod hangt af van vaardigheden, ervaring en locatie. We ontslaan kandidaten niet en discrimineren hen niet op andere wijze als zij vragen naar, praten over of bekendmaken wat zij zelf of andere kandidaten verdienen.",
+          "aiInHiring": "{company} kan AI-ondersteunde hulpmiddelen gebruiken om sollicitaties voor deze functie te beoordelen, bijvoorbeeld om een sollicitatie te vergelijken met de eisen van de vacature. Mensen beoordelen de resultaten en nemen elke wervingsbeslissing. Als je op een andere manier beoordeeld wilt worden, of een aanpassing nodig hebt, beantwoord dan de bevestigingsmail en laat het ons weten."
+        },
+        "description": "Verklaringen die op vacaturepagina's en in het sollicitatieformulier worden getoond.",
+        "everyJob": "Elke vacature",
+        "placeholder": "Schrijf de mededeling of begin met de sjabloon.",
+        "placement": "Tonen op",
+        "resetTemplate": "Terugzetten naar sjabloon",
+        "saveFailed": "De mededelingen konden niet worden opgeslagen",
+        "saved": "Mededelingen opgeslagen",
+        "templateNote": "Sjablonen zijn een startpunt, geen juridisch advies. Vacatures kunnen elke mededeling in- of uitschakelen.",
+        "text": "Tekst",
+        "title": "Mededelingen bij vacatures",
+        "useTemplate": "Sjabloon gebruiken",
+        "placements": {
+          "job": "Vacaturepagina",
+          "form": "Sollicitatieformulier",
+          "both": "Vacaturepagina en sollicitatieformulier"
+        }
+      },
+      "canada": {
+        "templateLabel": "Canadese sjabloon",
+        "templatePlaceholder": "Canadese sjabloon",
+        "templateOption": "{jurisdiction} ({language})",
+        "jurisdictions": {
+          "AB": "Alberta",
+          "BC": "British Columbia",
+          "MB": "Manitoba",
+          "NB": "New Brunswick",
+          "NL": "Newfoundland en Labrador",
+          "NS": "Nova Scotia",
+          "NT": "Northwest Territories",
+          "NU": "Nunavut",
+          "ON": "Ontario",
+          "PE": "Prince Edward Island",
+          "QC": "Québec",
+          "SK": "Saskatchewan",
+          "YT": "Yukon",
+          "CA": "Canada (algemeen)"
+        },
+        "languages": {
+          "en": "Engels",
+          "fr": "Frans"
+        },
+        "warningsTitle": "Publicatieregels voor deze locatie",
+        "warningsNote": "Dit zijn herinneringen en geen juridisch advies, en ze houden je nooit tegen om op te slaan of te publiceren. Vraag een jurist wat voor jouw organisatie geldt, inclusief uitzonderingen voor kleine werkgevers.",
+        "issues": {
+          "payRangeMissing": "Vacatures in {province} moeten het verwachte salaris of een salarisindicatie vermelden. Voeg dit toe onder Salaris.",
+          "payRangeOpenEnded": "Een salarisindicatie heeft een minimum en een maximum nodig, of één bedrag. Bedragen met “vanaf” of “tot” voldoen niet aan de regel in {province}.",
+          "payRangeTooWide": "In {province} mag de salarisindicatie niet breder zijn dan $50.000 per jaar. Maand- en uurlonen worden voor de vergelijking omgerekend naar een jaarbedrag.",
+          "payHistoryQuestion": "{province} staat niet toe om sollicitanten naar hun salarisgeschiedenis te vragen. Verwijder de vraag over het huidige of eerdere salaris.",
+          "canadianExperience": "{province} staat geen eis van Canadese werkervaring toe in een vacature of het bijbehorende sollicitatieformulier. Verwijder die eis.",
+          "aiDisclosureMissing": "In deze workspace is AI ingesteld en die kan helpen bij het voorselecteren van sollicitanten voor deze vacature. {province} vereist een verklaring in de vacature wanneer AI wordt gebruikt om sollicitanten te screenen, te beoordelen of te selecteren. Zet de AI-mededeling voor deze vacature aan of voeg de verklaring toe aan de beschrijving.",
+          "vacancyStatementMissing": "{province} vereist dat de vacature vermeldt of het om een bestaande vacature gaat. Voeg een zin toe aan de beschrijving.",
+          "accommodationNoticeMissing": "Vermeld dat er aanpassingen mogelijk zijn voor sollicitanten met een beperking in je wervingsproces, in de beschrijving of met de aanpassingsmededeling.",
+          "frenchPostingMissing": "Vacatures en sollicitatieformulieren in {province} moeten in het Frans zijn (een andere taal mag erbij). Deze vacature lijkt niet in het Frans te zijn.",
+          "otherLanguageRequirement": "Deze vacature lijkt kennis van een andere taal dan Frans te vereisen. In {province} moet de vacature de redenen voor die eis vermelden.",
+          "privacyNoticeMissing": "Zet de privacymededeling voor het sollicitatieformulier aan: {province} vereist dat sollicitanten worden geïnformeerd waarom en hoe hun gegevens worden verzameld."
+        }
+      },
+      "jobFields": {
+        "inherit": "Instelling van de werkruimte volgen",
+        "inheritOff": "Instelling van de werkruimte (uit)",
+        "inheritOn": "Instelling van de werkruimte (aan)",
+        "noticeNotWritten": "Nog niet geschreven: voeg eerst de tekst toe in Instellingen > Werving.",
+        "off": "Uit voor deze vacature",
+        "on": "Aan voor deze vacature",
+        "selfId": "Vrijwillige zelfidentificatie",
+        "selfIdHint": "Optionele vragen over gelijke kansen aan het einde van het formulier.",
+        "settingsLink": "De vragen en mededelingen stel je in via <link>Instellingen > Werving</link>."
+      },
+      "selfIdSettings": {
+        "customDeclineNote": "Elke vraag krijgt ook de keuze \"Ik wil hier liever niet op antwoorden\".",
+        "customOptions": "Antwoorden, één per regel (maximaal {max})",
+        "customQuestion": "Vraag",
+        "description": "Nodig kandidaten uit om aan het einde van het sollicitatieformulier vragen over gelijke kansen te beantwoorden. Antwoorden zijn optioneel, worden los van de sollicitatie bewaard, worden nooit getoond aan de mensen die de sollicitatie beoordelen en verschijnen alleen geaggregeerd in het diversiteitsrapport. Als dit uit staat, kun je het nog steeds voor afzonderlijke vacatures inschakelen in hun sollicitatieformulier.",
+        "jobOverrideHint": "Vacatures kunnen dit in hun sollicitatieformulier in- of uitschakelen.",
+        "legalBody": "Wetten voor gegevensbescherming beschouwen antwoorden over etniciteit, gezondheid of beperking als gevoelige gegevens (bijzondere categorieën). Onder de AVG van de EU en het VK heb je de uitdrukkelijke toestemming van de kandidaat nodig, die het formulier vraagt, en in sommige landen mag je helemaal niet naar etniciteit vragen. Overleg met je juridisch adviseur welke vragen je mag stellen in de landen waar je werft.",
+        "legalStorage": "Harly bewaart de antwoorden apart, verwijdert ze wanneer de kandidaat wordt gewist of geanonimiseerd, en rapporteert alleen groepen van vijf of meer personen.",
+        "legalTitle": "Gevoelige gegevens: overleg met je juridisch adviseur",
+        "nothingToAsk": "Schakel minstens één vraag met antwoorden in, anders zien kandidaten niets.",
+        "previewTitle": "Kandidaten krijgen de vraag",
+        "regionDescription": "Kies de officiële vragenset voor de regio waar je werft, of schrijf je eigen vragen.",
+        "regionTitle": "Vragen",
+        "saveFailed": "De instellingen voor zelfidentificatie konden niet worden opgeslagen",
+        "saved": "Instellingen voor zelfidentificatie opgeslagen",
+        "sources": "Officiële formulering, in het Engels gehouden:",
+        "title": "Vrijwillige zelfidentificatie",
+        "regions": {
+          "us": "Verenigde Staten",
+          "uk": "Verenigd Koninkrijk",
+          "ca": "Canada",
+          "custom": "Aangepast"
+        },
+        "regionNotes": {
+          "us": "EEO-1-stijl: geslacht, \"Are you Hispanic or Latino?\" en ras met de EEOC-definities, en beschermde veteranenstatus met de VEVRAA-uitnodiging vóór het aanbod en de definities. De OFCCP heeft het formulier over beperkingen (CC-305) op 21 september 2026 stopgezet, dus deze voorinstelling vraagt niet naar beperkingen.",
+          "uk": "Monitoring van gelijkheid: geslacht, etnische groep met de categorieën van de Census 2021 voor Engeland en Wales, en beperking zoals gedefinieerd in de Equality Act 2010.",
+          "ca": "Employment equity: de vier aangewezen groepen van de Employment Equity Act (vrouwen, Aboriginal peoples, personen met een beperking en leden van zichtbare minderheden) met de definities uit de wet.",
+          "custom": "Kies over welke onderwerpen je vragen stelt en schrijf de vraag en de antwoorden in je eigen woorden, in de taal van de werkenbijsite."
+        },
+        "dimensions": {
+          "gender": "Gender",
+          "ethnicity": "Etniciteit",
+          "disability": "Beperking",
+          "veteranStatus": "Veteranenstatus"
+        }
       }
     },
     "dashboard": {
@@ -7142,6 +7297,7 @@
           "termsOfService": "De regels en voorwaarden voor het gebruik van deze dienst.",
           "cookiePolicy": "Hoe cookies en vergelijkbare technieken worden gebruikt.",
           "candidateNotice": "Privacyinformatie specifiek voor sollicitanten.",
+          "securityPolicy": "How we protect the portal, accounts and candidate data.",
           "aiTransparencyNotice": "Hoe AI wordt gebruikt en gecontroleerd bij wervingsbeslissingen."
         }
       },
@@ -8143,6 +8299,7 @@
         "termsOfService": "Algemene voorwaarden",
         "cookiePolicy": "Cookiebeleid",
         "candidateNotice": "Privacyverklaring voor kandidaten",
+        "securityPolicy": "Beveiliging",
         "aiTransparency": "Transparantie over AI"
       },
       "PortalLoginForm": {
@@ -9712,6 +9869,7 @@
           "termsOfService": "Algemene voorwaarden",
           "cookiePolicy": "Cookiebeleid",
           "candidateNotice": "Privacyverklaring voor kandidaten",
+          "securityPolicy": "Beveiligingsbeleid",
           "aiTransparencyNotice": "Transparantieverklaring over AI"
         },
         "pagePlaceholders": {
@@ -9719,6 +9877,7 @@
           "termsOfService": "Schrijf hier je algemene voorwaarden...",
           "cookiePolicy": "Schrijf hier je cookiebeleid...",
           "candidateNotice": "Schrijf hier je privacyverklaring voor kandidaten...",
+          "securityPolicy": "Write your security policy here...",
           "aiTransparencyNotice": "Schrijf hier je transparantieverklaring over AI..."
         },
         "placeholders": {
@@ -10395,137 +10554,6 @@
       "cancel": "Annuleren",
       "renameView": "{name} hernoemen",
       "deleteView": "{name} verwijderen"
-    },
-    "compliance": {
-      "jobFields": {
-        "inherit": "Instelling van de werkruimte volgen",
-        "inheritOff": "Instelling van de werkruimte (uit)",
-        "inheritOn": "Instelling van de werkruimte (aan)",
-        "noticeNotWritten": "Nog niet geschreven: voeg eerst de tekst toe in Instellingen > Werving.",
-        "off": "Uit voor deze vacature",
-        "on": "Aan voor deze vacature",
-        "selfId": "Vrijwillige zelfidentificatie",
-        "selfIdHint": "Optionele vragen over gelijke kansen aan het einde van het formulier.",
-        "settingsLink": "De vragen en mededelingen stel je in via <link>Instellingen > Werving</link>."
-      },
-      "noticeSettings": {
-        "hints": {
-          "accommodation": "Laat sollicitanten weten dat er aanpassingen mogelijk zijn in je wervingsproces. Op sommige plaatsen is dat verplicht, bijvoorbeeld in de toegankelijkheidsnormen van Ontario voor werving.",
-          "privacy": "Legt uit waarom en hoe je de gegevens van sollicitanten verzamelt en welke rechten ze hebben, bijvoorbeeld op grond van de privacywet voor de private sector in Québec.",
-          "eeo": "Je verklaring over gelijke kansen op het werk.",
-          "payTransparency": "Hoe het salaris wordt bepaald en dat kandidaten over salaris mogen praten. Sommige regio's eisen salarisranges bij vacatures.",
-          "aiInHiring": "Laat kandidaten weten dat AI kan helpen bij het beoordelen van sollicitaties (bijvoorbeeld op grond van New York City Local Law 144 of de transparantieregels van de EU AI Act)."
-        },
-        "templates": {
-          "accommodation": "{company} verwelkomt sollicitanten met een beperking. Als je in een fase van ons wervingsproces een aanpassing nodig hebt, antwoord dan op de bevestigingsmail en laat het ons weten.",
-          "privacy": "{company} verzamelt de gegevens die je in deze sollicitatie invult om die te beoordelen, om contact met je op te nemen en om ons wervingsproces vast te leggen. Je kunt je gegevens inzien of laten corrigeren, of je toestemming voor het gebruik ervan intrekken, door te antwoorden op de bevestigingsmail.",
-          "eeo": "{company} is een werkgever die gelijke kansen biedt. We beoordelen alle gekwalificeerde sollicitanten zonder onderscheid naar ras, kleur, religie, geslacht, seksuele geaardheid, genderidentiteit, nationale afkomst, leeftijd, beperking, veteranenstatus of enig ander kenmerk dat bij wet wordt beschermd.",
-          "payTransparency": "De salarisrange die bij deze functie wordt getoond, is wat we redelijkerwijs verwachten te betalen. Het uiteindelijke aanbod hangt af van vaardigheden, ervaring en locatie. We ontslaan kandidaten niet en discrimineren hen niet op andere wijze als zij vragen naar, praten over of bekendmaken wat zij zelf of andere kandidaten verdienen.",
-          "aiInHiring": "{company} kan AI-ondersteunde hulpmiddelen gebruiken om sollicitaties voor deze functie te beoordelen, bijvoorbeeld om een sollicitatie te vergelijken met de eisen van de vacature. Mensen beoordelen de resultaten en nemen elke wervingsbeslissing. Als je op een andere manier beoordeeld wilt worden, of een aanpassing nodig hebt, beantwoord dan de bevestigingsmail en laat het ons weten."
-        },
-        "description": "Verklaringen die op vacaturepagina's en in het sollicitatieformulier worden getoond.",
-        "everyJob": "Elke vacature",
-        "placeholder": "Schrijf de mededeling of begin met de sjabloon.",
-        "placement": "Tonen op",
-        "resetTemplate": "Terugzetten naar sjabloon",
-        "saveFailed": "De mededelingen konden niet worden opgeslagen",
-        "saved": "Mededelingen opgeslagen",
-        "templateNote": "Sjablonen zijn een startpunt, geen juridisch advies. Vacatures kunnen elke mededeling in- of uitschakelen.",
-        "text": "Tekst",
-        "title": "Mededelingen bij vacatures",
-        "useTemplate": "Sjabloon gebruiken",
-        "placements": {
-          "job": "Vacaturepagina",
-          "form": "Sollicitatieformulier",
-          "both": "Vacaturepagina en sollicitatieformulier"
-        }
-      },
-      "notices": {
-        "titles": {
-          "accommodation": "Aanpassingen",
-          "privacy": "Privacy bij je sollicitatie",
-          "eeo": "Gelijke kansen",
-          "payTransparency": "Loontransparantie",
-          "aiInHiring": "Gebruik van AI bij werving"
-        },
-        "label": "Wervingsmededelingen"
-      },
-      "canada": {
-        "templateLabel": "Canadese sjabloon",
-        "templatePlaceholder": "Canadese sjabloon",
-        "templateOption": "{jurisdiction} ({language})",
-        "jurisdictions": {
-          "AB": "Alberta",
-          "BC": "British Columbia",
-          "MB": "Manitoba",
-          "NB": "New Brunswick",
-          "NL": "Newfoundland en Labrador",
-          "NS": "Nova Scotia",
-          "NT": "Northwest Territories",
-          "NU": "Nunavut",
-          "ON": "Ontario",
-          "PE": "Prince Edward Island",
-          "QC": "Québec",
-          "SK": "Saskatchewan",
-          "YT": "Yukon",
-          "CA": "Canada (algemeen)"
-        },
-        "languages": {
-          "en": "Engels",
-          "fr": "Frans"
-        },
-        "warningsTitle": "Publicatieregels voor deze locatie",
-        "warningsNote": "Dit zijn herinneringen en geen juridisch advies, en ze houden je nooit tegen om op te slaan of te publiceren. Vraag een jurist wat voor jouw organisatie geldt, inclusief uitzonderingen voor kleine werkgevers.",
-        "issues": {
-          "payRangeMissing": "Vacatures in {province} moeten het verwachte salaris of een salarisindicatie vermelden. Voeg dit toe onder Salaris.",
-          "payRangeOpenEnded": "Een salarisindicatie heeft een minimum en een maximum nodig, of één bedrag. Bedragen met “vanaf” of “tot” voldoen niet aan de regel in {province}.",
-          "payRangeTooWide": "In {province} mag de salarisindicatie niet breder zijn dan $50.000 per jaar. Maand- en uurlonen worden voor de vergelijking omgerekend naar een jaarbedrag.",
-          "payHistoryQuestion": "{province} staat niet toe om sollicitanten naar hun salarisgeschiedenis te vragen. Verwijder de vraag over het huidige of eerdere salaris.",
-          "canadianExperience": "{province} staat geen eis van Canadese werkervaring toe in een vacature of het bijbehorende sollicitatieformulier. Verwijder die eis.",
-          "aiDisclosureMissing": "In deze workspace is AI ingesteld en die kan helpen bij het voorselecteren van sollicitanten voor deze vacature. {province} vereist een verklaring in de vacature wanneer AI wordt gebruikt om sollicitanten te screenen, te beoordelen of te selecteren. Zet de AI-mededeling voor deze vacature aan of voeg de verklaring toe aan de beschrijving.",
-          "vacancyStatementMissing": "{province} vereist dat de vacature vermeldt of het om een bestaande vacature gaat. Voeg een zin toe aan de beschrijving.",
-          "accommodationNoticeMissing": "Vermeld dat er aanpassingen mogelijk zijn voor sollicitanten met een beperking in je wervingsproces, in de beschrijving of met de aanpassingsmededeling.",
-          "frenchPostingMissing": "Vacatures en sollicitatieformulieren in {province} moeten in het Frans zijn (een andere taal mag erbij). Deze vacature lijkt niet in het Frans te zijn.",
-          "otherLanguageRequirement": "Deze vacature lijkt kennis van een andere taal dan Frans te vereisen. In {province} moet de vacature de redenen voor die eis vermelden.",
-          "privacyNoticeMissing": "Zet de privacymededeling voor het sollicitatieformulier aan: {province} vereist dat sollicitanten worden geïnformeerd waarom en hoe hun gegevens worden verzameld."
-        }
-      },
-      "selfIdSettings": {
-        "customDeclineNote": "Elke vraag krijgt ook de keuze \"Ik wil hier liever niet op antwoorden\".",
-        "customOptions": "Antwoorden, één per regel (maximaal {max})",
-        "customQuestion": "Vraag",
-        "description": "Nodig kandidaten uit om aan het einde van het sollicitatieformulier vragen over gelijke kansen te beantwoorden. Antwoorden zijn optioneel, worden los van de sollicitatie bewaard, worden nooit getoond aan de mensen die de sollicitatie beoordelen en verschijnen alleen geaggregeerd in het diversiteitsrapport. Als dit uit staat, kun je het nog steeds voor afzonderlijke vacatures inschakelen in hun sollicitatieformulier.",
-        "jobOverrideHint": "Vacatures kunnen dit in hun sollicitatieformulier in- of uitschakelen.",
-        "legalBody": "Wetten voor gegevensbescherming beschouwen antwoorden over etniciteit, gezondheid of beperking als gevoelige gegevens (bijzondere categorieën). Onder de AVG van de EU en het VK heb je de uitdrukkelijke toestemming van de kandidaat nodig, die het formulier vraagt, en in sommige landen mag je helemaal niet naar etniciteit vragen. Overleg met je juridisch adviseur welke vragen je mag stellen in de landen waar je werft.",
-        "legalStorage": "Harly bewaart de antwoorden apart, verwijdert ze wanneer de kandidaat wordt gewist of geanonimiseerd, en rapporteert alleen groepen van vijf of meer personen.",
-        "legalTitle": "Gevoelige gegevens: overleg met je juridisch adviseur",
-        "nothingToAsk": "Schakel minstens één vraag met antwoorden in, anders zien kandidaten niets.",
-        "previewTitle": "Kandidaten krijgen de vraag",
-        "regionDescription": "Kies de officiële vragenset voor de regio waar je werft, of schrijf je eigen vragen.",
-        "regionTitle": "Vragen",
-        "saveFailed": "De instellingen voor zelfidentificatie konden niet worden opgeslagen",
-        "saved": "Instellingen voor zelfidentificatie opgeslagen",
-        "sources": "Officiële formulering, in het Engels gehouden:",
-        "title": "Vrijwillige zelfidentificatie",
-        "regions": {
-          "us": "Verenigde Staten",
-          "uk": "Verenigd Koninkrijk",
-          "ca": "Canada",
-          "custom": "Aangepast"
-        },
-        "regionNotes": {
-          "us": "EEO-1-stijl: geslacht, \"Are you Hispanic or Latino?\" en ras met de EEOC-definities, en beschermde veteranenstatus met de VEVRAA-uitnodiging vóór het aanbod en de definities. De OFCCP heeft het formulier over beperkingen (CC-305) op 21 september 2026 stopgezet, dus deze voorinstelling vraagt niet naar beperkingen.",
-          "uk": "Monitoring van gelijkheid: geslacht, etnische groep met de categorieën van de Census 2021 voor Engeland en Wales, en beperking zoals gedefinieerd in de Equality Act 2010.",
-          "ca": "Employment equity: de vier aangewezen groepen van de Employment Equity Act (vrouwen, Aboriginal peoples, personen met een beperking en leden van zichtbare minderheden) met de definities uit de wet.",
-          "custom": "Kies over welke onderwerpen je vragen stelt en schrijf de vraag en de antwoorden in je eigen woorden, in de taal van de werkenbijsite."
-        },
-        "dimensions": {
-          "gender": "Gender",
-          "ethnicity": "Etniciteit",
-          "disability": "Beperking",
-          "veteranStatus": "Veteranenstatus"
-        }
-      }
     }
   },
   "labels": {
@@ -11376,6 +11404,7 @@
           "termsOfService": "Algemene voorwaarden",
           "cookiePolicy": "Cookiebeleid",
           "candidateNotice": "Privacyverklaring kandidaten",
+          "securityPolicy": "Beveiligingsbeleid",
           "aiTransparencyNotice": "Transparantieverklaring AI"
         }
       }
@@ -11844,6 +11873,7 @@
         "termsOfService": "Algemene voorwaarden",
         "cookiePolicy": "Cookieverklaring",
         "candidateNotice": "Privacymelding voor kandidaten",
+        "securityPolicy": "Beveiligingsbeleid",
         "aiTransparencyNotice": "AI-transparantiemelding"
       }
     },
@@ -12471,6 +12501,10 @@
       "resumeType": "Upload een cv in PDF-, DOC- of DOCX-formaat.",
       "resumeTooLarge": "Het cv mag niet groter zijn dan 10 MB.",
       "resumeRequired": "Een cv is verplicht.",
+      "resumeFormat": "Upload je cv als {formats}.",
+      "coverLetterRequired": "De motivatiebrief is verplicht.",
+      "coverLetterFormat": "Upload de motivatiebrief als pdf.",
+      "linkedinRequired": "Vul de link naar je LinkedIn-profiel in.",
       "imageType": "Upload een afbeelding in PNG-, JPG-, SVG- of WEBP-formaat.",
       "imageTooLarge": "De afbeelding mag niet groter zijn dan 5 MB.",
       "imageRequired": "Een afbeelding is verplicht."
@@ -13523,6 +13557,10 @@
       },
       "applicationValidation": {
         "resumeRequired": "Cv is verplicht.",
+        "resumeFormat": "Upload je cv als {formats}.",
+        "coverLetterRequired": "De motivatiebrief is verplicht.",
+        "coverLetterFormat": "Upload de motivatiebrief als pdf.",
+        "linkedinRequired": "Vul de link naar je LinkedIn-profiel in.",
         "resumeInvalid": "Het uploaden van je cv is ongeldig.",
         "questionRequired": "Deze vraag is verplicht.",
         "consentRequired": "Je moet akkoord gaan om door te gaan met je sollicitatie.",
@@ -13628,6 +13666,10 @@
         "failures": {
           "jobUnavailable": "Vacature niet beschikbaar.",
           "resumeRequired": "Cv is verplicht.",
+          "resumeFormat": "Upload je cv als {formats}.",
+          "coverLetterRequired": "De motivatiebrief is verplicht.",
+          "coverLetterFormat": "Upload de motivatiebrief als pdf.",
+          "linkedinRequired": "Vul de link naar je LinkedIn-profiel in.",
           "resumeInvalid": "Het uploaden van je cv is ongeldig.",
           "consentRequired": "Je moet akkoord gaan met het privacybeleid om je sollicitatie te verzenden.",
           "alreadyApplied": "Je hebt al op deze vacature gesolliciteerd.",
@@ -13649,6 +13691,10 @@
         "urlInvalid": "Voer een geldige URL in.",
         "urlNotHttps": "De URL moet beginnen met https://",
         "resumeRequired": "Een cv is verplicht.",
+        "resumeFormat": "Upload je cv als {formats}.",
+        "coverLetterRequired": "Motivatiebrief is verplicht.",
+        "coverLetterFormat": "Upload de motivatiebrief als pdf.",
+        "linkedinRequired": "LinkedIn is verplicht.",
         "resumeInvalid": "De upload van het cv is ongeldig.",
         "resumeFilenameRequired": "Het cv heeft een bestandsnaam nodig.",
         "resumeTooLarge": "Het cv mag niet groter zijn dan 10 MB.",
@@ -13663,10 +13709,8 @@
         "addressRequired": "Adres is verplicht.",
         "headlineRequired": "Kop is verplicht.",
         "photoRequired": "Foto is verplicht.",
-        "linkedinRequired": "LinkedIn is verplicht.",
         "githubRequired": "GitHub is verplicht.",
         "websiteRequired": "Website is verplicht.",
-        "coverLetterRequired": "Motivatiebrief is verplicht.",
         "educationRequired": "Voeg minstens één opleiding toe.",
         "experienceRequired": "Voeg minstens één werkervaring toe.",
         "questionRequired": "Deze vraag is verplicht.",
