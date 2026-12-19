@@ -17,6 +17,15 @@ jobs:
     timeout-minutes: 30
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      HARLY_URL: https://people.plomum.com
+      HARLY_INITIAL_ADMIN_EMAIL: pedro.rosemberg@plomum.com
+      # Migration-only fixtures: satisfy production config validation in
+      # migrate:workers. These are not production secrets and must never be
+      # used by the deployed Worker.
+      BETTER_AUTH_SECRET: migration-only-fixture-better-auth-secret-0001
+      STORAGE_UPLOAD_SECRET: migration-only-fixture-storage-upload-secret-0001
+      CRON_SECRET: migration-only-fixture-cron-secret-0001
+      HARLY_SETUP_SECRET: migration-only-fixture-setup-secret-0001
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
