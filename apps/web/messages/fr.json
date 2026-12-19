@@ -166,7 +166,9 @@
       "search": "Rechercher",
       "sections": "Rubriques de {label}",
       "offers": "Offres",
-      "reviewQueue": "File de revue"
+      "reviewQueue": "File de revue",
+      "help": "Help",
+      "helpHint": "Help for managers and administrators"
     },
     "commandMenu": {
       "jobs": "Postes",

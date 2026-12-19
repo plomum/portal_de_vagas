@@ -9,6 +9,7 @@ import {
   FileText,
   Globe,
   Home,
+  LifeBuoy,
   Inbox,
   KanbanSquare,
   ListTodo,
@@ -187,6 +188,13 @@ export const moreNav: NavItem[] = [
     icon: Workflow,
     requiredPermission: "automations:manage",
     hintKey: "automationsHint",
+  },
+  {
+    messageKey: "help",
+    href: "/dashboard/ajuda" as Route,
+    icon: LifeBuoy,
+    requiredPermission: "jobs:view",
+    hintKey: "helpHint",
   },
   {
     messageKey: "documents",

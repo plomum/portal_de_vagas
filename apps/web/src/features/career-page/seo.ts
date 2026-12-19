@@ -38,7 +38,7 @@ function robots(indexable: boolean) {
   return indexable ? { index: true, follow: true } : { index: false, follow: true };
 }
 
-const PLOMUM_FAVICONS = [{ url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }];
+const PLOMUM_FAVICONS = [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }, { url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }];
 
 /** Open Graph wants language_TERRITORY. */
 const OG_LOCALE: Record<Locale, string> = {

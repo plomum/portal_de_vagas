@@ -15,6 +15,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Added
 
+- Favicons served at `/favicon.ico`, `/icon.png` and `/apple-icon.png` (official Plomum icon, light/dark aware) so browser-convention requests never 404; staff help (`/dashboard/ajuda`) is now in the admin "More" menu; cover-letter upload is an explicit required PDF field in both application templates; canonical host stays `people.plomum.com` (home and `/jobs` never redirect to `.com.br`).
+
 - Public candidate help at `/ajuda` (pt-BR/English) and staff help at `/dashboard/ajuda`, including how the in-app assistant and the MCP connector work (`MCP-E-ASSISTENTE.md`). Public portal language selector offers only pt-BR (default) and English.
 
 - Full Workers observability: persisted logs and traces at 100% sampling, structured JSON request/job/cron events with request id, route template, status and duration (no secrets or PII), unhandled-exception capture, `x-request-id` response header, and per-check database/email status in `/api/health/ready`. See `OBSERVABILIDADE.md`.

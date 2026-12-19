@@ -40,6 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
     // any public page that does not set its own. Career pages describe the
     // hiring company (features/career-page/seo.ts); staff pages are noindex.
     icons: {
+      shortcut: "/favicon.ico",
+      apple: "/apple-icon.png",
       icon: [
         { url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" },
         { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" },

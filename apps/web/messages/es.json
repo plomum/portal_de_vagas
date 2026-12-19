@@ -166,7 +166,9 @@
       "search": "Buscar",
       "sections": "Secciones de {label}",
       "offers": "Ofertas",
-      "reviewQueue": "Cola de revisión"
+      "reviewQueue": "Cola de revisión",
+      "help": "Help",
+      "helpHint": "Help for managers and administrators"
     },
     "commandMenu": {
       "jobs": "Puestos",

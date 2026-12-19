@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...NOINDEX_METADATA,
     icons: {
-      icon: [{ url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }],
+      shortcut: "/favicon.ico", apple: "/apple-icon.png", icon: [{ url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }],
     },
   };
 }

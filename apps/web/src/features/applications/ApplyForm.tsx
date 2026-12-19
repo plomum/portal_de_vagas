@@ -2526,7 +2526,7 @@ export function ApplyForm({
                     >
                       {t("coverLetter.label")}
                     </FieldLabel>
-                    <input type="file" accept="application/pdf,.pdf" required onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full text-sm" />
+                    <input id="coverLetterFile" name="coverLetterFile" type="file" accept="application/pdf,.pdf" required aria-label={t("coverLetter.label")} onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full min-h-11 rounded-lg border border-zinc-300 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#2F63FF] file:px-4 file:py-1.5 file:font-semibold file:text-white dark:border-zinc-700" />
                     {coverLetterFile ? <span className="mt-1 block text-xs">{coverLetterFile.name}</span> : null}
                     {coverLetterError ? <span role="alert" className="mt-1 block text-xs font-medium text-red-600">{coverLetterError}</span> : null}
                     <FieldError errors={fieldErrorsFor(state, "coverLetter")} />
@@ -3219,7 +3219,7 @@ export function ApplyForm({
                     >
                       {t("coverLetter.label")}
                     </FieldLabel>
-                    <input type="file" accept="application/pdf,.pdf" required onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full text-sm" />
+                    <input id="coverLetterFile" name="coverLetterFile" type="file" accept="application/pdf,.pdf" required aria-label={t("coverLetter.label")} onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full min-h-11 rounded-lg border border-zinc-300 px-3 py-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#2F63FF] file:px-4 file:py-1.5 file:font-semibold file:text-white dark:border-zinc-700" />
                     {coverLetterFile ? <span className="mt-1 block text-xs">{coverLetterFile.name}</span> : null}
                     {coverLetterError ? <span role="alert" className="mt-1 block text-xs font-medium text-red-600">{coverLetterError}</span> : null}
                     <FieldError errors={fieldErrorsFor(state, "coverLetter")} />

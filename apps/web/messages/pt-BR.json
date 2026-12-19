@@ -166,7 +166,9 @@
       "search": "Buscar",
       "sections": "Seções de {label}",
       "offers": "Propostas",
-      "reviewQueue": "Fila de revisão"
+      "reviewQueue": "Fila de revisão",
+      "help": "Ajuda",
+      "helpHint": "Ajuda para gestores e administradores"
     },
     "commandMenu": {
       "jobs": "Vagas",
@@ -3614,7 +3616,7 @@
           "websitePlaceholder": "exemplo.com"
         },
         "coverLetter": {
-          "label": "Carta de apresentação",
+          "label": "Carta de apresentação (PDF obrigatório)",
           "placeholder": "Conte à equipe por que você tem interesse nesta vaga."
         },
         "questions": {

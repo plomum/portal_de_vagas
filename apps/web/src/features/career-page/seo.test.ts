@@ -129,7 +129,7 @@ describe("career page SEO", () => {
     );
 
     expect(metadata.title).toBe("Syntrix");
-    expect(metadata.icons).toEqual({ icon: [{ url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }] });
+    expect(metadata.icons).toEqual({ icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }, { url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }] });
   });
 
   it("uses the Plomum favicon when workspace branding has no logo", async () => {
@@ -154,6 +154,6 @@ describe("career page SEO", () => {
       normalizeCareerPageConfig({}),
     );
 
-    expect(metadata.icons).toEqual({ icon: [{ url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }] });
+    expect(metadata.icons).toEqual({ icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }, { url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }] });
   });
 });
