@@ -44,14 +44,14 @@ export default async function OnboardingLayout({
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/harly-full-black.svg"
-              alt="Harly"
+              src="/plomum/plomum_dark.svg"
+              alt="Plomum"
               className="h-12 w-auto dark:hidden"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/harly-full-white.svg"
-              alt="Harly"
+              src="/plomum/plomum_light.svg"
+              alt="Plomum"
               className="hidden h-12 w-auto dark:block"
             />
           </>

@@ -7,8 +7,8 @@ import { LanguageSelector } from "@/i18n/LanguageSelector";
 
 /**
  * Shared chrome for the staff auth screens. A quiet top bar carries the
- * workspace brand lockup on the left (logo + name, falling back to the Harly
- * wordmark) and an optional secondary link on the right. The card content is
+ * workspace brand lockup on the left (logo + name, falling back to the Plomum
+ * signature) and an optional secondary link on the right. The card content is
  * centered on warm paper and animates in.
  */
 export function AuthShell({
@@ -40,14 +40,14 @@ export function AuthShell({
 }
 
 /**
- * Workspace logo + name, or the Harly wordmark when a deployment hasn't set a
+ * Workspace logo + name, or the Plomum signature when a deployment hasn't set a
  * logo. Links back to the app root.
  */
 export function AuthBrandLockup({ branding }: { branding: AuthBranding }) {
   return (
     <Link
       href="/"
-      className="inline-flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="inline-flex min-h-12 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       aria-label={branding.name}
     >
       {branding.logoUrl ? (
@@ -58,18 +58,36 @@ export function AuthBrandLockup({ branding }: { branding: AuthBranding }) {
           <img
             src={branding.logoUrl}
             alt={branding.name}
-            className="h-9 w-auto max-w-[200px] object-contain"
+            className={`h-9 w-auto max-w-[200px] object-contain${branding.logoUrlDark ? " dark:hidden" : ""}`}
           />
+          {branding.logoUrlDark ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={branding.logoUrlDark}
+              alt={branding.name}
+              className="hidden h-9 w-auto max-w-[200px] object-contain dark:block"
+            />
+          ) : null}
         </>
       ) : (
-        <Image
-          src="/plomum/plomum_dark.svg"
-          alt="Plomum"
-          width={120}
-          height={30}
-          className="h-[30px] w-auto"
-          priority
-        />
+        <>
+          <Image
+            src="/plomum/plomum_dark.svg"
+            alt="Plomum"
+            width={120}
+            height={30}
+            className="h-[30px] w-auto dark:hidden"
+            priority
+          />
+          <Image
+            src="/plomum/plomum_light.svg"
+            alt="Plomum"
+            width={120}
+            height={30}
+            className="hidden h-[30px] w-auto dark:block"
+            priority
+          />
+        </>
       )}
     </Link>
   );

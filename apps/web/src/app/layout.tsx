@@ -40,7 +40,10 @@ export async function generateMetadata(): Promise<Metadata> {
     // any public page that does not set its own. Career pages describe the
     // hiring company (features/career-page/seo.ts); staff pages are noindex.
     icons: {
-      icon: "/plomum/icon_dark.svg",
+      icon: [
+        { url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" },
+        { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" },
+      ],
     },
     // iOS Safari otherwise rewrites phone numbers, dates and addresses into
     // links before hydration, which breaks it (seen on candidate pages).

@@ -7,7 +7,7 @@ vi.mock("next-intl/server", async () => (await import("@/test-support/intl-serve
 vi.mock("@/features/auth/login-methods.server", () => ({
   getAvailableLoginMethods: async () => ({ password: true, passkey: false, magicLink: false, sso: false, social: [] }),
 }));
-vi.mock("@/features/auth/branding.server", () => ({ getAuthBranding: async () => ({ name: "Acme", logoUrl: null }) }));
+vi.mock("@/features/auth/branding.server", () => ({ getAuthBranding: async () => ({ name: "Acme", logoUrl: null, logoUrlDark: null, tagline: null }) }));
 vi.mock("@/features/career-page/data", () => ({ isRootBoardPublished: async () => m.published }));
 vi.mock("./_components/login-form", () => ({ LoginForm: () => null }));
 vi.mock("../_components/auth-shell", () => ({

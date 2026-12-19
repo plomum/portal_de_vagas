@@ -21,6 +21,7 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Security
 
+- Staff sign-in can be Cloudflare Access only (`CF_ACCESS_REQUIRED`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`): the Access JWT is verified against the team JWKS, only `@plomum.com`/`@plomum.com.br` emails are accepted, the user, Plomum workspace and `admin` membership are provisioned on first sign-in, and `/login` redirects to `/dashboard` instead of serving a password form. Incomplete Access configuration fails closed with a clear `503` and never falls back to the app login; the candidate portal is unchanged.
 - Enforced Content-Security-Policy now pins script, style, image, font, connect, media, frame and worker sources (CAPTCHA vendor hosts allowed), instead of only frame-ancestors/object/base-uri.
 - Client IP resolution prefers `cf-connecting-ip` inside the Cloudflare Workers runtime, where the edge sets it authoritatively; it is never trusted elsewhere.
 - CAPTCHA verification fails closed when a site key is configured but no secret can be resolved, instead of skipping verification.
@@ -33,6 +34,9 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 - The Cloudflare Workers bundle no longer embeds the offline AI model snapshot or the es/de/fr/nl email catalogs (live catalog fetch and English fallback instead), bringing the upload under Cloudflare's 64 MiB limit.
 
 ### Fixed
+
+- Setup, demo entry, auth, invite/join, candidate portal sign-in and public footers/legal pages no longer show Harly branding or illegible white-on-light brand panels: panels are fixed Grafite with the official Plomum light signature, light surfaces use the dark signature, pt-BR/en interface text says Plomum / Plomum People (functional `HARLY_*` env names and `harly` CLI commands in operator hints are unchanged), and text/control contrast meets WCAG AA with 48px touch targets on those screens.
+- Plomum logo now follows the theme: `plomum_light.svg` on dark backgrounds, `plomum_dark.svg` on light (auth lockup, onboarding fallback, favicon by color scheme).
 
 - Workers home page returned 500: sharp (native libvips, loaded via `node:module` with `import.meta.url` undefined in additional modules) was still in the handler graph through resume-photo extraction and the Next.js image optimizer. The Workers build now stubs sharp, swaps resume-photo extraction for a best-effort null-returning version, serves `next/image` unoptimized (image conversion stays on the Cloudflare Images binding), and the entry `require` shim falls back to a valid base URL so `node:crypto/fs/path/os/util/stream` external loads resolve.
 

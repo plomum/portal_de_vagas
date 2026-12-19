@@ -12,15 +12,19 @@ export type AuthBranding = {
   name: string;
   /** Absolute/relative logo URL, or null to fall back to the Harly wordmark. */
   logoUrl: string | null;
+  /** Logo variant for dark backgrounds, or null to reuse logoUrl. */
+  logoUrlDark: string | null;
   /** Optional short tagline shown under the workspace name in the brand lockup. */
   tagline: string | null;
 };
 
 // Plomum People: sem workspace configurado, a marca e a da Plomum
-// (assinatura oficial para fundo claro, nunca redesenhada).
+// (assinatura oficial, nunca redesenhada: dark = fundo claro,
+// light = fundo escuro).
 const HARLY_FALLBACK: AuthBranding = {
   name: "Plomum People",
   logoUrl: "/plomum/plomum_dark.svg",
+  logoUrlDark: "/plomum/plomum_light.svg",
   tagline: "Inteligência que sustenta.",
 };
 
@@ -39,6 +43,7 @@ export async function getAuthBranding(): Promise<AuthBranding> {
         name: organization.name,
         logo: organization.logo,
         sidebarLogoUrl: workspaceSettings.sidebarLogoUrl,
+        sidebarLogoDarkUrl: workspaceSettings.sidebarLogoDarkUrl,
         tagline: workspaceSettings.tagline,
       })
       .from(organization)
@@ -50,9 +55,13 @@ export async function getAuthBranding(): Promise<AuthBranding> {
 
     if (!row) return HARLY_FALLBACK;
 
+    const workspaceLogo = row.sidebarLogoUrl?.trim() || row.logo?.trim();
     return {
       name: row.name?.trim() || "Plomum People",
-      logoUrl: row.sidebarLogoUrl?.trim() || row.logo?.trim() || "/plomum/plomum_dark.svg",
+      logoUrl: workspaceLogo || "/plomum/plomum_dark.svg",
+      logoUrlDark:
+        row.sidebarLogoDarkUrl?.trim() ||
+        (workspaceLogo ? null : "/plomum/plomum_light.svg"),
       tagline: row.tagline?.trim() || null,
     };
   } catch (error) {
