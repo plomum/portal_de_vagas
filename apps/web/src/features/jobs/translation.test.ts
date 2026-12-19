@@ -49,7 +49,7 @@ function jobFixture(overrides: Record<string, unknown> = {}) {
         { id: "q1", label: "Você tem experiência?", type: "select", required: true, options: ["Sim", "Não"] },
       ],
     },
-    translations: {},
+    boardConfig: {},
     ...overrides,
   } as never;
 }
@@ -91,13 +91,13 @@ describe("job English translation (Workers AI m2m100)", () => {
   it("detects stale stored translations by source hash", async () => {
     const job = jobFixture();
     const translation = await translateJobToEnglish(job, fakeRunner());
-    const stored = jobFixture({ translations: { en: translation } });
+    const stored = jobFixture({ boardConfig: { __translations: { en: translation } } });
     await expect(freshEnglishTranslation(stored)).resolves.toMatchObject({
       title: "Internship in Technology",
     });
     const edited = jobFixture({
       title: "Estágio em Marketing",
-      translations: { en: translation },
+      boardConfig: { __translations: { en: translation } },
     });
     await expect(freshEnglishTranslation(edited)).resolves.toBeNull();
     expect(await jobTranslationSourceHash(edited)).not.toBe(translation.sourceHash);

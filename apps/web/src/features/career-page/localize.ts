@@ -8,6 +8,7 @@ import type { JobApplicationConfig } from "@/features/jobs/config";
 import { parseJobContentSections } from "@/features/jobs/config";
 import {
   ensureJobEnglishTranslation,
+  jobTranslations,
   storedEnglishTranslation,
   type JobEnglishTranslation,
 } from "@/features/jobs/translation";
@@ -20,7 +21,7 @@ import type { Job as BoardJob } from "./types";
  *
  * Jobs and career-page copy are authored in pt-BR first; when the visitor
  * picked English, job content comes from the stored English translation
- * (`jobs.translations.en`, written at publish/edit time via Workers AI —
+ * (`board_config.__translations.en`, written at publish/edit time via Workers AI —
  * see jobs/translation.ts), self-healing through
  * {@link ensureJobEnglishTranslation} when it is missing or stale.
  * Career-page copy and anything without a stored translation fall back to
@@ -174,7 +175,7 @@ export async function localizeBoardJobs<T extends BoardJob>(
   sourceLocale: string,
 ): Promise<T[]> {
   if (!isEnglish(targetLocale, sourceLocale) || jobs.length === 0) return jobs;
-  const stored = jobs.map((job) => storedEnglishTranslation(job.translations));
+  const stored = jobs.map((job) => storedEnglishTranslation(jobTranslations(job)));
   const batch = new TextBatch();
   const fields = jobs.map((job, i) => ({
     title: stored[i] ? () => stored[i]!.title : batch.add(job.title),
@@ -225,7 +226,7 @@ export async function localizePublicJob<T extends LocalizableJob>(
       ? await ensureJobEnglishTranslation(
           job as Parameters<typeof ensureJobEnglishTranslation>[0],
         )
-      : storedEnglishTranslation(job.translations));
+      : storedEnglishTranslation(jobTranslations(job)));
   if (en) {
     return {
       ...job,

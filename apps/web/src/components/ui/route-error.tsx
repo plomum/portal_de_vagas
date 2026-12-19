@@ -34,7 +34,7 @@ export function RouteError({
   const t = useTranslations("ui.routeError");
 
   useEffect(() => {
-    console.error(error);
+    console.error(`[route-error] ${error.name}: ${error.message} digest=${error.digest ?? "-"}`, error);
   }, [error]);
 
   return (

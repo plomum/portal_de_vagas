@@ -74,7 +74,7 @@ export default async function PortalJobsPage() {
       salaryMax: jobs.salaryMax,
       currency: jobs.currency,
       salaryPeriod: jobs.salaryPeriod,
-      translations: jobs.translations,
+      boardConfig: jobs.boardConfig,
     })
     .from(jobs)
     .where(

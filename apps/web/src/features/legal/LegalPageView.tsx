@@ -32,10 +32,10 @@ export async function LegalPageView({
   return (
     <div className="min-h-screen bg-paper text-foreground">
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
           <a
             href={careersHref as Route}
-            className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
+            className="flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-80"
           >
             {data.logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -52,13 +52,13 @@ export async function LegalPageView({
                 {data.workspaceName.slice(0, 2).toUpperCase()}
               </span>
             )}
-            <span className="text-sm font-semibold text-foreground">
+            <span className="hidden truncate text-sm font-semibold text-foreground sm:inline">
               {data.workspaceName}
             </span>
           </a>
           <a
             href={careersHref as Route}
-            className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="shrink-0 whitespace-nowrap text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             {t("backToCareers")}
           </a>

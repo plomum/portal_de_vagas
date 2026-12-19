@@ -15,7 +15,7 @@ export default function RootError({
 }) {
   const t = useTranslations("publicError");
   useEffect(() => {
-    console.error(error);
+    console.error(`[error-boundary] ${error.name}: ${error.message} digest=${error.digest ?? "-"}`, error);
   }, [error]);
 
   return (

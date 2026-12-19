@@ -1457,14 +1457,11 @@ export const jobs = pgTable(
     boardConfig: jsonb("board_config")
       .default(sql`'{}'::jsonb`)
       .notNull(),
-    // Machine translations of the recruiter-authored pt-BR content, keyed by
-    // locale: { en: { title, description, ..., sourceHash, model,
-    // translatedAt } }. Written on publish/edit via Workers AI
-    // (@cf/meta/m2m100-1.2b); the English portal reads from here and falls
-    // back to the pt-BR originals when absent or stale (sourceHash mismatch).
-    translations: jsonb("translations")
-      .default(sql`'{}'::jsonb`)
-      .notNull(),
+    // NOTE: machine translations live inside board_config.__translations.
+    // A dedicated jobs.translations column (migration 0173) broke production
+    // because the Cloudflare build does not run migrations: every jobs query
+    // selected a column that did not exist yet. Never add a schema column
+    // here without a deploy path that migrates first.
     status: jobStatusEnum("status").default("draft").notNull(),
     publishedAt: timestamp("published_at", { withTimezone: true }),
     // Soft-delete: non-null = in trash, restorable.

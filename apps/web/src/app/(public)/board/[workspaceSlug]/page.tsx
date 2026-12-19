@@ -9,6 +9,7 @@ import { isPortalEnabled } from "@/lib/portal-auth";
 import { SandboxBoardRibbon } from "@/features/demo/SandboxBoardRibbon";
 import { getSandboxExpiry } from "@/features/demo/sandbox-access";
 import { isDemoMode } from "@harly/config";
+import { jobTranslations } from "@/features/jobs/translation";
 import { redirectRootWorkspaceBoard } from "@/lib/public-urls";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,7 @@ export default async function BoardPage({ params, searchParams }: Props) {
   const page = (
     <PublicCareerPage
       workspace={data.workspace}
-      jobs={data.jobs.map(({ id, slug, title, department, location, employmentType, workplaceType, salaryMin, salaryMax, currency, salaryPeriod, translations }) => ({ id, slug, title, department, location, employmentType, workplaceType, salaryMin, salaryMax, currency, salaryPeriod, translations }))}
+      jobs={data.jobs.map(({ id, slug, title, department, location, employmentType, workplaceType, salaryMin, salaryMax, currency, salaryPeriod, boardConfig }) => ({ id, slug, title, department, location, employmentType, workplaceType, salaryMin, salaryMax, currency, salaryPeriod, translations: jobTranslations({ boardConfig }) }))}
       config={data.config}
       boardRoot={boardRoot}
       portalEnabled={portalEnabled}

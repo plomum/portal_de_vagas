@@ -10,7 +10,7 @@ import { normalizeJobApplicationConfig, parseJobContentSections } from "./config
 
 /**
  * English translation of a job, produced at publish/edit time and stored in
- * `jobs.translations.en` so the English portal reads from the database —
+ * `board_config.__translations.en` so the English portal reads from the database —
  * no translation call (and no latency) on the public read path.
  *
  * Engine: Cloudflare Workers AI `@cf/meta/m2m100-1.2b` through the `AI`
@@ -69,7 +69,7 @@ type TranslatableJob = Pick<
   | "education"
   | "contentSections"
   | "applicationConfig"
-  | "translations"
+  | "boardConfig"
 >;
 
 /** Minimal shape of the Workers AI binding used here (injectable in tests). */
@@ -123,6 +123,19 @@ export async function jobTranslationSourceHash(job: TranslatableJob): Promise<st
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Translations container stored inside board_config (no dedicated column). */
+export function jobTranslations(job: {
+  boardConfig?: unknown;
+  translations?: unknown;
+}): unknown {
+  const cfg = job.boardConfig;
+  if (cfg && typeof cfg === "object") {
+    const stored = (cfg as Record<string, unknown>).__translations;
+    if (stored) return stored;
+  }
+  return job.translations;
+}
+
 /** Stored English translation, or null when absent/malformed. */
 export function storedEnglishTranslation(
   translations: unknown,
@@ -155,7 +168,7 @@ export function storedEnglishTranslation(
 export async function freshEnglishTranslation(
   job: TranslatableJob,
 ): Promise<JobEnglishTranslation | null> {
-  const stored = storedEnglishTranslation(job.translations);
+  const stored = storedEnglishTranslation(jobTranslations(job));
   if (!stored) return null;
   return stored.sourceHash === (await jobTranslationSourceHash(job)) ? stored : null;
 }
@@ -341,13 +354,17 @@ export async function ensureJobEnglishTranslation(
     if (fresh) return fresh;
     if (!run) return null;
     const translation = await translateJobToEnglish(job, run);
+    const cfg =
+      job.boardConfig && typeof job.boardConfig === "object"
+        ? (job.boardConfig as Record<string, unknown>)
+        : {};
     const existing =
-      job.translations && typeof job.translations === "object"
-        ? (job.translations as Record<string, unknown>)
+      cfg.__translations && typeof cfg.__translations === "object"
+        ? (cfg.__translations as Record<string, unknown>)
         : {};
     await db
       .update(jobs)
-      .set({ translations: { ...existing, en: translation } })
+      .set({ boardConfig: { ...cfg, __translations: { ...existing, en: translation } } })
       .where(eq(jobs.id, job.id));
     return translation;
   } catch (error) {

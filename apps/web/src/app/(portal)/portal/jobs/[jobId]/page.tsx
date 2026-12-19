@@ -5,7 +5,7 @@ import { eq, and, inArray, isNull } from "drizzle-orm";
 import type { Route } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localizeApplicationConfig, localizePublicJob } from "@/features/career-page/localize";
-import { storedEnglishTranslation } from "@/features/jobs/translation";
+import { jobTranslations, storedEnglishTranslation } from "@/features/jobs/translation";
 import { enumLabels } from "@/lib/enum-labels";
 
 import {
@@ -91,7 +91,7 @@ export default async function JobDetailPage({ params }: PageProps) {
       experienceLevel: jobs.experienceLevel,
       sector: jobs.sector,
       education: jobs.education,
-      translations: jobs.translations,
+      boardConfig: jobs.boardConfig,
     })
     .from(jobs)
     .where(
@@ -138,7 +138,7 @@ export default async function JobDetailPage({ params }: PageProps) {
     )
     .limit(1);
 
-  const questions = (await localizeApplicationConfig(normalizeJobApplicationConfig(rawJob.applicationConfig), locale, "pt-BR", storedEnglishTranslation(rawJob.translations)?.questions)).questions.map(
+  const questions = (await localizeApplicationConfig(normalizeJobApplicationConfig(rawJob.applicationConfig), locale, "pt-BR", storedEnglishTranslation(jobTranslations(rawJob))?.questions)).questions.map(
     (question) => ({
       id: question.id,
       key: question.id,

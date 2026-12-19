@@ -9,6 +9,7 @@ import { isPortalEnabled } from "@/lib/portal-auth";
 import { publicBoardMetadata } from "@/features/career-page/seo";
 import { getLocale } from "@/i18n/server";
 import { resolveSignedInRootRoute } from "@/features/onboarding/root-route";
+import { jobTranslations } from "@/features/jobs/translation";
 import { BOARD_PREVIEW_PARAM } from "@/lib/public-board-urls";
 
 export const dynamic = "force-dynamic";
@@ -63,7 +64,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     salaryMax: job.salaryMax,
     currency: job.currency,
     salaryPeriod: job.salaryPeriod,
-    translations: job.translations,
+    translations: jobTranslations(job),
   }));
 
   // The public workspace's career site lives at the root: `/`, `/jobs/<slug>`

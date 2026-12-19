@@ -18,7 +18,7 @@ import {
   UploadCloud,
   Upload,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import {
   parseResumeAction,
@@ -436,8 +436,20 @@ function ConsentCheckbox({
   privacyPolicyUrl: string | null;
   error: string | null;
 }) {
+  const locale = useLocale();
+  const en = locale.startsWith("en");
   return (
     <div className="-mt-2 space-y-2">
+      <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+        {en
+          ? "Privacy notice: your data is used only for this selection process and is never sold. "
+          : "Aviso de privacidade: seus dados são usados apenas neste processo seletivo e nunca são vendidos. "}
+        {privacyPolicyUrl ? (
+          <a href={privacyPolicyUrl} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">
+            {en ? "Read the Privacy Policy" : "Leia a Política de Privacidade"}
+          </a>
+        ) : null}
+      </p>
       <label className="flex cursor-pointer items-start gap-3">
         <input
           type="checkbox"

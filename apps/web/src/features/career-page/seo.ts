@@ -8,7 +8,7 @@ import type { WorkspaceBoardBranding } from "@/features/workspaces/board";
 import type { Job } from "@harly/db";
 import { publicDefaultLocale, type Locale } from "@/i18n/config";
 import { translateDynamicTexts } from "@/i18n/dynamic-translation";
-import { storedEnglishTranslation } from "@/features/jobs/translation";
+import { jobTranslations, storedEnglishTranslation } from "@/features/jobs/translation";
 import { publicBoardLinks, type PublicBoardLinks } from "@/lib/public-board-urls";
 import { getPublicBoardBase } from "@/lib/public-urls";
 
@@ -109,7 +109,7 @@ export async function publicJobMetadata(
 ): Promise<Metadata> {
   const t = await getTranslations({ namespace: "server.careerPage.seo", locale });
   const url = (await canonicalBoardLinks(workspace.slug)).jobUrl(job.slug);
-  const storedEn = locale === "en" ? storedEnglishTranslation(job.translations) : null;
+  const storedEn = locale === "en" ? storedEnglishTranslation(jobTranslations(job)) : null;
   const [jobTitle, jobDescription] = storedEn
     ? [storedEn.title, plainText(storedEn.description).slice(0, 180)]
     : await translateDynamicTexts(

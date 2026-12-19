@@ -17,6 +17,7 @@ import {
 } from "@/features/career-page/localize";
 import {
   ensureJobEnglishTranslation,
+  jobTranslations,
   storedEnglishTranslation,
 } from "@/features/jobs/translation";
 
@@ -44,7 +45,7 @@ export async function PublicApplyPage({
   const storedEn =
     locale === "en"
       ? await ensureJobEnglishTranslation(detail.job)
-      : storedEnglishTranslation(detail.job.translations);
+      : storedEnglishTranslation(jobTranslations(detail.job));
   const [config, job, applicationConfig, [consentCheckboxText]] = await Promise.all([
     localizeCareerConfig(detail.config, locale),
     localizePublicJob(detail.job, locale, detail.config.language, storedEn),
