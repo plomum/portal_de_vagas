@@ -1,6 +1,10 @@
 import { DurableObject } from "cloudflare:workers";
-import { sql, withDatabaseScope } from "@harly/db";
+// Database graph loads lazily: this module is exported from the Worker entry
+// for the Durable Object class, so a static @harly/db import would spend the
+// 1s startup budget on the Drizzle schema before any handler runs.
 import { activeJobs, DEFAULT_JOB_TIMEOUT_MS } from "../../../tooling/runtime/src/jobs.ts";
+
+const loadDb = () => import("@harly/db/client");
 
 const pruneName = "prune-cron-runs";
 const pruneInterval = 4 * 60 * 60_000;
@@ -40,9 +44,12 @@ export class HarlyJob extends DurableObject {
       if (!job && name !== pruneName) return;
       interval = job?.intervalMs ?? pruneInterval;
       if (job) await this.#run(job);
-      else await withDatabaseScope(this.env.DATABASE_URL, async () => {
+      else {
+        const { sql, withDatabaseScope } = await loadDb();
+        await withDatabaseScope(this.env.DATABASE_URL, async () => {
         await sql`delete from cron_runs where created_at < now() - interval '30 days'`;
-      });
+        });
+      }
     } catch (error) {
       if (!interval) throw error;
       console.error("Harly scheduled operation failed", error instanceof Error ? error.name : "Error");

@@ -1,10 +1,25 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { supportedEmailLocales } from "@harly/config/email-locale";
-import { withDatabaseScope } from "@harly/db";
 import releasePackage from "../../../package.json" with { type: "json" };
-import openNext from "../.open-next/worker.js";
-import { seedSchedules } from "./jobs.js";
-import { renderWorkerSvg } from "../src/lib/image-processor-worker-svg.ts";
+
+// Startup budget: Cloudflare gives the global scope 1s of CPU (error 10021).
+// The OpenNext handler (middleware bundle), the Drizzle schema graph and the
+// Resvg WASM renderer are therefore loaded lazily inside the first request,
+// never at module top level. Only the Durable Object classes are exported
+// statically, and jobs.js defers its database import the same way.
+let runtimePromise;
+function loadRuntime() {
+  runtimePromise ??= Promise.all([
+    import("../.open-next/worker.js"),
+    import("@harly/db/client"),
+    import("../src/lib/image-processor-worker-svg.ts"),
+  ]).then(([openNext, db, svg]) => ({
+    openNext: openNext.default,
+    withDatabaseScope: db.withDatabaseScope,
+    renderWorkerSvg: svg.renderWorkerSvg,
+  }));
+  return runtimePromise;
+}
 
 export { HarlyJob } from "./jobs.js";
 export { HarlyRealtime } from "./realtime.js";
@@ -103,6 +118,7 @@ const worker = {
       resolveResponse = resolve;
       rejectResponse = reject;
     });
+    const { openNext, withDatabaseScope, renderWorkerSvg } = await loadRuntime();
     const lifetime = withDatabaseScope(env.DATABASE_URL, async () => {
       try {
         const catalogs = await getCatalogs(request, env.ASSETS);
@@ -143,7 +159,7 @@ const worker = {
     if (!hasVerifiedDatabaseUrl(env.DATABASE_URL)) {
       throw new Error("Workers requires a PostgreSQL URL with verified TLS.");
     }
-    ctx.waitUntil(seedSchedules(env));
+    ctx.waitUntil(import("./jobs.js").then(({ seedSchedules }) => seedSchedules(env)));
   },
 };
 
