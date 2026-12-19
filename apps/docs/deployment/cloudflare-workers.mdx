@@ -14,7 +14,7 @@ Harly runs its Next.js server on Cloudflare Workers using OpenNext. Supabase pro
 1. Start with a dedicated Supabase project, a Cloudflare account with Workers Paid and Images, and a private S3-compatible bucket. Cloudflare R2 is the documented storage path. Add bucket CORS for the application origin as described in [configuration](/deployment/configuration).
 2. Connect through **Hyperdrive**. Workers TCP sockets validate TLS only against public CA roots and reject custom-CA options, and Supabase signs its endpoints with a private CA, so a direct Worker connection can never verify it (`sslmode=require` fails the same handshake; the runtime always verifies). Upload the Supabase root CA (`prod-ca-2021.crt` from Database settings) to Cloudflare, create the Hyperdrive configuration against the **session** pooler (port 5432) with `--sslmode verify-full` and caching disabled, and bind it as `HYPERDRIVE` in `wrangler.jsonc`. Cloudflare then verifies the origin TLS leg with that CA; the Worker only speaks to Hyperdrive. Keep `DATABASE_URL` with `sslmode=verify-full` as the migration-operator URL (Node verifies against the pinned Supabase CA) and as a direct fallback for public-CA endpoints. Disable the unused Supabase Data API. [Supabase connection options](https://supabase.com/docs/guides/database/connecting-to-postgres)
 3. Keep the Worker and its self-reference service binding in `apps/web/wrangler.jsonc` on the same Worker name. Configure a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) and set `HARLY_URL` to its exact HTTPS origin. Use a separate Worker name, database, secrets, and bucket for staging.
-4. Store `DATABASE_URL`, `BETTER_AUTH_SECRET`, `AI_ENCRYPTION_KEY`, `STORAGE_UPLOAD_SECRET`, `CRON_SECRET`, `HARLY_SETUP_SECRET`, `HARLY_INITIAL_ADMIN_EMAIL`, `HARLY_URL`, and the necessary `S3_*` values as **runtime** settings in the Worker. Use independently generated Harly secrets. The build uses fixtures for Next.js route analysis, so it needs no production database URL, storage credentials, or application secrets.
+4. Store `DATABASE_URL`, `BETTER_AUTH_SECRET`, `AI_ENCRYPTION_KEY`, `STORAGE_UPLOAD_SECRET`, `CRON_SECRET`, `HARLY_URL`, and the necessary `S3_*` values as **runtime** settings in the Worker. Use independently generated Harly secrets. The build uses fixtures for Next.js route analysis, so it needs no production database URL, storage credentials, or application secrets.
 
 ## Build, migrate, and deploy
 
@@ -40,7 +40,7 @@ To use [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/c
 
 ## Check compatibility before moving traffic
 
-- Check `/api/health/ready`, claim the owner at `/setup`, and sign in.
+- Check `/api/health/ready`, then sign in to `/dashboard` through Cloudflare Access (first staff sign-in provisions the workspace and admin).
 - Publish a test vacancy and submit a synthetic application with a CV. Check the private upload and download, image normalization, and PDF viewer.
 - Verify a dashboard update arrives through the realtime endpoint. Scheduled invocations seed the recurring Durable Object alarms. Check job records after an idle period and after redeploying the Worker.
 - Verify each integration you use. Custom outbound URLs, including generic webhooks and remote logos, require the Node deployment while Workers lacks the DNS pinning guarantee used by Harly. Verify IMAP, SMTP, and other third-party integrations in staging before using them in production.

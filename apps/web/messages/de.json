@@ -33,10 +33,6 @@
       "organizationSettings": "Organisationseinstellungen",
       "inviteTeammates": "Teammitglieder einladen",
       "showSetupChecklist": "Einrichtungscheckliste anzeigen",
-      "starOnGithub": "Stern auf GitHub vergeben",
-      "publicBeta": "Öffentliche Beta",
-      "documentation": "Dokumentation",
-      "reportIssue": "Problem melden",
       "signingOut": "Abmeldung läuft…",
       "signOut": "Abmelden",
       "roles": {
@@ -111,7 +107,6 @@
       "candidatesGroup": "Kandidaten",
       "automationGroup": "Automatisierung und KI",
       "securityGroup": "Sicherheit und Compliance",
-      "installation": "Installation",
       "company": "Unternehmen und Marke",
       "companyHint": "Logo, Name, Markenfarbe und Links, die in Harly und auf deiner Karriereseite verwendet werden.",
       "members": "Mitglieder und Rollen",
@@ -134,8 +129,6 @@
       "securityHint": "2FA, SSO, Passkeys und Zugriffsprotokolle.",
       "legal": "Recht und Compliance",
       "legalHint": "Rechtsträger, Aufbewahrung, Datenschutz und Bedingungen.",
-      "updates": "Updates",
-      "updatesHint": "Harly-Version und automatische oder Ein-Klick-Updates.",
       "allSettings": "Alle Einstellungen",
       "searchSettings": "Einstellungen suchen",
       "searchPlaceholder": "Einstellung suchen",
@@ -1114,46 +1107,6 @@
     "signingOut": "Abmeldung läuft…",
     "signOut": "Abmelden"
   },
-  "accessSetup": {
-    "visit": "Harly, harly.dev besuchen",
-    "firstRun": "Ersteinrichtung",
-    "heading": "Harly einrichten",
-    "instructions": "Beim Ausführen von <code>harly init</code> wurde ein einmaliger Einrichtungstoken ausgegeben. Füge ihn unten ein, um diese Installation zu beanspruchen. Er ist 15 Minuten gültig.",
-    "failed": "Die Einrichtung konnte nicht autorisiert werden.",
-    "token": "Einrichtungstoken",
-    "tokenPlaceholder": "Einmaligen Token einfügen",
-    "authorized": "Autorisiert",
-    "authorizing": "Autorisierung läuft…",
-    "authorize": "Einrichtung autorisieren",
-    "ownerOnly": "Die Autorisierung ist auf die bei <code>init</code> konfigurierte E-Mail-Adresse des Eigentümers beschränkt.",
-    "pointOneTitle": "Dein ATS, dein Server",
-    "pointOneBody": "Open Source und selbst gehostet. Bewerberdaten verlassen deine Infrastruktur nicht.",
-    "pointTwoTitle": "Recruiting mit weniger Routinearbeit",
-    "pointTwoBody": "Vorauswahl, Terminplanung und Bewerbungsprozess an einem Ort.",
-    "pointThreeTitle": "Unter deiner Kontrolle",
-    "pointThreeBody": "Keine nutzerbasierte Preisgestaltung und keine Anbieterbindung. Lade dein Team ein und beginne mit der Personalsuche.",
-    "brandHeading": "Richten wir deinen Recruiting-Arbeitsbereich ein.",
-    "tagline": "Bewerbermanagement als Open Source",
-    "github": "Harly auf GitHub"
-  },
-  "accessDemo": {
-    "title": "Demo öffnen",
-    "back": "Zurück zu den Stellen",
-    "intro": "Erkunde einen vorbereiteten Recruiting-Arbeitsbereich. Ändere Stellen, verschiebe Bewerber und probiere die Werkzeuge aus. Nichts davon ist dauerhaft.",
-    "verificationFailed": "Die Überprüfung ist fehlgeschlagen. Versuche es erneut.",
-    "capacity": "Die Demo ist gerade ausgelastet. Versuche es in ein paar Minuten erneut.",
-    "turnstileMissing": "Turnstile ist nicht konfiguriert (Site Key fehlt).",
-    "entering": "Demo wird geöffnet…",
-    "verifying": "Überprüfung läuft…",
-    "badge": "Produktdemo",
-    "brandHeading": "Probiere Harly aus.",
-    "pointOneTitle": "Es gibt viel zu entdecken",
-    "pointOneBody": "Bewerber, Stellen, Interviews, Angebote, Automatisierungen, Formulare, Auswertungen und mehr sind bereits eingerichtet.",
-    "pointTwoTitle": "Automatisierungen ausprobieren",
-    "pointTwoBody": "Erstelle einen Ablauf oder bearbeite einen vorhandenen, um zu sehen, was passiert.",
-    "pointThreeTitle": "Karriereseite erkunden",
-    "pointThreeBody": "Öffne das öffentliche Stellenportal wie ein Kandidat und bewirb dich dann vollständig auf eine Stelle."
-  },
   "accessInvitation": {
     "joinFailed": "Der Beitritt zum Arbeitsbereich ist fehlgeschlagen.",
     "acceptFailed": "Die Einladung konnte nicht angenommen werden.",
@@ -1234,62 +1187,6 @@
     "secure": "Schütze dein Konto",
     "securityActive": "Die Zwei-Faktor-Authentifizierung ist aktiv.",
     "or": "oder"
-  },
-  "accessOwnerOnboarding": {
-    "company": "Unternehmen",
-    "companyDesc": "Benenne deinen Recruiting-Arbeitsbereich",
-    "branding": "Branding",
-    "brandingDesc": "Logo, Farbe und Slogan",
-    "you": "Du",
-    "youDesc": "Foto und Berufsbezeichnung",
-    "createFailed": "Dein Arbeitsbereich konnte nicht erstellt werden.",
-    "brandingFailed": "Das Branding konnte nicht gespeichert werden.",
-    "titleFailed": "Deine Berufsbezeichnung konnte nicht gespeichert werden.",
-    "photoFailed": "Dein Foto konnte nicht gespeichert werden.",
-    "finishFailed": "Die Einrichtung konnte nicht abgeschlossen werden.",
-    "finish": "Einrichtung abschließen",
-    "continue": "Weiter",
-    "railTitle": "Einrichtung",
-    "railFootnote": "Jeder Schritt ist optional und dauert nur Sekunden. Du kannst alles später in den Einstellungen ändern.",
-    "greeting": "Willkommen, {name}",
-    "companyQuestion": "Wie heißt dein Unternehmen?",
-    "companyHelp": "Bewerber sehen diesen Namen auf deiner Karriereseite und in E-Mails. Wenn du diesen Schritt überspringst, verwenden wir einen Platzhalter, den du später ändern kannst.",
-    "companyName": "Unternehmensname",
-    "brandHeading": "Gestalte deinen Auftritt",
-    "brandHelp": "Füge dein Logo, einen Slogan und eine Akzentfarbe hinzu. Alles ist optional und später änderbar.",
-    "logoHint": "Quadratisches Logo · PNG, JPG, SVG oder WEBP",
-    "taglinePlaceholder": "Ein kurzer Satz über dein Unternehmen",
-    "customColor": "Eigene Farbe",
-    "profileHeading": "Zeig, wer du bist",
-    "profileHelp": "Dein Foto und deine Berufsbezeichnung erscheinen bei deinen Aktivitäten und für das Recruiting-Team. Optional.",
-    "photoHint": "Profilfoto · PNG, JPG oder WEBP",
-    "titlePlaceholder": "Leitung Recruiting",
-    "useColor": "{color} verwenden",
-    "companyLogo": "Unternehmenslogo",
-    "tagline": "Slogan der Karriereseite",
-    "accent": "Markenfarbe",
-    "custom": "Eigene Farbe",
-    "photo": "Profilfoto",
-    "jobTitle": "Deine Berufsbezeichnung",
-    "logoHelp": "Wird als App-Symbol und auf der Karriereseite angezeigt. Ein quadratisches Format eignet sich am besten.",
-    "photoHelp": "Wird in deinem Profil und neben deinen Aktivitäten angezeigt.",
-    "createJob": "Erstelle deine erste Stelle",
-    "createJobHelp": "Beschreibe die Stelle und veröffentliche sie dann",
-    "invite": "Lade dein Team ein",
-    "inviteHelp": "Optional. Füge jederzeit Teammitglieder hinzu",
-    "import": "Bewerber importieren",
-    "importHelp": "Aus einer CSV-Datei",
-    "connectAi": "KI verbinden (optional)",
-    "connectAiHelp": "Nutze deinen eigenen Anbieter für Vorauswahl und Entwürfe",
-    "workspaceCreated": "Arbeitsbereich erstellt",
-    "brandingSaved": "Karriereseite gestaltet",
-    "profileSaved": "Profil aktualisiert",
-    "ready": "{workspace} ist bereit",
-    "workspace": "Dein Arbeitsbereich",
-    "readyHelp": "Du kannst sofort mit dem Recruiting beginnen. Das ist erledigt und das kannst du als Nächstes tun.",
-    "dashboard": "Zum Dashboard",
-    "companyPlaceholder": "Acme Recruiting",
-    "defaultWorkspaceName": "Arbeitsbereich von {name}"
   },
   "accessAuthErrors": {
     "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
@@ -6024,9 +5921,6 @@
       }
     },
     "demo": {
-      "demoEntryButton": {
-        "cta": "ATS entdecken"
-      },
       "sandboxBoardRibbon": {
         "preview": "Vorschau der Harly-Demo-Sandbox",
         "expires": "läuft um {time} UTC ab",
@@ -6035,19 +5929,6 @@
       },
       "demoLockedNotice": {
         "default": "In der Demo deaktiviert: Diese Aktion würde die Kontosicherheit ändern oder Daten außerhalb deiner Sandbox senden."
-      },
-      "demoCandidatePortalCard": {
-        "title": "Sehen, was diese Person sieht",
-        "description": "Öffnet das Kandidatenportal als diese Beispielperson: Bewerbungen, Phasen, Interviews und Dokumentanfragen. Ohne E-Mail oder Anmeldung.",
-        "open": "Als Kandidat ansehen",
-        "error": "Das Kandidatenportal konnte nicht geöffnet werden. Versuche es erneut."
-      },
-      "demoPortalEntry": {
-        "title": "Du erkundest die Demo?",
-        "description": "Überspringe die Anmeldung und sieh das Portal als einer der Beispielkandidaten: Bewerbungen, Interviews und Dokumentanfragen.",
-        "open": "Als Beispielkandidat erkunden",
-        "opening": "Wird geöffnet…",
-        "error": "Das Kandidatenportal konnte nicht geöffnet werden. Versuche es erneut."
       }
     },
     "developers": {
@@ -6218,7 +6099,7 @@
         "createEndpointFailed": "Endpoint konnte nicht erstellt werden.",
         "endpointFormDescription": "Harly sendet für jedes ausgewählte Ereignis eine JSON-Nutzlast per POST an diese URL.",
         "endpointUrl": "Endpoint-URL",
-        "endpointUrlPlaceholder": "https://example.com/webhooks/harly",
+        "endpointUrlPlaceholder": "https://example.com/webhooks/plomum",
         "endpointUrlHelp": "Muss eine öffentliche HTTPS-Adresse sein. Private und lokale Adressen sind gesperrt.",
         "descriptionOptional": "Beschreibung (optional)",
         "descriptionPlaceholder": "z. B. Slack-Benachrichtigung",
@@ -9181,80 +9062,6 @@
       },
       "taskUi": {
         "noDate": "Kein Datum"
-      }
-    },
-    "updates": {
-      "autoUpdateCard": {
-        "title": "Updates außerhalb der Arbeitszeit automatisch installieren",
-        "description": "Sobald ein Release veröffentlicht wird, installiert der Updater es im Zeitfenster unten. Harly ist während des Neustarts einige Minuten nicht erreichbar. Vorher wird ein Backup erstellt.",
-        "enableAriaLabel": "Updates automatisch installieren",
-        "on": "An",
-        "off": "Aus",
-        "whichReleases": "Welche Releases",
-        "patchOnly": "Nur Patch-Releases (0.2.4 → 0.2.5)",
-        "patchAndMinor": "Patch- und Minor-Releases (0.2.4 → 0.3.0)",
-        "releasesNote": "Major-Releases werden nie automatisch installiert. Eine Version, die einmal fehlgeschlagen ist, wird ebenfalls nicht automatisch erneut versucht.",
-        "daysLabel": "Tage",
-        "weekdays": {
-          "mon": "Mo",
-          "tue": "Di",
-          "wed": "Mi",
-          "thu": "Do",
-          "fri": "Fr",
-          "sat": "Sa",
-          "sun": "So"
-        },
-        "from": "Von",
-        "until": "Bis",
-        "timeZone": "Zeitzone",
-        "overnightNote": "Dieses Zeitfenster läuft über Nacht: Es beginnt am ausgewählten Tag und endet am nächsten Morgen.",
-        "hoursMustDiffer": "Start- und Endstunde müssen sich unterscheiden.",
-        "pickDay": "Wähle mindestens einen Tag aus.",
-        "nextWindow": "Das nächste Zeitfenster beginnt {when} ({timeZone}).",
-        "nothingInstalled": "Solange diese Option aus ist, wird nichts automatisch installiert.",
-        "save": "Speichern",
-        "saved": "Einstellungen für automatische Updates gespeichert."
-      },
-      "updatesPanel": {
-        "checkedToast": "Release-Kanal geprüft.",
-        "updateQueuedToast": "Update eingeplant. Der Updater startet es innerhalb einer Minute.",
-        "updateAvailable": "{version} verfügbar",
-        "upToDate": "Aktuell",
-        "notChecked": "Nicht geprüft",
-        "title": "Harly-Version",
-        "description": "Updates installiert der Updater, der auf deinem Server läuft. Harly erstellt zuerst ein Backup, lädt dann das neue Release, migriert die Datenbank und startet neu.",
-        "checkNow": "Jetzt prüfen",
-        "running": "Läuft",
-        "latestStable": "Neueste stabile Version",
-        "unknown": "Unbekannt",
-        "lastChecked": "Zuletzt geprüft",
-        "never": "Nie",
-        "checksDisabledTitle": "Update-Prüfungen sind ausgeschaltet",
-        "checksDisabled": "Auf dieser Installation ist HARLY_DISABLE_UPDATE_CHECK gesetzt, daher wird der Release-Kanal nie kontaktiert. Führe <code>harly update</code> auf dem Server aus, um manuell zu aktualisieren.",
-        "checkErrorTitle": "Release-Kanal nicht erreichbar",
-        "checkError": "{error}. Harly versucht es gleich erneut.",
-        "versionAvailable": "Harly {version} ist verfügbar",
-        "versionAvailableMajor": "Harly {version} ist verfügbar (Major-Release)",
-        "readReleaseNotes": "Release-Notes lesen",
-        "updateNow": "Jetzt aktualisieren",
-        "updaterOfflineTitle": "Der Updater auf dem Server läuft nicht",
-        "updaterOffline": "{lastSeen, select, yes {Zuletzt gemeldet {when}.} other {Hat sich noch nie gemeldet.}} Führe auf dem Server <code>harly updater install-service</code> aus (oder <code>harly updater run</code> in einem Terminal), um Ein-Klick- und automatische Updates zu aktivieren. Bis dahin aktualisierst du mit <code>harly update</code>.",
-        "recentUpdates": "Letzte Updates",
-        "automatic": "automatisch",
-        "manual": "manuell",
-        "updaterLog": "Updater-Log",
-        "updateDialogTitle": "Harly auf {version} aktualisieren?",
-        "latestVersionFallback": "die neueste Version",
-        "updateDialogDescription": "Harly ist während des Neustarts einige Minuten nicht erreichbar. Alle, die es nutzen, einschließlich Kandidaten in Bewerbungsformularen, sehen bis dahin einen Fehler.",
-        "acknowledge": "Mir ist bewusst, dass Harly kurz nicht erreichbar sein wird",
-        "backupStep": "Vorher wird ein Backup der Datenbank und der Uploads erstellt und im Ordner <code>backups</code> auf dem Server gespeichert.",
-        "downloadStep": "Das neue Release wird heruntergeladen und die Datenbank migriert.",
-        "rollbackStep": "Schlägt das Update danach fehl, stellt der Updater das Backup wieder her und startet die vorherige Version.",
-        "activeTitle": "{status}: {from} → {to}",
-        "waitingForUpdater": "Warte auf den Updater.",
-        "activeRequested": "{message} Angefordert {when}.",
-        "activeDowntime": "{message} Angefordert {when}. Harly ist einige Minuten nicht erreichbar; diese Seite verbindet sich automatisch wieder.",
-        "cancelRequest": "Anfrage abbrechen"
       }
     },
     "workspaces": {
@@ -12658,17 +12465,6 @@
         "start": "Starten"
       }
     },
-    "updates": {
-      "status": {
-        "pending": "Warte auf den Updater",
-        "claimed": "Wird gestartet",
-        "running": "Wird aktualisiert",
-        "succeeded": "Aktualisiert",
-        "failed": "Fehlgeschlagen",
-        "rolled_back": "Zurückgesetzt",
-        "cancelled": "Abgebrochen"
-      }
-    },
     "storageValidation": {
       "resumeType": "Lade einen Lebenslauf als PDF, DOC oder DOCX hoch.",
       "resumeTooLarge": "Der Lebenslauf darf höchstens 10 MB groß sein.",
@@ -14360,25 +14156,6 @@
         "failed": "Etwas ist schiefgelaufen. Versuch es erneut."
       }
     },
-    "updates": {
-      "actions": {
-        "onlyOwners": "Nur Inhaber des Workspaces können Updates verwalten.",
-        "somethingWrong": "Etwas ist schiefgelaufen.",
-        "checkFailed": "Updates konnten nicht geprüft werden: {reason}",
-        "upToDate": "Harly ist bereits auf dem neuesten Stand.",
-        "versionChanged": "Version {version} wurde veröffentlicht, während diese Seite geöffnet war. Prüfe sie und bestätige erneut.",
-        "updaterNotConnected": "Der Updater auf dem Host ist nicht verbunden. Starte ihn mit `harly updater run` und versuch es dann erneut.",
-        "alreadyInProgress": "Ein Update läuft bereits.",
-        "alreadyPickedUp": "Der Updater hat diese Anfrage schon übernommen, daher kann sie nicht mehr abgebrochen werden.",
-        "invalidSettings": "Diese Einstellungen sind ungültig.",
-        "window": {
-          "noDays": "Wähle mindestens einen Tag aus.",
-          "hours": "Die Stunden müssen zwischen 0 und 23 liegen.",
-          "sameHours": "Das Zeitfenster braucht eine Startstunde, die sich von der Endstunde unterscheidet.",
-          "timezone": "Unbekannte Zeitzone."
-        }
-      }
-    },
     "people": {
       "username": {
         "tooShort": "Der Benutzername muss mindestens {min} Zeichen lang sein.",
@@ -14399,13 +14176,6 @@
         "nameRequired": "Gib deinem Assistenten einen Namen.",
         "nameTooLong": "Verwende höchstens {max} Zeichen.",
         "avatarUrlInvalid": "Der Avatar muss eine gültige URL sein."
-      }
-    },
-    "demo": {
-      "candidatePortal": {
-        "unavailable": "Das Portal als Kandidat anzusehen ist nur in deinem Demo-Arbeitsbereich verfügbar.",
-        "seededOnly": "Nur die Beispielkandidaten der Demo können im Portal angesehen werden.",
-        "portalOff": "Aktiviere das Kandidatenportal in den Einstellungen, um es als Kandidat anzusehen."
       }
     },
     "compliance": {

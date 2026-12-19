@@ -12,8 +12,6 @@ export BETTER_AUTH_SECRET=build-only-better-auth-secret-000000000000
 export AI_ENCRYPTION_KEY=build-only-ai-encryption-key-0000000000000
 export STORAGE_UPLOAD_SECRET=build-only-storage-secret-000000000000000
 export CRON_SECRET=build-only-cron-secret-000000000000000000
-export HARLY_SETUP_SECRET=build-only-setup-secret-0000000000000000
-export HARLY_INITIAL_ADMIN_EMAIL=owner@example.com
 
 opennextjs-cloudflare build "$@"
 pdfjs_assets=.open-next/assets/_harly/pdfjs

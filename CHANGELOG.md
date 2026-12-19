@@ -35,7 +35,7 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Fixed
 
-- Setup, demo entry, auth, invite/join, candidate portal sign-in and public footers/legal pages no longer show Harly branding or illegible white-on-light brand panels: panels are fixed Grafite with the official Plomum light signature, light surfaces use the dark signature, pt-BR/en interface text says Plomum / Plomum People (functional `HARLY_*` env names and `harly` CLI commands in operator hints are unchanged), and text/control contrast meets WCAG AA with 48px touch targets on those screens.
+- Auth, invite/join, candidate portal sign-in and public footers/legal pages no longer show Harly branding or illegible white-on-light brand panels: panels are fixed Grafite with the official Plomum light signature, light surfaces use the dark signature, pt-BR/en interface text says Plomum / Plomum People (functional `HARLY_*` env names and `harly` CLI commands in operator hints are unchanged), and text/control contrast meets WCAG AA with 48px touch targets on those screens.
 - Plomum logo now follows the theme: `plomum_light.svg` on dark backgrounds, `plomum_dark.svg` on light (auth lockup, onboarding fallback, favicon by color scheme).
 
 - Workers home page returned 500: sharp (native libvips, loaded via `node:module` with `import.meta.url` undefined in additional modules) was still in the handler graph through resume-photo extraction and the Next.js image optimizer. The Workers build now stubs sharp, swaps resume-photo extraction for a best-effort null-returning version, serves `next/image` unoptimized (image conversion stays on the Cloudflare Images binding), and the entry `require` shim falls back to a valid base URL so `node:crypto/fs/path/os/util/stream` external loads resolve.
@@ -47,6 +47,13 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 - Cloudflare Workers deploy no longer fails startup validation (error 10021): the OpenNext handler ships as unbundled additional modules loaded on first request instead of one ~58 MB startup script, and the package check now fails if the entry module grows past 2 MiB.
 
 - The Cloudflare Workers package no longer bundles every locale catalog into the Worker script: imports through the `@/i18n/catalogs` alias now use the asset-backed catalogs like the relative imports already did, bringing the upload back under Cloudflare's 64 MiB limit. All languages keep working on Workers.
+
+### Removed
+
+- Harly first-run setup is gone: no public `/setup` screen and no `/api/setup/*` endpoints. Staff accounts and the single Plomum workspace are provisioned only by Cloudflare Access sign-in; account creation through the app stays invite-only, and `HARLY_SETUP_SECRET` / `HARLY_INITIAL_ADMIN_EMAIL` are no longer read or required in production (leftover values in the environment are ignored).
+- Public demo entry is gone: no `/enter` screen, no `/api/demo/*` sign-in and no demo-reset cron. The legacy `DEMO_MODE` outbound-effect guards remain in code but there is no demo sign-in path, and `DEMO_MODE` no longer bypasses the Cloudflare Access staff gate.
+- Generic owner onboarding that asked to create a workspace/company is gone; owners/admins go straight to the dashboard and invited members keep the short personal onboarding. Public sign-up without an invitation now always shows the invite-only message.
+- In-app self-host updater is gone: no Settings → Updates page and no `/api/updater/*` endpoints (the Workers deployment is updated by deploying, not from inside the app). Harly product links (GitHub/docs/issues/beta badge) were removed from the account menu.
 
 ## [0.6.2] - 2026-12-10
 
