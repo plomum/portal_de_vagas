@@ -30,7 +30,7 @@
     "db:seed": "pnpm --filter @harly/db db:seed",
     "db:seed:demo": "pnpm --filter @harly/db db:seed:demo",
     "build:workers": "pnpm --filter web build:workers",
-    "deploy:workers": "pnpm --filter web exec wrangler deploy"
+    "deploy:workers": "pnpm --filter web exec wrangler deploy --no-upload-source-maps"
   },
   "devDependencies": {
     "dotenv": "^18.0.10",

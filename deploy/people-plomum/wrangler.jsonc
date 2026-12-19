@@ -9,13 +9,13 @@
   // ou apontar `wrangler deploy --config` para este arquivo a partir de
   // apps/web ajustando os caminhos relativos (main/assets).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "people-plomum",
+  "name": "portal-de-vagas",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // Self-reference precisa apontar para o MESMO nome do Worker.
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "people-plomum" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portal-de-vagas" }],
   // Domínio principal. Custom domain cria o registro DNS e o certificado.
   "routes": [{ "pattern": "people.plomum.com", "custom_domain": true }],
   // Cron de 1 min semeia os Durable Objects de jobs (19 jobs do Harly).
@@ -30,6 +30,9 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HarlyJob", "HarlyRealtime"] }],
   "minify": true,
+  // Sourcemaps somam >120 MiB e estouram o limite de 60 MiB do upload
+  // (erro 10021). Nunca subir sourcemaps deste Worker.
+  "upload_source_maps": false,
   // cpu_ms 300000 (5 min) exige Workers Paid. No plano gratuito o limite é
   // 10 ms de CPU por requisição — inviável para o Harly. Ver relatório.
   "limits": { "cpu_ms": 300000 },
@@ -40,7 +43,13 @@
     "HARLY_URL": "https://people.plomum.com",
     "HARLY_APP_NAME": "Plomum People",
     "HARLY_ORG_NAME": "Plomum",
-    "EMAIL_FROM": "Plomum <vagas@plomum.com.br>"
+    "EMAIL_FROM": "Plomum People <noreply@plomum.com>",
+    // Vars públicas (não-segredo) declaradas aqui para o deploy não apagar
+    // as que foram criadas no dashboard. Segredos ficam via secret put.
+    "HARLY_INITIAL_ADMIN_EMAIL": "pedro.rosemberg@plomum.com",
+    "S3_BUCKET": "people-plomum-files",
+    "S3_ENDPOINT": "https://0f0701dff973e70115d89abf55ed224d.r2.cloudflarestorage.com",
+    "S3_REGION": "auto"
   }
   // NÃO há binding Hyperdrive: o Harly usa locks de sessão e NOTIFY do
   // PostgreSQL; pooler transacional (Hyperdrive) quebra esse comportamento

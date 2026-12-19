@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
     HARLY_WORKERS_RUNTIME: workersBuild ? "1" : "0",
   },
   output: "standalone",
+  productionBrowserSourceMaps: false,
   outputFileTracingRoot: path.join(process.cwd(), "../.."),
   outputFileTracingExcludes: {
     "/*": ["src/lib/ai/surfaces/*.ts"],
