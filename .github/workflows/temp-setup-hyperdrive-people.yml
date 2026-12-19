@@ -40,7 +40,7 @@ jobs:
           UUID_RE='[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
           wrangler cert list > cert-list.txt 2>&1 || true
           cat cert-list.txt
-          CA_ID=$(grep -i 'supabase-root-2021' cert-list.txt | grep -Eoi "$UUID_RE" | head -n1 || true)
+          CA_ID=$(awk '/^ID:/{id=$2} /Name: supabase-root-2021/{print id}' cert-list.txt | head -n1)
           if [ -z "$CA_ID" ]; then
             wrangler cert upload certificate-authority --name supabase-root-2021 --ca-cert prod-ca-2021.crt | tee cert-upload.txt
             CA_ID=$(grep -Eoi "$UUID_RE" cert-upload.txt | head -n1)
