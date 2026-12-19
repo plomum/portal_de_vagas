@@ -1,6 +1,5 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -10,7 +9,7 @@ import { simpleParser } from "mailparser";
 import { getLocalUploadPath } from "@harly/storage";
 import { pinMailHost } from "@/lib/mailbox/host-policy";
 
-import { applications, candidates, db, mailAttachments, mailMessages, mailThreads, mailboxes, advisoryLockSql } from "@harly/db";
+import { acquireRuntimeLease, applications, candidates, db, mailAttachments, mailMessages, mailThreads, mailboxes } from "@harly/db";
 
 import { getMailboxConfig } from "@/lib/mailbox/config";
 import { createLogger } from "@/lib/logger";
@@ -271,21 +270,11 @@ async function syncMailboxOnce(workspaceId: string): Promise<{ imported: number;
 
 /** Prevent settings actions and scheduler replicas from syncing one workspace concurrently. */
 export async function syncMailbox(workspaceId: string): Promise<{ imported: number; skipped: number }> {
-  const digest = createHash("sha256").update(`mailbox:${workspaceId}`).digest();
-  const keyHi = digest.readInt32BE(0);
-  const keyLo = digest.readInt32BE(4);
-  const connection = await advisoryLockSql("mailbox").reserve();
+  const lease = await acquireRuntimeLease(`mailbox:${workspaceId}`);
+  if (!lease) return { imported: 0, skipped: 0 };
   try {
-    const [row] = await connection`
-      select pg_try_advisory_lock(${keyHi}, ${keyLo}) as locked
-    `;
-    if (!row?.locked) return { imported: 0, skipped: 0 };
-    try {
-      return await syncMailboxOnce(workspaceId);
-    } finally {
-      await connection`select pg_advisory_unlock(${keyHi}, ${keyLo})`;
-    }
+    return await syncMailboxOnce(workspaceId);
   } finally {
-    connection.release();
+    await lease.release();
   }
 }

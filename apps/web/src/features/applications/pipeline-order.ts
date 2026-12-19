@@ -1,6 +1,8 @@
 import "server-only";
 
-import { sql, type SQLWrapper } from "drizzle-orm";
+import type { SQLWrapper } from "drizzle-orm";
+
+import { lockRuntimeKey } from "@harly/db";
 
 type TransactionWithExecute = {
   execute?: (query: string | SQLWrapper) => unknown;
@@ -18,7 +20,5 @@ export async function lockApplicationPipelineOrder(
 ): Promise<void> {
   if (typeof tx.execute !== "function") return;
 
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`${workspaceId}:${stageId}`}, 0))`,
-  );
+  await lockRuntimeKey(tx, `pipeline-order:${workspaceId}:${stageId}`);
 }

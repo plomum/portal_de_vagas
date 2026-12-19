@@ -101,10 +101,30 @@ function hasVerifiedDatabaseUrl(value) {
     url.searchParams.get("sslmode") === "verify-full";
 }
 
+/**
+ * Database route. Workers TCP sockets validate TLS only against public CA
+ * roots and reject custom-CA options, so a direct connection can never
+ * verify a private-CA endpoint such as Supabase (its root is private);
+ * `sslmode=require` fails the same handshake because the runtime always
+ * verifies. The Hyperdrive binding is therefore the production route:
+ * Cloudflare holds the TLS leg to the origin with the uploaded Supabase CA
+ * at verify-full, and the Worker speaks to Hyperdrive inside Cloudflare's
+ * network. The binding's connection string is the only URL accepted
+ * without sslmode=verify-full, and only because it comes from the binding,
+ * never from configuration. Direct DATABASE_URL stays as the fallback for
+ * public-CA endpoints and must keep verify-full.
+ */
+function databaseUrl(env) {
+  const hyperdrive = env.HYPERDRIVE?.connectionString;
+  if (typeof hyperdrive === "string" && hyperdrive !== "") return hyperdrive;
+  return hasVerifiedDatabaseUrl(env.DATABASE_URL) ? env.DATABASE_URL : null;
+}
+
 const worker = {
   async fetch(request, env, ctx) {
-    if (!hasVerifiedDatabaseUrl(env.DATABASE_URL)) {
-      return Response.json({ error: "Workers requires a PostgreSQL URL with verified TLS." }, {
+    const connectionString = databaseUrl(env);
+    if (!connectionString) {
+      return Response.json({ error: "Workers requires a Hyperdrive binding or a PostgreSQL URL with verified TLS." }, {
         status: 503,
         headers: { "Cache-Control": "no-store" },
       });
@@ -127,7 +147,7 @@ const worker = {
       rejectResponse = reject;
     });
     const { openNext, withDatabaseScope, renderWorkerSvg } = await loadRuntime();
-    const lifetime = withDatabaseScope(env.DATABASE_URL, async () => {
+    const lifetime = withDatabaseScope(connectionString, async () => {
       try {
         const catalogs = await getCatalogs(request, env.ASSETS);
         const readFont = () => getFont(request, env.ASSETS);
@@ -164,8 +184,8 @@ const worker = {
   },
 
   scheduled(_event, env, ctx) {
-    if (!hasVerifiedDatabaseUrl(env.DATABASE_URL)) {
-      throw new Error("Workers requires a PostgreSQL URL with verified TLS.");
+    if (!databaseUrl(env)) {
+      throw new Error("Workers requires a Hyperdrive binding or a PostgreSQL URL with verified TLS.");
     }
     ctx.waitUntil(import("./cloudflare/jobs.js").then(({ seedSchedules }) => seedSchedules(env)));
   },

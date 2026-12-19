@@ -3242,6 +3242,20 @@ export const cronRuns = pgTable(
 );
 
 /**
+ * Mutual-exclusion rows replacing PostgreSQL advisory locks, which
+ * transactional poolers (Hyperdrive) do not preserve. `xact:` rows are
+ * locked with SELECT ... FOR UPDATE inside a transaction; `lease:` rows
+ * carry an owner and expiry for work that outlives one transaction.
+ * See src/locks.ts.
+ */
+export const runtimeLeases = pgTable("runtime_leases", {
+  key: text("key").primaryKey(),
+  owner: uuid("owner"),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  ...timestamps(),
+});
+
+/**
  * Instance-wide updater state (a single row). The web app never touches
  * Docker: it records what the release channel offers and when the host-side
  * updater (`harly updater run`) last polled, and the updater does the work.

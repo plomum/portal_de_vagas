@@ -82,9 +82,18 @@
     "S3_ENDPOINT": "https://0f0701dff973e70115d89abf55ed224d.r2.cloudflarestorage.com",
     "S3_REGION": "auto"
   }
-  // NÃO há binding Hyperdrive: o Harly usa locks de sessão e NOTIFY do
-  // PostgreSQL; pooler transacional (Hyperdrive) quebra esse comportamento
-  // (apps/docs/deployment/cloudflare.mdx). DATABASE_URL aponta direto para o
-  // endpoint direto/session pooler do Supabase ou Neon, com sslmode=verify-full.
+  // Binding Hyperdrive OBRIGATÓRIO em produção com Supabase: sockets TCP do
+  // Workers só validam CA pública e recusam CA customizada, e a CA do
+  // Supabase é privada — conexão direta falha o handshake TLS mesmo com
+  // sslmode=require (o runtime sempre verifica). O Hyperdrive segura a
+  // perna TLS até a origem com a CA do Supabase enviada à conta, em
+  // verify-full. Criar a config (cache desligado) e preencher o id:
+  //   wrangler cert upload certificate-authority --ca-cert prod-ca-2021.crt --name supabase-root-2021
+  //   wrangler hyperdrive create people-plomum-db --connection-string="<session pooler 5432>" --ca-certificate-id <CA_ID> --sslmode verify-full --caching-disabled
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<HYPERDRIVE_ID>" }],
+  // Locks advisory foram substituídos por runtime_leases e o realtime já
+  // usa Durable Objects, então o pool transacional não quebra semântica.
+  // DATABASE_URL direta continua só como fallback verify-full (CA pública)
+  // e para migrations fora do Workers.
   // NÃO há binding R2: o storage usa a API S3 do R2 via variáveis S3_*.
 }

@@ -6,6 +6,7 @@ import { sso } from "@better-auth/sso";
 
 import {
   db,
+  lockRuntimeKey,
   schema,
   organization as organizationTable,
   workspaceSettings,
@@ -360,7 +361,7 @@ function getSocialProviders() {
 
 async function organizationExists(): Promise<boolean> {
   const result = await db.transaction(async (tx) => {
-    await tx.execute(sql`select pg_advisory_xact_lock(919191)`);
+    await lockRuntimeKey(tx, "organization-exists");
     const [row] = await tx
       .select({ id: organizationTable.id })
       .from(organizationTable)

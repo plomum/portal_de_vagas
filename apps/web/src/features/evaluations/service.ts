@@ -11,6 +11,7 @@ import {
   evaluationCriteria,
   evaluationCriterionResults,
   evaluationJobs,
+  lockRuntimeKey,
   evaluationRubrics,
 } from "@harly/db";
 import type { CandidateScore } from "@/lib/ai/schemas";
@@ -271,9 +272,7 @@ export async function persistCandidateEvaluation(
     // Serialize evaluations of one application: repeated "Regenerate" clicks,
     // an MCP call and an automation can land together, and each must see the
     // evaluation the previous one wrote.
-    await tx.execute(
-      sql`select pg_advisory_xact_lock(hashtextextended(${`candidate-evaluation:${input.workspaceId}:${input.applicationId}`}, 0))`,
-    );
+    await lockRuntimeKey(tx, `candidate-evaluation:${input.workspaceId}:${input.applicationId}`);
     const rubricId = input.rubricId ?? (await ensureRubric(tx, input));
     values.rubricId = rubricId;
 

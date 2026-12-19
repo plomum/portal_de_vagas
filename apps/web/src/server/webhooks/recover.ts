@@ -5,6 +5,7 @@ import { and, asc, eq, gte, inArray, lte, notExists, sql } from "drizzle-orm";
 import {
   db,
   domainEventOutbox,
+  lockRuntimeKey,
   webhookDeliveries,
   webhookEndpoints,
 } from "@harly/db";
@@ -107,9 +108,7 @@ export async function recoverWebhookDeliveries(
     // Check again under a lock on this (endpoint, event): an overlapping run
     // or the fast path must not add a second delivery.
     const inserted = await database.transaction(async (tx) => {
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`webhook-recovery:${row.endpointId}:${row.eventId}`}, 0))`,
-      );
+      await lockRuntimeKey(tx, `webhook-recovery:${row.endpointId}:${row.eventId}`);
       const [existing] = await tx
         .select({ id: webhookDeliveries.id })
         .from(webhookDeliveries)

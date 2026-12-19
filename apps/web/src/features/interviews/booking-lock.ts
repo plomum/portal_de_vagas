@@ -1,6 +1,8 @@
 import "server-only";
 
-import { sql, type SQL } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+
+import { lockRuntimeKey } from "@harly/db";
 
 type TransactionExecutor = {
   execute(query: SQL): Promise<unknown> | unknown;
@@ -21,7 +23,5 @@ export async function lockInterviewerSchedule(
   interviewerId: string,
 ): Promise<void> {
   const lockKey = `${workspaceId}:${interviewerId}`;
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))`,
-  );
+  await lockRuntimeKey(tx, `booking:${lockKey}`);
 }

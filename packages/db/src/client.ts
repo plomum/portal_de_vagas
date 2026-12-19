@@ -71,18 +71,14 @@ export function createDatabaseClient(connectionString = getDatabaseUrl()) {
 }
 
 type DatabaseClient = ReturnType<typeof createDatabaseClient>;
-type LockClient = ReturnType<typeof postgres>;
-
 type DatabaseScope = {
   connectionString: string;
   database?: DatabaseClient;
-  lockClients: Partial<Record<AdvisoryLockScope, LockClient>>;
   closed: boolean;
 };
 
 declare global {
   var harlyDatabase: DatabaseClient | undefined;
-  var harlyAdvisoryLockClients: Partial<Record<AdvisoryLockScope, LockClient>> | undefined;
   var harlyDatabaseScope: AsyncLocalStorage<DatabaseScope> | undefined;
 }
 
@@ -120,15 +116,13 @@ export async function withDatabaseScope<T>(
   if (!connectionString.trim()) throw new Error("A database connection URL is required.");
   if (activeScope()?.connectionString === connectionString) return run();
 
-  const scope: DatabaseScope = { connectionString, lockClients: {}, closed: false };
+  const scope: DatabaseScope = { connectionString, closed: false };
   return databaseScope.run(scope, async () => {
     try {
       return await run();
     } finally {
       scope.closed = true;
-      const clients = Object.values(scope.lockClients);
-      if (scope.database) clients.push(scope.database.sql);
-      await Promise.allSettled(clients.map((client) => client.end({ timeout: 2 })));
+      if (scope.database) await scope.database.sql.end({ timeout: 2 }).catch(() => undefined);
     }
   });
 }
@@ -174,34 +168,3 @@ export const sql = new Proxy(scopedSql as DatabaseClient["sql"], {
 });
 
 export { schema };
-
-/**
- * Small pools reserved for holding session-level advisory locks. A held lock
- * pins its connection for the whole job; reserving those from the main pool let
- * a burst of overlapping jobs take every connection while their own queries
- * (and web requests) waited for one, a self-deadlock. Each scope has its own
- * pool because locks nest: the mailbox-sync cron holds a "cron" lock while
- * syncMailbox takes a "mailbox" lock, so sharing one pool could deadlock the
- * same way. Created lazily, so a process that never takes a lock opens none.
- */
-export type AdvisoryLockScope = "cron" | "mailbox";
-
-const LOCK_POOL_DEFAULT_MAX: Record<AdvisoryLockScope, number> = { cron: 20, mailbox: 4 };
-const LOCK_POOL_ENV: Record<AdvisoryLockScope, string> = {
-  cron: "HARLY_DB_LOCK_POOL_MAX",
-  mailbox: "HARLY_DB_MAILBOX_LOCK_POOL_MAX",
-};
-
-export function advisoryLockSql(scope: AdvisoryLockScope): LockClient {
-  const request = activeScope();
-  if (request) {
-    const max = scope === "cron" ? 1 : 2;
-    return (request.lockClients[scope] ??= createPostgresClient(request.connectionString, max));
-  }
-  requireNodePools();
-  const pools = (globalThis.harlyAdvisoryLockClients ??= {});
-  return (pools[scope] ??= createPostgresClient(
-    getDatabaseUrl(),
-    positiveInteger(LOCK_POOL_ENV[scope], LOCK_POOL_DEFAULT_MAX[scope]),
-  ));
-}

@@ -32,6 +32,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Fixed
 
+- Workers database route: the Worker now prefers a Hyperdrive binding, because Workers TCP sockets validate TLS only against public CA roots and reject custom-CA options, so a direct connection can never verify Supabase's private CA (and `sslmode=require` fails the same handshake). Hyperdrive holds the origin TLS leg with the uploaded Supabase CA at `verify-full`; direct `DATABASE_URL` remains a `verify-full`-only fallback for public-CA endpoints. PostgreSQL advisory locks, which transactional poolers do not preserve, are replaced by `runtime_leases` row locks and heartbeat leases (migration 0172).
+
 - Cloudflare Workers deploy no longer fails startup validation (error 10021): the OpenNext handler ships as unbundled additional modules loaded on first request instead of one ~58 MB startup script, and the package check now fails if the entry module grows past 2 MiB.
 
 - The Cloudflare Workers package no longer bundles every locale catalog into the Worker script: imports through the `@/i18n/catalogs` alias now use the asset-backed catalogs like the relative imports already did, bringing the upload back under Cloudflare's 64 MiB limit. All languages keep working on Workers.

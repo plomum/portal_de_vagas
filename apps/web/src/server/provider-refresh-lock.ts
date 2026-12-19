@@ -1,8 +1,6 @@
 import "server-only";
 
-import { sql } from "drizzle-orm";
-
-import { db } from "@harly/db";
+import { db, lockRuntimeKey } from "@harly/db";
 
 /** Transaction handle passed to the critical section. */
 export type RefreshTransaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -24,9 +22,7 @@ export async function withProviderRefreshLock<T>(
   critical: (tx: RefreshTransaction) => Promise<T>,
 ): Promise<T> {
   return db.transaction(async (tx) => {
-    await tx.execute(
-      sql`select pg_advisory_xact_lock(hashtext(${LOCK_NAMESPACE}), hashtext(${`${workspaceId}:${provider}`}))`,
-    );
+    await lockRuntimeKey(tx, `${LOCK_NAMESPACE}:${workspaceId}:${provider}`);
     return critical(tx);
   });
 }

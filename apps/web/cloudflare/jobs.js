@@ -10,8 +10,15 @@ const pruneName = "prune-cron-runs";
 const pruneInterval = 4 * 60 * 60_000;
 const enabledJobs = (env) => activeJobs(env.DEMO_MODE === "true");
 
+function databaseUrl(env) {
+  // Same route as worker.js: Hyperdrive binding first (Cloudflare verifies
+  // the origin TLS leg with the uploaded CA), direct verify-full fallback.
+  return env.HYPERDRIVE?.connectionString || env.DATABASE_URL;
+}
+
 async function recordFallback(env, job, started, status, error) {
-  await withDatabaseScope(env.DATABASE_URL, async () => {
+  const { sql, withDatabaseScope } = await loadDb();
+  await withDatabaseScope(databaseUrl(env), async () => {
     await sql`
       insert into cron_runs (job, run_id, status, duration_ms, counters, error)
       select ${job.name}, ${crypto.randomUUID()}::uuid, ${status}::text,
@@ -46,7 +53,7 @@ export class HarlyJob extends DurableObject {
       if (job) await this.#run(job);
       else {
         const { sql, withDatabaseScope } = await loadDb();
-        await withDatabaseScope(this.env.DATABASE_URL, async () => {
+        await withDatabaseScope(databaseUrl(this.env), async () => {
         await sql`delete from cron_runs where created_at < now() - interval '30 days'`;
         });
       }

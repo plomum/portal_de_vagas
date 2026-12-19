@@ -19,6 +19,7 @@ import {
   jobStages,
   jobs,
   linesToPdf,
+  lockRuntimeKey,
   sampleDataItems,
   type StageKind,
 } from "@harly/db";
@@ -94,9 +95,7 @@ const CANDIDATE_EMAIL_INDEX = "candidates_workspace_email_idx";
 
 /** Serialises load and remove per workspace so two clicks cannot interleave. */
 function lockWorkspace(tx: Transaction, workspaceId: string) {
-  return tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${workspaceId}, 0))`,
-  );
+  return lockRuntimeKey(tx, `sample-data:${workspaceId}`);
 }
 
 function daysBefore(now: Date, days: number): Date {

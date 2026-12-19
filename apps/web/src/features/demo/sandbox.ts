@@ -8,6 +8,7 @@ import { demoSandboxSettings } from "@harly/config";
 import {
   db,
   deleteDemoSandbox,
+  lockRuntimeKey,
   member,
   organization,
   seedDemoWorkspace,
@@ -150,7 +151,7 @@ export async function createDemoSandbox(input: { style: DemoStyle }): Promise<De
     // queue on the advisory lock, so the cap cannot be overshot. Seeding, the
     // slow part, happens after the lock is released.
     await db.transaction(async (tx) => {
-      await tx.execute(dsql`SELECT pg_advisory_xact_lock(hashtext('harly-demo-sandbox-slots'))`);
+      await lockRuntimeKey(tx, "harly-demo-sandbox-slots");
       const live = await tx
         .select({ id: organization.id })
         .from(organization)
