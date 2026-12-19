@@ -5,6 +5,7 @@ export const LEGAL_PAGE_LABEL_KEYS: Record<LegalPageKey, string> = {
   privacyPolicy: "privacyPolicy",
   termsOfService: "termsOfService",
   cookiePolicy: "cookiePolicy",
+  securityPolicy: "securityPolicy",
   candidateNotice: "candidateNotice",
   aiTransparencyNotice: "aiTransparencyNotice",
 };

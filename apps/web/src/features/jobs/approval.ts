@@ -30,6 +30,7 @@ import {
   type JobStatusFailureCode,
 } from "./lifecycle";
 import { getPublishBlockers } from "./validation";
+import { ensureJobEnglishTranslation } from "./translation";
 
 /**
  * Job approval: a recruiter asks one named person to sign off on a draft job,
@@ -299,6 +300,10 @@ export async function decideJobApproval(input: {
     throw error;
   }
   await published.effects?.publish();
+  if (input.decision === "approved") {
+    const live = await loadLiveJob(workspaceId, request.jobId);
+    if (live?.status === "open") await ensureJobEnglishTranslation(live);
+  }
 
   await logAuditEvent({
     workspaceId,

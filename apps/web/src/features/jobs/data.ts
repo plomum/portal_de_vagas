@@ -56,6 +56,7 @@ import {
 import { normalizeValidThrough } from "./valid-through";
 import { normalizeTimeZone } from "@/features/reports/window";
 import { generateUniqueJobSlug } from "./slug";
+import { ensureJobEnglishTranslation } from "./translation";
 export { generateUniqueJobSlug };
 
 // Branding is sourced from the Better Auth `organization` (name/slug/logo) plus
@@ -583,6 +584,7 @@ export async function createJob(
   });
 
   if (effects) await effects.publish();
+  if (job.status === "open") await ensureJobEnglishTranslation(job);
   if (addedToTeam.length > 0) {
     await createNotification({
       workspaceId: workspace.id,
@@ -678,6 +680,10 @@ export async function updateJob(
   });
 
   if (effects) await effects.publish();
+  // Editing a live job refreshes its stored English translation when the
+  // pt-BR source changed (sourceHash check inside); drafts translate on
+  // publish, so no Workers AI neurons are spent on unpublished content.
+  if (job?.status === "open") await ensureJobEnglishTranslation(job);
   return job;
 }
 

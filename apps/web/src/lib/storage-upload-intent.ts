@@ -91,3 +91,18 @@ export function appendStorageUploadIntent(uploadUrl: string, intent: string): st
     ? `${url.pathname}${url.search}`
     : url.toString();
 }
+
+/**
+ * Same-origin upload URL served by this Worker (`/api/storage/upload`), which
+ * writes to R2/S3 server-side. Browser uploads must never PUT directly to a
+ * presigned bucket URL: the private bucket has no CORS policy, so the fetch
+ * dies in the browser ("Failed to fetch") before any handler runs. Every
+ * presign route handed to a browser returns this URL instead, for local and
+ * S3 storage alike (the upload route handles both).
+ */
+export function workerStorageUploadUrl(key: string, intent: string): string {
+  return appendStorageUploadIntent(
+    `/api/storage/upload?key=${encodeURIComponent(key)}`,
+    intent,
+  );
+}

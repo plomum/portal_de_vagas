@@ -58,10 +58,21 @@ function publicRedirectUrl(request: NextRequest, pathname: string): URL {
     process.env.HARLY_URL ??
     process.env.NEXT_PUBLIC_APP_URL ??
     process.env.BETTER_AUTH_URL;
+  let configuredHostname = "";
+  try {
+    configuredHostname = configuredOrigin
+      ? new URL(configuredOrigin).hostname
+      : "";
+  } catch {
+    configuredHostname = "";
+  }
   const origin =
-    configuredOrigin && new URL(configuredOrigin).hostname.endsWith(".plomum.com.br")
+    configuredHostname === "plomum.com.br" ||
+    configuredHostname.endsWith(".plomum.com.br")
       ? "https://people.plomum.com"
-      : (configuredOrigin ?? request.nextUrl.origin);
+      : configuredHostname
+        ? configuredOrigin!
+        : request.nextUrl.origin;
   return new URL(pathname, origin);
 }
 
@@ -328,7 +339,10 @@ async function route(request: NextRequest): Promise<NextResponse> {
   // Canonical host: people.plomum.com only. Any .plomum.com.br alias that
   // reaches the Worker moves to the canonical host; the canonical host
   // itself is never redirected away.
-  if (request.nextUrl.hostname.endsWith(".plomum.com.br")) {
+  if (
+    request.nextUrl.hostname === "plomum.com.br" ||
+    request.nextUrl.hostname.endsWith(".plomum.com.br")
+  ) {
     const canonical = new URL(pathname, "https://people.plomum.com");
     canonical.search = request.nextUrl.search;
     return NextResponse.redirect(canonical, { status: 301 });

@@ -100,6 +100,23 @@ describe("proxy for anonymous visitors", () => {
     }
   });
 
+  it("canonicalises any .plomum.com.br host to people.plomum.com, never the reverse", async () => {
+    for (const host of ["people.plomum.com.br", "vagas.plomum.com.br", "plomum.com.br"]) {
+      const response = await proxy(
+        new NextRequest(`https://${host}/jobs?x=1`),
+      );
+      expect(response.status, host).toBe(301);
+      expect(response.headers.get("location"), host).toBe(
+        "https://people.plomum.com/jobs?x=1",
+      );
+    }
+    const canonical = await proxy(
+      new NextRequest("https://people.plomum.com/jobs"),
+    );
+    expect(passesThrough(canonical)).toBe(true);
+    expect(canonical.headers.get("location")).toBeNull();
+  });
+
   it("marks sign-in and staff responses noindex, including redirects", async () => {
     for (const path of ["/login", "/signup", "/forgot-password", "/setup", "/portal/login", "/dashboard"]) {
       const response = await get(path);

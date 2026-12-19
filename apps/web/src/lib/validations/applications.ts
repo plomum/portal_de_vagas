@@ -401,6 +401,7 @@ export function createApplicationFormSchema(
 
 export const applicationFormSchema = createApplicationFormSchema({
   resumeRequired: true,
+  resumeFormats: ["pdf", "doc", "docx"],
   profileLinks: {
     linkedin: { enabled: true, required: false },
     github: { enabled: true, required: false },

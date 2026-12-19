@@ -5,7 +5,7 @@
  */
 import { z } from "zod";
 
-import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
+import { isLocale, locales, publicDefaultLocale, type Locale } from "@/i18n/config";
 
 export const careerTemplates = ["minimal", "playful", "ashby", "join", "showcase"] as const;
 export type CareerTemplate = (typeof careerTemplates)[number];
@@ -40,6 +40,71 @@ export type SocialPlatform = (typeof socialPlatforms)[number];
 
 export type CareerSocialLink = { platform: SocialPlatform; url: string };
 
+/**
+ * Footer link groups, organised like the plomum.com homepage: text links,
+ * never repeated generic "website" icons. `labelKey` resolves under
+ * `features.careerPage.careerFooter.links` in the message catalogs.
+ */
+export const PLOMUM_FOOTER_LINK_GROUPS = [
+  {
+    groupKey: "plomum",
+    links: [
+      { labelKey: "homepage", url: "https://www.plomum.com/" },
+      { labelKey: "portal", url: "https://people.plomum.com/" },
+      { labelKey: "suite", url: "https://suite.plomum.com/" },
+    ],
+  },
+  {
+    groupKey: "presence",
+    links: [
+      { labelKey: "crunchbase", url: "https://www.crunchbase.com/organization/plomum" },
+      { labelKey: "startupBase", url: "https://startupbase.app/startup/u-plomum-inova-simples" },
+      { labelKey: "linkedin", url: "https://www.linkedin.com/company/plomum82" },
+      { labelKey: "instagram", url: "https://www.instagram.com/plomum82" },
+      { labelKey: "github", url: "https://github.com/plomum" },
+    ],
+  },
+] as const;
+
+/** URLs already shown as footer text links; configured socials pointing at
+ *  them are duplicates and must not render again (the old 3x "Site" icons). */
+export const PLOMUM_FOOTER_LINK_URLS: ReadonlySet<string> = new Set(
+  PLOMUM_FOOTER_LINK_GROUPS.flatMap((g) => g.links.map((l) => l.url.replace(/\/$/, ""))),
+);
+
+/** Social profiles seeded into a new/reset career page footer. */
+export const DEFAULT_FOOTER_SOCIALS: CareerSocialLink[] = [
+  { platform: "linkedin", url: "https://www.linkedin.com/company/plomum82" },
+  { platform: "instagram", url: "https://www.instagram.com/plomum82" },
+  { platform: "github", url: "https://github.com/plomum" },
+];
+
+/** Legal pages that always appear in the footer, config or no config. */
+export const DEFAULT_FOOTER_LEGAL_LINKS = [
+  "privacy-policy",
+  "terms-of-service",
+  "cookie-policy",
+  "security-policy",
+] as const;
+
+/**
+ * Footer legal links: the automatic policies first, then any extra pages
+ * the workspace configured, deduplicated. Every slug here has built-in
+ * content (features/legal/default-legal-content.ts), so the internal
+ * /legal/<slug> links never 404 and never point at plomum.com.
+ */
+export function footerLegalLinks(
+  configured: readonly string[] | undefined,
+): string[] {
+  return [
+    ...DEFAULT_FOOTER_LEGAL_LINKS,
+    ...(configured ?? []).filter(
+      (slug) =>
+        !(DEFAULT_FOOTER_LEGAL_LINKS as readonly string[]).includes(slug),
+    ),
+  ];
+}
+
 export type CareerSeo = {
   /** Public pages are discoverable unless the workspace explicitly opts out. */
   indexable: boolean;
@@ -54,9 +119,9 @@ export type CareerPageConfig = {
   /** Empty string = not configured yet → public board falls back to legacy. */
   template: CareerTemplate | "";
   /**
-   * The career site's language, chosen by the recruiter. Every public career
-   * surface of the workspace (board, job and apply pages, legal pages, the
-   * embed widget) renders in it, whatever the visitor's own language.
+   * The language the career content was authored in (pt-BR by default).
+   * Visitors see pt-BR unless they explicitly pick English, in which case
+   * this content is auto-translated (see localize.ts).
    */
   language: Locale;
   hero: {
@@ -180,6 +245,52 @@ export const ENGLISH_PRESET_COPY = {
 };
 export type PresetCopy = typeof ENGLISH_PRESET_COPY;
 
+/** pt-BR seed copy, kept identical to pt-BR.json by config.test.ts. Jobs are
+ * authored in pt-BR first, so this is the default preset copy. */
+export const PT_BR_PRESET_COPY: PresetCopy = {
+  viewJobs: "Ver vagas",
+  getInTouch: "Fale conosco",
+  careers: "Carreiras",
+  joinUs: "Venha fazer parte",
+  overview: "Visão geral",
+  ourValues: "Nossos valores",
+  testimonials: "Depoimentos",
+  faq: "Perguntas frequentes",
+  ourOpenPositions: "Nossas vagas abertas",
+  openPositions: "Vagas abertas",
+  howWeHire: "Como contratamos",
+  about: "Sobre",
+  benefits: "Benefícios",
+  showcaseHeadline: "Construa o que vem por aí com a gente",
+  seeOpenRoles: "Ver vagas abertas",
+  inNumbers: "Em números",
+  whyYoullLikeIt: "Por que você vai gostar daqui",
+  fromTheTeam: "Da equipe",
+  openRoles: "Vagas abertas",
+  showcaseCtaTitle: "Não encontrou sua vaga?",
+  showcaseCtaBody: "Sempre gostamos de conhecer pessoas incríveis. Conte para a gente no que você gostaria de trabalhar.",
+  playfulIntro: "As pessoas são nosso maior patrimônio e nossa principal preocupação. Valorizamos suas habilidades, mas ainda mais quem você é. Este é um ótimo lugar para pessoas curiosas e positivas que gostam de construir juntas.",
+  chipPeople: "Pessoas",
+  chipPersonality: "Personalidade",
+  chipPassion: "Paixão",
+  chipPositive: "Positividade",
+  chipCraft: "Capricho",
+  statFounded: "Fundada",
+  statTeam: "Equipe",
+  statLocations: "Locais",
+  statNotSet: "Não informado",
+  valueAgileTitle: "Ágeis",
+  valueAgileBody: "Adaptamos nosso roadmap ao que os usuários realmente precisam.",
+  valueOpenTitle: "Abertos",
+  valueOpenBody: "Nossos métodos são transparentes e construídos em conjunto.",
+  valueInventiveTitle: "Inventivos",
+  valueInventiveBody: "Investimos muito em encontrar soluções.",
+  valuePresentTitle: "Presentes",
+  valuePresentBody: "Somos proativos e sabemos ouvir.",
+  playfulCtaTitle: "Não encontrou uma vaga que combine?",
+  playfulCtaBody: "Estamos sempre abrindo novas oportunidades para pessoas incríveis. Fale com a gente.",
+};
+
 function emptyConfig(copy: PresetCopy, language: Locale): CareerPageConfig {
   return {
     template: "",
@@ -212,25 +323,25 @@ function emptyConfig(copy: PresetCopy, language: Locale): CareerPageConfig {
     positions: { title: copy.ourOpenPositions, filters: ["department", "location"] },
     cta: { enabled: false, title: "", body: "", color: null, buttonText: copy.getInTouch, url: "" },
     process: { enabled: false, title: copy.howWeHire, steps: [] },
-    footer: { socials: [], legalLinks: [] },
+    footer: { socials: structuredClone(DEFAULT_FOOTER_SOCIALS), legalLinks: [...DEFAULT_FOOTER_LEGAL_LINKS] },
     seo: { indexable: true, title: "", description: "", faviconUrl: null, socialImageUrl: null },
     theme: { mode: "light", background: "#ffffff", font: "sans", accent: null, rounded: "soft" },
   };
 }
 
-/** Fallback for fields missing from stored config (stored data predates i18n seeds: English). */
-const EMPTY: CareerPageConfig = emptyConfig(ENGLISH_PRESET_COPY, defaultLocale);
+/** Fallback for fields missing from stored config: pt-BR, the public default. */
+const EMPTY: CareerPageConfig = emptyConfig(PT_BR_PRESET_COPY, publicDefaultLocale);
 
 /**
  * Preset seeds, what the builder loads when a template is first chosen or
- * reset. `copy` is the seed text in the career site's language (English by
+ * reset. `copy` is the seed text in the career site's language (pt-BR by
  * default) and `language` is kept on the result.
  */
 export const CAREER_PRESETS: Record<
   CareerTemplate,
   (copy?: PresetCopy, language?: Locale) => CareerPageConfig
 > = {
-  minimal: (copy = ENGLISH_PRESET_COPY, language = defaultLocale) => {
+  minimal: (copy = PT_BR_PRESET_COPY, language = publicDefaultLocale) => {
     const base = emptyConfig(copy, language);
     return {
       ...base,
@@ -250,7 +361,7 @@ export const CAREER_PRESETS: Record<
       theme: { mode: "light", background: "#ffffff", font: "sans", accent: null, rounded: "sharp" },
     };
   },
-  playful: (copy = ENGLISH_PRESET_COPY, language = defaultLocale) => {
+  playful: (copy = PT_BR_PRESET_COPY, language = publicDefaultLocale) => {
     const base = emptyConfig(copy, language);
     return {
       ...base,
@@ -297,7 +408,7 @@ export const CAREER_PRESETS: Record<
       theme: { mode: "light", background: "#ffffff", font: "sans", accent: "#2f63ff", rounded: "soft" },
     };
   },
-  ashby: (copy = ENGLISH_PRESET_COPY, language = defaultLocale) => {
+  ashby: (copy = PT_BR_PRESET_COPY, language = publicDefaultLocale) => {
     const base = emptyConfig(copy, language);
     return {
       ...base,
@@ -308,7 +419,7 @@ export const CAREER_PRESETS: Record<
       cta: { ...base.cta, buttonText: copy.getInTouch },
     };
   },
-  join: (copy = ENGLISH_PRESET_COPY, language = defaultLocale) => {
+  join: (copy = PT_BR_PRESET_COPY, language = publicDefaultLocale) => {
     const base = emptyConfig(copy, language);
     return {
       ...base,
@@ -323,7 +434,7 @@ export const CAREER_PRESETS: Record<
       theme: { mode: "light", background: "#ffffff", font: "sans", accent: null, rounded: "soft" },
     };
   },
-  showcase: (copy = ENGLISH_PRESET_COPY, language = defaultLocale) => {
+  showcase: (copy = PT_BR_PRESET_COPY, language = publicDefaultLocale) => {
     const base = emptyConfig(copy, language);
     return {
       ...base,
@@ -363,6 +474,7 @@ const LEGAL_SLUGS = new Set([
   "privacy-policy",
   "terms-of-service",
   "cookie-policy",
+  "security-policy",
   "candidate-notice",
   "ai-transparency-notice",
 ]);
@@ -387,8 +499,8 @@ export function normalizeCareerPageConfig(raw: unknown): CareerPageConfig {
 
   return {
     template,
-    // Existing workspaces wrote their content in English (the seeds were
-    // English), so a missing or unknown language means English.
+    // Jobs are authored in pt-BR first, so a missing or unknown language
+    // means pt-BR (the public default), never English.
     language: typeof r.language === "string" && isLocale(r.language) ? r.language : base.language,
     hero: {
       headline: r.hero?.headline ?? base.hero.headline,
@@ -483,16 +595,33 @@ export function normalizeCareerPageConfig(raw: unknown): CareerPageConfig {
     },
     process: normalizeProcess(r.process),
     footer: {
-      socials: asArray<CareerSocialLink>(r.footer?.socials).filter(
-        (social) =>
-          social &&
-          socialPlatforms.includes(social.platform) &&
-          typeof social.url === "string" &&
-          (social.url.trim() === "" || safeHttpUrl(social.url) !== null),
-      ),
-      legalLinks: asArray<string>(r.footer?.legalLinks).filter((slug) =>
-        LEGAL_SLUGS.has(slug),
-      ),
+      // Dedupe by URL (trailing slash aside): stored configs accumulated
+      // repeated generic "website" entries for homepage/portal/suite.
+      socials: asArray<CareerSocialLink>(r.footer?.socials)
+        .filter(
+          (social) =>
+            social &&
+            socialPlatforms.includes(social.platform) &&
+            typeof social.url === "string" &&
+            (social.url.trim() === "" || safeHttpUrl(social.url) !== null),
+        )
+        .filter((social, index, all) => {
+          const key = social.url.trim().replace(/\/$/, "");
+          return (
+            key === "" ||
+            all.findIndex((s) => s.url.trim().replace(/\/$/, "") === key) === index
+          );
+        }),
+      // Privacy/terms/cookies/security are automatic; any extra configured
+      // legal page (candidate/AI notices) follows in stored order.
+      legalLinks: [
+        ...DEFAULT_FOOTER_LEGAL_LINKS,
+        ...asArray<string>(r.footer?.legalLinks).filter(
+          (slug) =>
+            LEGAL_SLUGS.has(slug) &&
+            !(DEFAULT_FOOTER_LEGAL_LINKS as readonly string[]).includes(slug),
+        ),
+      ],
     },
     seo: {
       indexable: typeof r.seo?.indexable === "boolean" ? r.seo.indexable : base.seo.indexable,
@@ -521,7 +650,7 @@ function normalizeProcess(raw: unknown): NonNullable<CareerPageConfig["process"]
   >;
   return {
     enabled: Boolean(p.enabled),
-    title: typeof p.title === "string" ? p.title : "How we hire",
+    title: typeof p.title === "string" ? p.title : PT_BR_PRESET_COPY.howWeHire,
     steps: asArray<unknown>(p.steps)
       .flatMap((step): CareerProcessStep[] => {
         if (!step || typeof step !== "object") return [];
@@ -609,7 +738,7 @@ const value = z.object({ title: s(60), body: s(400), art: s(200).optional() });
 
 export const careerPageConfigSchema = z.object({
   template: z.enum([...careerTemplates, ""] as const),
-  language: z.enum(locales).default(defaultLocale),
+  language: z.enum(locales).default(publicDefaultLocale),
   hero: z.object({
     headline: s(120),
     subhead: s(200),

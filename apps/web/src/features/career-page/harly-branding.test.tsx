@@ -61,15 +61,45 @@ describe("Remove Harly branding on candidate-facing footers", () => {
     expect(markup).toContain("Acme");
   });
 
-  it("drops the empty top tier when there is neither credit nor socials", () => {
-    const markup = careerFooter(
-      { ...config, footer: { ...config.footer, socials: [] } },
-      true,
-    );
-    expect(markup).not.toContain("Powered by");
-    expect(markup).not.toContain("mb-6");
-    // The page footer draws the divider; no second line above the copyright.
-    expect(markup).not.toContain("border-t");
+  it("shows grouped Plomum text links and automatic legal links, no repeated Site icons", () => {
+    const markup = careerFooter({
+      ...config,
+      footer: {
+        socials: [
+          { platform: "website", url: "https://www.plomum.com/" },
+          { platform: "website", url: "https://people.plomum.com/" },
+          { platform: "website", url: "https://suite.plomum.com/" },
+          { platform: "linkedin", url: "https://www.linkedin.com/company/plomum82" },
+        ],
+        legalLinks: [],
+      },
+    });
+    for (const [label, url] of [
+      ["Homepage", "https://www.plomum.com/"],
+      ["Portal", "https://people.plomum.com/"],
+      ["Suite", "https://suite.plomum.com/"],
+      ["Crunchbase", "https://www.crunchbase.com/organization/plomum"],
+      ["StartupBase", "https://startupbase.app/startup/u-plomum-inova-simples"],
+      ["LinkedIn", "https://www.linkedin.com/company/plomum82"],
+      ["Instagram", "https://www.instagram.com/plomum82"],
+      ["GitHub", "https://github.com/plomum"],
+    ]) {
+      expect(markup, label).toContain(`href="${url}"`);
+      expect(markup, label).toContain(`>${label}</a>`);
+      // Each fixed link renders exactly once.
+      expect(markup.split(`href="${url}"`).length - 1, url).toBe(1);
+    }
+    expect(markup).not.toContain(">Website</a>");
+    expect(markup).not.toContain('aria-label="Website"');
+    for (const slug of [
+      "privacy-policy",
+      "terms-of-service",
+      "cookie-policy",
+      "security-policy",
+    ]) {
+      expect(markup, slug).toContain(`href="/legal/${slug}"`);
+    }
+    expect(markup).toContain(">Security</a>");
   });
 
   it("removes the credit from the candidate portal footer", () => {

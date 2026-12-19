@@ -21,8 +21,9 @@ import type { StageUpdatePreview } from "@/features/pipeline/stage-notify";
 
 /**
  * The confirmation of a manual move into a stage that suggests emailing the
- * candidate. Nothing is sent unless the recruiter turns the choice on: it
- * starts off, and states which template and subject would go out.
+ * candidate. The email starts ON (advancing a candidate notifies them by
+ * default, like the rejection email); the recruiter can turn it off for
+ * this move. It states which template and subject would go out.
  */
 export function StageEmailMoveDialog({
   open,
@@ -90,7 +91,7 @@ function StageEmailMoveForm({
   const t = useTranslations("features.pipeline.stageEmailMove");
   const id = useId();
   const bulk = applicationIds.length > 1;
-  const [notify, setNotify] = useState(false);
+  const [notify, setNotify] = useState(true);
   const [preview, setPreview] = useState<StageUpdatePreview | null>(null);
   const firstApplicationId = applicationIds[0];
 

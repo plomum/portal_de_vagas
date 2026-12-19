@@ -40,6 +40,7 @@ const PAGE_KEYS: LegalPageKey[] = [
   "privacyPolicy",
   "termsOfService",
   "cookiePolicy",
+  "securityPolicy",
   "candidateNotice",
   "aiTransparencyNotice",
 ];

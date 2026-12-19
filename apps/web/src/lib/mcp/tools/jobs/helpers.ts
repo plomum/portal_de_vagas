@@ -375,6 +375,7 @@ export function applyApplicationFormPatch(
   }
   return {
     resumeRequired: sections.profile.resume.visibility === "required",
+    resumeFormats: config.resumeFormats,
     profileLinks: {
       linkedin: linkSetting(sections.profile.linkedinUrl.visibility),
       github: linkSetting(sections.profile.githubUrl.visibility),

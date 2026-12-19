@@ -53,7 +53,7 @@ describe("ShowcaseTemplate", () => {
     const markup = renderToStaticMarkup(
       withIntl(createElement(CareerPageRender, { config: CAREER_PRESETS.showcase(), workspace, jobs, boardRoot: "/board/acme" })),
     );
-    expect(markup).toContain("Build what&#x27;s next with us");
+    expect(markup).toContain("Construa o que vem por aí com a gente");
     expect(markup).toContain('id="positions"');
   });
 
@@ -121,7 +121,7 @@ describe("ShowcaseTemplate", () => {
     expect(markup).toContain("Intro call");
     expect(markup).toContain("Step 2: ");
     expect(markup).toContain('href="https://acme.test/talent"');
-    expect(markup).toContain("Don&#x27;t see your role?");
+    expect(markup).toContain("Não encontrou sua vaga?");
   });
 
   it("shows the headline even when showHeadline is off", () => {

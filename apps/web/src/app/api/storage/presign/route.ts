@@ -8,11 +8,10 @@ import {
   imageUploadRequestSchema,
   resumeUploadRequestSchema,
 } from "@/lib/storage-validation";
-import { storage, storageProvider } from "@/lib/storage";
 import { privateResumeFileUrl } from "@/lib/resume/storage-key";
 import {
-  appendStorageUploadIntent,
   createStorageUploadIntent,
+  workerStorageUploadUrl,
 } from "@/lib/storage-upload-intent";
 
 export const runtime = "nodejs";
@@ -55,36 +54,18 @@ export async function POST(request: NextRequest) {
     expiresAt: Date.now() + 10 * 60_000,
   });
 
-  if (kind === "image") {
-    // Logos/banners/avatars upload through this Worker, same origin. A
-    // direct browser PUT to R2 depends on bucket CORS (and a public bucket
-    // domain for the resulting URL), neither of which the private
-    // people-plomum-files bucket has — uploads died in the browser before
-    // reaching any handler. The Worker writes to R2 server-side and serves
-    // the image back from /api/storage/image.
-    const uploadUrl = appendStorageUploadIntent(
-      `/api/storage/upload?key=${encodeURIComponent(key)}`,
-      intent,
-    );
-    return NextResponse.json({
-      uploadUrl,
-      fileUrl: `/api/storage/image?key=${encodeURIComponent(key)}`,
-      key,
-    });
-  }
-
-  const result = await storage.getPresignedUploadUrl({
-    key,
-    contentType: parsed.data.contentType,
-    contentLength: parsed.data.contentLength,
-  });
+  // Logos/banners/avatars and resumes alike upload through this Worker,
+  // same origin. A direct browser PUT to R2 depends on bucket CORS (and a
+  // public bucket domain for the resulting URL), neither of which the
+  // private people-plomum-files bucket has — uploads died in the browser
+  // ("Failed to fetch") before reaching any handler. The Worker writes to
+  // R2 server-side and serves images back from /api/storage/image.
   return NextResponse.json({
-    ...result,
-    fileUrl: privateResumeFileUrl(key),
-    uploadUrl:
-      storageProvider === "local"
-        ? appendStorageUploadIntent(result.uploadUrl, intent)
-        : result.uploadUrl,
+    uploadUrl: workerStorageUploadUrl(key, intent),
+    fileUrl:
+      kind === "image"
+        ? `/api/storage/image?key=${encodeURIComponent(key)}`
+        : privateResumeFileUrl(key),
     key,
   });
 }

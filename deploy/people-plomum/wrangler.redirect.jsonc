@@ -1,12 +1,7 @@
 {
-  // Worker mínimo de redirect dos domínios secundários.
-  // Deploy: wrangler deploy --config deploy/people-plomum/wrangler.redirect.jsonc
-  // (a partir da raiz do repo; ajustar "main" se rodar de outra pasta).
-  "name": "people-plomum-redirect",
-  "main": "deploy/people-plomum/redirect-worker.js",
+  "name": "people-plomum-redirect-removed",
+  "main": "redirect-worker.js",
   "compatibility_date": "2026-11-27",
-  "routes": [
-    { "pattern": "vagas.plomum.com.br", "custom_domain": true },
-    { "pattern": "pessoas.plomum.com.br", "custom_domain": true }
-  ]
+  "workers_dev": false,
+  "routes": []
 }

@@ -9,6 +9,16 @@ import { getPublicJobDetail } from "@/features/jobs/data";
 import { resolveCaptchaSiteKey } from "@/lib/captcha";
 import { isPortalEnabled } from "@/lib/portal-auth";
 import { getLocale } from "@/i18n/server";
+import { translateDynamicTexts } from "@/i18n/dynamic-translation";
+import {
+  localizeApplicationConfig,
+  localizeCareerConfig,
+  localizePublicJob,
+} from "@/features/career-page/localize";
+import {
+  ensureJobEnglishTranslation,
+  storedEnglishTranslation,
+} from "@/features/jobs/translation";
 
 /**
  * The hosted application page. The workspace-scoped board route and the
@@ -29,12 +39,39 @@ export async function PublicApplyPage({
 }) {
   const detail = await getPublicJobDetail({ workspaceSlug, jobSlug });
   if (!detail) notFound();
-  const { job, workspace, config, compliance } = detail;
-  const applicationConfig = normalizeJobApplicationConfig(job.applicationConfig);
-  const [captcha, portalEnabled, locale] = await Promise.all([
+  const { workspace, compliance } = detail;
+  const locale = await getLocale();
+  const storedEn =
+    locale === "en"
+      ? await ensureJobEnglishTranslation(detail.job)
+      : storedEnglishTranslation(detail.job.translations);
+  const [config, job, applicationConfig, [consentCheckboxText]] = await Promise.all([
+    localizeCareerConfig(detail.config, locale),
+    localizePublicJob(detail.job, locale, detail.config.language, storedEn),
+    localizeApplicationConfig(
+      normalizeJobApplicationConfig(detail.job.applicationConfig),
+      locale,
+      detail.config.language,
+      storedEn?.questions,
+    ),
+    translateDynamicTexts([workspace.consentCheckboxText ?? ""], "text", {
+      targetLocale: locale,
+      sourceLocale: detail.config.language,
+    }),
+  ]);
+  const rawFormNotices = resolveNotices(compliance, applicationConfig.compliance, "form");
+  const formNoticeTexts = await translateDynamicTexts(
+    rawFormNotices.map((notice) => notice.text),
+    "text",
+    { targetLocale: locale, sourceLocale: detail.config.language },
+  );
+  const formNotices = rawFormNotices.map((notice, i) => ({
+    ...notice,
+    text: formNoticeTexts[i] ?? notice.text,
+  }));
+  const [captcha, portalEnabled] = await Promise.all([
     resolveCaptchaSiteKey(workspace.id),
     isPortalEnabled(),
-    getLocale(),
   ]);
 
   return (
@@ -56,7 +93,7 @@ export async function PublicApplyPage({
             ? resolveSelfIdForm(compliance.selfIdentification, locale)
             : null
         }
-        notices={resolveNotices(compliance, applicationConfig.compliance, "form")}
+        notices={formNotices}
         variant={
           config.template === "ashby"
             ? "ashby"
@@ -70,7 +107,7 @@ export async function PublicApplyPage({
         captchaSiteKey={captcha?.siteKey ?? null}
         legalConfigured={workspace.legalConfigured}
         phoneCountry={job.jobLocationCountry ?? null}
-        consentCheckboxText={workspace.consentCheckboxText}
+        consentCheckboxText={workspace.consentCheckboxText ? consentCheckboxText : workspace.consentCheckboxText}
         legalPages={workspace.legalPages}
         legalBasePath={legalBasePath}
       />

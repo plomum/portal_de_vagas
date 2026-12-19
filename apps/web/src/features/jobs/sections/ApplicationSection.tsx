@@ -3,10 +3,12 @@
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
-import type {
-  ApplicationFieldVisibility,
-  JobApplicationConfig,
-  JobApplicationFieldConfig,
+import {
+  resumeFileFormats,
+  type ApplicationFieldVisibility,
+  type JobApplicationConfig,
+  type JobApplicationFieldConfig,
+  type ResumeFileFormat,
 } from "../config";
 import { JobQuestionBuilder } from "../JobQuestionBuilder";
 import { JobComplianceFields, type JobPostingDraft } from "@/features/compliance/JobComplianceFields";
@@ -67,6 +69,60 @@ function VisibilityField({
               <span className="mt-1 text-xs text-muted-foreground">
                 {option.description}
               </span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Résumé formats this job accepts; at least one stays selected. */
+function ResumeFormatsField({
+  value,
+}: {
+  value: readonly ResumeFileFormat[];
+}) {
+  const t = useTranslations("jobs.application");
+  const [selected, setSelected] = useState<ResumeFileFormat[]>([...value]);
+  return (
+    <fieldset className="rounded-lg border border-input bg-card px-3.5 pt-2 pb-3">
+      <legend className="px-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">
+        {t("resumeFormats")}
+      </legend>
+      <p className="mb-3 text-xs text-muted-foreground">
+        {t("resumeFormatsDescription")}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {resumeFileFormats.map((format) => {
+          const checked = selected.includes(format);
+          return (
+            <label
+              key={format}
+              className={cn(
+                "flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors duration-150",
+                checked
+                  ? "border-near-ink bg-lime-wash"
+                  : "border-hairline bg-card-inset hover:border-mist-border",
+              )}
+            >
+              <input
+                type="checkbox"
+                name="applicationResumeFormats"
+                value={format}
+                checked={checked}
+                onChange={() =>
+                  setSelected((current) =>
+                    checked
+                      ? current.length > 1
+                        ? current.filter((entry) => entry !== format)
+                        : current
+                      : [...current, format],
+                  )
+                }
+                className="size-4 accent-current"
+              />
+              {format.toUpperCase()}
             </label>
           );
         })}
@@ -153,6 +209,7 @@ export function ApplicationSection({
           value={applicationConfig.sections.profile.resume}
           description={t("resumeDescription")}
         />
+        <ResumeFormatsField value={applicationConfig.resumeFormats} />
         <VisibilityField
           name="applicationLinkedinVisibility"
           label={t("linkedin")}

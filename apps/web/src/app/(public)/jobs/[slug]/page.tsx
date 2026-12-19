@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getPublicJobDetail } from "@/features/jobs/data";
 import { PublicJobOverview } from "@/features/career-page/job/PublicJobOverview";
 import { publicJobMetadata } from "@/features/career-page/seo";
+import { getLocale } from "@/i18n/server";
 import { isPortalEnabled } from "@/lib/portal-auth";
 import { getPublicWorkspaceSlug } from "@/lib/public-workspace";
 
@@ -24,7 +25,7 @@ export async function generateMetadata({
     ? await getPublicJobDetail({ jobSlug: slug, workspaceSlug })
     : null;
   return detail
-    ? publicJobMetadata(detail.workspace, detail.config, detail.job)
+    ? publicJobMetadata(detail.workspace, detail.config, detail.job, await getLocale())
     : {};
 }
 

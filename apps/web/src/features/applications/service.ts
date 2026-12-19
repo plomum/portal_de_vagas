@@ -371,7 +371,9 @@ export function moveApplicationStageForApi(
     kind: "move",
     toStageId: input.toStageId,
     terminalDestination: "route",
-    rejection: rejectionDecision(input.rejection, false),
+    // Moving into a rejected stage emails the candidate by default,
+    // exactly like the dedicated reject endpoint below.
+    rejection: rejectionDecision(input.rejection, true),
     ...(input.withoutOfferReason ? { withoutOfferReason: input.withoutOfferReason } : {}),
   });
 }

@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { desc, eq, and, inArray } from "drizzle-orm";
 import type { Route } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { localizeBoardJobs } from "@/features/career-page/localize";
 import { enumLabels } from "@/lib/enum-labels";
 
 import { applications, db, jobs } from "@harly/db";
@@ -60,7 +61,7 @@ export default async function PortalJobsPage() {
   const session = await resolvePortalSession(token);
   if (!session) redirect("/portal/login" as Route);
 
-  const openJobs = await db
+  const rawOpenJobs = await db
     .select({
       id: jobs.id,
       slug: jobs.slug,
@@ -73,6 +74,7 @@ export default async function PortalJobsPage() {
       salaryMax: jobs.salaryMax,
       currency: jobs.currency,
       salaryPeriod: jobs.salaryPeriod,
+      translations: jobs.translations,
     })
     .from(jobs)
     .where(
@@ -82,6 +84,9 @@ export default async function PortalJobsPage() {
       ),
     )
     .orderBy(desc(jobs.publishedAt));
+
+  // Jobs are authored in pt-BR first; English portal visitors see them translated.
+  const openJobs = await localizeBoardJobs(rawOpenJobs, await getLocale(), "pt-BR");
 
   // Roles this candidate already has an open application for.
   const appliedRows =

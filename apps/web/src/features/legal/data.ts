@@ -1,22 +1,39 @@
 import "server-only";
 
 import { eq } from "drizzle-orm";
-import { getTranslations } from "@/i18n/server";
+import { getLocale, getTranslations } from "@/i18n/server";
 
 import { isDemoMode } from "@harly/config";
 import { db, workspaceSettings, organization } from "@harly/db";
 
+import {
+  defaultLegalPageContent,
+  isBuiltInLegalSlug,
+} from "./default-legal-content";
 import { DEMO_LEGAL_PAGES } from "./demo-legal-content";
 
 const LEGAL_SLUG_MAP: Record<string, string> = {
   "privacy-policy": "privacyPolicy",
   "terms-of-service": "termsOfService",
   "cookie-policy": "cookiePolicy",
+  "security-policy": "securityPolicy",
   "candidate-notice": "candidateNotice",
   "ai-transparency-notice": "aiTransparencyNotice",
 };
 
 export const VALID_LEGAL_SLUGS = Object.keys(LEGAL_SLUG_MAP);
+
+/**
+ * Slugs that resolve for a workspace: every built-in page (footer links
+ * must never 404) plus any extra page the workspace authored.
+ */
+function publishedLegalSlugs(
+  pages: Record<string, string> | null,
+): string[] {
+  return VALID_LEGAL_SLUGS.filter(
+    (s) => isBuiltInLegalSlug(s) || Boolean(pages?.[LEGAL_SLUG_MAP[s]]?.trim()),
+  );
+}
 
 /** Display title for every legal page slug, in the request locale. */
 export async function getLegalPageTitles(): Promise<Record<string, string>> {
@@ -63,9 +80,8 @@ export type LegalIndexData = {
 
 /**
  * Branding + the list of published legal pages for a workspace, without
- * requiring a specific page. Powers the /legal index. Returns null when the
- * workspace doesn't exist; an empty `publishedSlugs` means nothing is
- * published yet (the index renders an empty state).
+ * requiring a specific page. Powers the /legal index. Returns null only
+ * when the workspace doesn't exist; built-in pages are always published.
  */
 export async function getLegalIndexData(
   workspaceSlug: string,
@@ -91,10 +107,7 @@ export async function getLegalIndexData(
   if (!ws) return null;
 
   const pages = withDemoFallback(ws.legalPages as Record<string, string> | null);
-  const publishedSlugs = VALID_LEGAL_SLUGS.filter((s) => {
-    const k = LEGAL_SLUG_MAP[s];
-    return k && pages?.[k];
-  });
+  const publishedSlugs = publishedLegalSlugs(pages);
 
   return {
     workspaceName: ws.name,
@@ -136,13 +149,16 @@ export async function getLegalPageData(
   if (!ws) return null;
 
   const pages = withDemoFallback(ws.legalPages as Record<string, string> | null);
-  const content = pages?.[pageKey];
+  // Authored text wins; a blank authored page counts as unauthored so the
+  // built-in Plomum text serves instead of an empty page or a 404.
+  const authored = pages?.[pageKey];
+  const content =
+    authored?.trim()
+      ? authored
+      : defaultLegalPageContent(pageSlug, ws.name, await getLocale());
   if (!content) return null;
 
-  const publishedSlugs = VALID_LEGAL_SLUGS.filter((s) => {
-    const k = LEGAL_SLUG_MAP[s];
-    return k && pages?.[k];
-  });
+  const publishedSlugs = publishedLegalSlugs(pages);
 
   return {
     workspaceName: ws.name,

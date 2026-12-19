@@ -7,6 +7,7 @@ import { PublicCareerPage } from "@/features/career-page/PublicCareerPage";
 import { getPublicWorkspaceSlug } from "@/lib/public-workspace";
 import { isPortalEnabled } from "@/lib/portal-auth";
 import { publicBoardMetadata } from "@/features/career-page/seo";
+import { getLocale } from "@/i18n/server";
 import { resolveSignedInRootRoute } from "@/features/onboarding/root-route";
 import { BOARD_PREVIEW_PARAM } from "@/lib/public-board-urls";
 
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!slug) return {};
   const data = await getCareerPageData(slug);
   return data
-    ? publicBoardMetadata(data.workspace, data.config)
+    ? publicBoardMetadata(data.workspace, data.config, await getLocale())
     : {};
 }
 
@@ -62,6 +63,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     salaryMax: job.salaryMax,
     currency: job.currency,
     salaryPeriod: job.salaryPeriod,
+    translations: job.translations,
   }));
 
   // The public workspace's career site lives at the root: `/`, `/jobs/<slug>`

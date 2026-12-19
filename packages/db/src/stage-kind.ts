@@ -221,6 +221,7 @@ export function defaultStageRows(input: {
   color: string;
   kind: StageKind;
   order: number;
+  emailConfig: { candidateUpdatesEnabled: boolean };
 }> {
   return DEFAULT_PIPELINE_STAGES.map((stage, index) => ({
     workspaceId: input.workspaceId,
@@ -229,6 +230,9 @@ export function defaultStageRows(input: {
     color: stage.color,
     kind: stage.kind,
     order: index,
+    // Candidate stage-update emails on by default for every new stage
+    // (explicit here instead of relying only on the column default).
+    emailConfig: { candidateUpdatesEnabled: true },
   }));
 }
 

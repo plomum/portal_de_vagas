@@ -6,7 +6,8 @@ import { resolvePublicWorkspace } from "@/server/api/public";
 import { getPublicBoardLinks } from "@/lib/public-urls";
 import { getCareerSiteLocale } from "@/features/career-page/site-locale";
 import { embedWidgetStrings } from "@/features/career-page/widget-strings";
-import { defaultLocale } from "@/i18n/config";
+import { publicDefaultLocale, resolvePublicLocale } from "@/i18n/config";
+import { localizePublicJob } from "@/features/career-page/localize";
 import { clientIp, enforceRateLimit } from "@/server/api/ratelimit";
 import { apiOk, corsPreflight, withApi } from "@/server/api/respond";
 
@@ -25,10 +26,15 @@ export const GET = withApi(async (request) => {
     getPublicBoardLinks(workspace.slug),
     getCareerSiteLocale(workspace.slug),
   ]);
-  const language = siteLocale ?? defaultLocale;
+  const url = new URL(request.url);
+  // pt-BR by default (jobs are authored in pt-BR first); ?lang=en returns the
+  // same jobs auto-translated, ?lang=pt-BR the originals.
+  const requestedLanguage = url.searchParams.get("lang");
+  const language = requestedLanguage
+    ? resolvePublicLocale(requestedLanguage)
+    : (siteLocale ?? publicDefaultLocale);
 
   // Light client-side filters so an embed can render facets without extra calls.
-  const url = new URL(request.url);
   const department = url.searchParams.get("department")?.toLowerCase();
   const location = url.searchParams.get("location")?.toLowerCase();
   const workplaceType = url.searchParams.get("workplaceType");
@@ -55,7 +61,14 @@ export const GET = withApi(async (request) => {
         brandName: branding?.name ?? null,
         accentColor: branding?.primaryColor ?? null,
       },
-      jobs: filtered.map((job) => serializePublicJob(job, links)),
+      jobs: await Promise.all(
+        filtered.map(async (job) =>
+          serializePublicJob(
+            await localizePublicJob(job, language, siteLocale ?? publicDefaultLocale),
+            links,
+          ),
+        ),
+      ),
     },
     { cors: true },
   ) as NextResponse;

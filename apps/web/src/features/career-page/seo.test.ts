@@ -67,7 +67,7 @@ describe("career page SEO", () => {
     expect(metadata.alternates?.canonical).toBe("https://careers.example.test/");
     expect(metadata.title).toBe("Careers at Syntrix");
     expect(metadata.description).toBe("Build the grid with us.");
-    expect(metadata.openGraph).toMatchObject({ url: "https://careers.example.test/", title: "Careers at Syntrix", locale: "en_US" });
+    expect(metadata.openGraph).toMatchObject({ url: "https://careers.example.test/", title: "Careers at Syntrix", locale: "pt_BR", alternateLocale: ["en_US"] });
     expect(metadata.robots).toEqual({ index: true, follow: true });
   });
 
@@ -79,10 +79,21 @@ describe("career page SEO", () => {
     expect(metadata.description).toBe("Grid software for utilities.");
   });
 
-  it("declares the career site's language as og:locale", async () => {
+  it("declares the visitor locale as og:locale, pt-BR by default", async () => {
     const config = normalizeCareerPageConfig({ language: "pt-BR" });
-    const metadata = await publicBoardMetadata(branding(), config);
-    expect(metadata.openGraph).toMatchObject({ locale: "pt_BR" });
+    const pt = await publicBoardMetadata(branding(), config);
+    expect(pt.openGraph).toMatchObject({ locale: "pt_BR", alternateLocale: ["en_US"] });
+    const en = await publicBoardMetadata(branding(), config, "en");
+    expect(en.openGraph).toMatchObject({ locale: "en_US", alternateLocale: ["pt_BR"] });
+  });
+
+  it("translates dynamic meta copy for English visitors", async () => {
+    const config = normalizeCareerPageConfig({});
+    config.seo.title = "Vagas abertas";
+    config.seo.description = "Venha fazer parte";
+    const metadata = await publicBoardMetadata(branding(), config, "en");
+    expect(metadata.title).toBe("Open positions");
+    expect(metadata.description).toBe("Come join us");
   });
 
   it("keeps other workspaces canonical under /board/<slug>", async () => {

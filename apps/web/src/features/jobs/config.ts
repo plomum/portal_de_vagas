@@ -81,8 +81,62 @@ export type JobApplicationSections = {
   };
 };
 
+/**
+ * Résumé file formats a job accepts, chosen in the application-form settings.
+ * The default is PDF/DOC/DOCX; a job may narrow it (e.g. PDF only) there —
+ * never by hardcoding a format in the apply form or the submit action.
+ */
+export const resumeFileFormats = ["pdf", "doc", "docx"] as const;
+
+export type ResumeFileFormat = (typeof resumeFileFormats)[number];
+
+export const defaultResumeFileFormats: ResumeFileFormat[] = [
+  ...resumeFileFormats,
+];
+
+const RESUME_FORMAT_ACCEPT: Record<ResumeFileFormat, string> = {
+  pdf: "application/pdf,.pdf",
+  doc: "application/msword,.doc",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx",
+};
+
+/** `accept` attribute for the résumé file input, from the job's formats. */
+export function resumeFormatsAccept(formats: readonly ResumeFileFormat[]) {
+  return formats.map((format) => RESUME_FORMAT_ACCEPT[format]).join(",");
+}
+
+/** Human label, e.g. "PDF, DOC ou DOCX" is locale copy; this is "PDF/DOC/DOCX". */
+export function resumeFormatsLabel(formats: readonly ResumeFileFormat[]) {
+  return formats.map((format) => format.toUpperCase()).join("/");
+}
+
+/** True when the filename's extension is one of the job's résumé formats. */
+export function resumeFilenameMatchesFormats(
+  filename: string,
+  formats: readonly ResumeFileFormat[],
+) {
+  const extension = filename.toLowerCase().split(".").pop() ?? "";
+  return (formats as readonly string[]).includes(extension);
+}
+
+/** Keep only known formats, in canonical order; empty means the default set. */
+export function normalizeResumeFileFormats(
+  value: unknown,
+): ResumeFileFormat[] {
+  const picked = new Set(
+    (Array.isArray(value) ? value : []).filter(
+      (entry): entry is ResumeFileFormat =>
+        (resumeFileFormats as readonly string[]).includes(entry as string),
+    ),
+  );
+  const formats = resumeFileFormats.filter((format) => picked.has(format));
+  return formats.length > 0 ? formats : [...defaultResumeFileFormats];
+}
+
 export type JobApplicationConfig = {
   resumeRequired: boolean;
+  /** Résumé formats this job accepts (application-form settings). */
+  resumeFormats: ResumeFileFormat[];
   /** Per-link visibility , each is independently optional for candidates. */
   profileLinks: JobProfileLinks;
   sections: JobApplicationSections;
@@ -224,6 +278,7 @@ export const defaultJobApplicationSections: JobApplicationSections = {
 
 export const defaultJobApplicationConfig: JobApplicationConfig = {
   resumeRequired: true,
+  resumeFormats: [...defaultResumeFileFormats],
   profileLinks: { ...defaultProfileLinks },
   sections: defaultJobApplicationSections,
   questions: [],
@@ -405,6 +460,10 @@ const applicationConfigSchema = z
     resumeRequired: z
       .boolean()
       .default(defaultJobApplicationConfig.resumeRequired),
+    resumeFormats: z
+      .array(z.enum(resumeFileFormats))
+      .optional()
+      .transform((formats) => normalizeResumeFileFormats(formats)),
     // New granular shape.
     profileLinks: profileLinksSchema.optional(),
     // Legacy single toggle , mapped to all three when present.
@@ -445,7 +504,8 @@ const applicationConfigSchema = z
       },
     };
 
-    // Plomum People: every application requires résumé PDF, LinkedIn and cover-letter PDF.
+    // Plomum People: every application requires a résumé (formats from
+    // `resumeFormats`, default PDF/DOC/DOCX), LinkedIn and a cover-letter PDF.
     sections.profile.resume = { visibility: "required" };
     sections.profile.linkedinUrl = { visibility: "required" };
     sections.details.coverLetter = { visibility: "required" };
@@ -457,6 +517,7 @@ const applicationConfigSchema = z
 
     return {
       resumeRequired: isFieldRequired(sections.profile.resume),
+      resumeFormats: config.resumeFormats,
       profileLinks: derivedProfileLinks,
       sections,
       questions: config.questions,

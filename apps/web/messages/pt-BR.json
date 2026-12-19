@@ -1860,6 +1860,8 @@
       "profileDescription": "Escolha se quer solicitar currículo e links de perfil.",
       "resume": "Currículo",
       "resumeDescription": "Os candidatos podem enviar arquivos PDF, DOC ou DOCX.",
+      "resumeFormats": "Formatos aceitos do currículo",
+      "resumeFormatsDescription": "Os candidatos só podem enviar os formatos selecionados. Deixe todos para PDF, DOC e DOCX.",
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "website": "Site / portfólio",
@@ -3492,6 +3494,10 @@
           "questionRequired": "Esta pergunta é obrigatória.",
           "consentQuestion": "Você precisa concordar para continuar sua candidatura.",
           "resumeRequired": "O currículo é obrigatório.",
+          "resumeFormat": "Envie o currículo em {formats}.",
+          "coverLetterRequired": "A carta de apresentação é obrigatória.",
+          "coverLetterFormat": "Envie a carta de apresentação em PDF.",
+          "linkedinRequired": "Informe o link do seu perfil no LinkedIn.",
           "consentRequired": "Você precisa concordar com a política de privacidade para enviar sua candidatura.",
           "formUnavailable": "O formulário de candidatura não está disponível.",
           "resumePrepare": "Não foi possível preparar o envio do currículo.",
@@ -3546,6 +3552,7 @@
           "uploadFile": "Enviar arquivo",
           "uploaded": "Enviado: {name} ({size})",
           "formats": "PDF, DOC ou DOCX · até 10 MB",
+          "formatsWith": "{formats} · até 10 MB",
           "reading": "Lendo seu currículo…",
           "autofillTitle": "Preencher com o currículo",
           "autofillHint": "Envie seu currículo para preencher automaticamente os principais campos da candidatura.",
@@ -5430,10 +5437,26 @@
         "poweredBy": "Desenvolvido por",
         "copyright": "© {year} {workspaceName}",
         "candidatePortal": "Portal do candidato",
+        "groups": {
+          "plomum": "Plomum",
+          "presence": "Presença",
+          "legal": "Políticas"
+        },
+        "links": {
+          "homepage": "Página inicial",
+          "portal": "Portal",
+          "suite": "Suíte",
+          "crunchbase": "Crunchbase",
+          "startupBase": "StartupBase",
+          "linkedin": "LinkedIn",
+          "instagram": "Instagram",
+          "github": "GitHub"
+        },
         "legal": {
           "privacyPolicy": "Política de Privacidade",
           "termsOfService": "Termos de Serviço",
           "cookiePolicy": "Política de Cookies",
+          "securityPolicy": "Segurança",
           "candidateNotice": "Aviso ao candidato",
           "aiTransparencyNotice": "Transparência em IA"
         }
@@ -5638,6 +5661,7 @@
           "privacyPolicy": "Política de Privacidade",
           "termsOfService": "Termos de Serviço",
           "cookiePolicy": "Política de Cookies",
+          "securityPolicy": "Segurança",
           "candidateNotice": "Aviso ao candidato",
           "aiTransparency": "Transparência em IA"
         }
@@ -7142,6 +7166,7 @@
           "termsOfService": "As regras e os termos de uso deste serviço.",
           "cookiePolicy": "Como cookies e tecnologias semelhantes são usados.",
           "candidateNotice": "Informações de privacidade específicas para candidatos.",
+          "securityPolicy": "Como protegemos o portal, as contas e os dados de candidatos.",
           "aiTransparencyNotice": "Como a IA é usada e revisada nas decisões de contratação."
         }
       },
@@ -8143,6 +8168,7 @@
         "termsOfService": "Termos de Serviço",
         "cookiePolicy": "Política de Cookies",
         "candidateNotice": "Aviso ao Candidato",
+        "securityPolicy": "Segurança",
         "aiTransparency": "Transparência em IA"
       },
       "PortalLoginForm": {
@@ -9712,6 +9738,7 @@
           "termsOfService": "Termos de Serviço",
           "cookiePolicy": "Política de Cookies",
           "candidateNotice": "Aviso de privacidade para candidatos",
+          "securityPolicy": "Política de Segurança",
           "aiTransparencyNotice": "Aviso de transparência sobre IA"
         },
         "pagePlaceholders": {
@@ -9719,6 +9746,7 @@
           "termsOfService": "Escreva seus termos de serviço aqui...",
           "cookiePolicy": "Escreva sua política de cookies aqui...",
           "candidateNotice": "Escreva o aviso de privacidade para candidatos aqui...",
+          "securityPolicy": "Escreva sua política de segurança aqui...",
           "aiTransparencyNotice": "Escreva seu aviso de transparência sobre IA aqui..."
         },
         "placeholders": {
@@ -11376,6 +11404,7 @@
           "termsOfService": "Termos de Serviço",
           "cookiePolicy": "Política de Cookies",
           "candidateNotice": "Aviso de Privacidade do Candidato",
+          "securityPolicy": "Política de Segurança",
           "aiTransparencyNotice": "Aviso de Transparência de IA"
         }
       }
@@ -11844,6 +11873,7 @@
         "termsOfService": "Termos de Serviço",
         "cookiePolicy": "Política de Cookies",
         "candidateNotice": "Aviso de Privacidade para Candidatos",
+        "securityPolicy": "Política de Segurança",
         "aiTransparencyNotice": "Aviso de Transparência sobre IA"
       }
     },
@@ -12471,6 +12501,10 @@
       "resumeType": "Envie um currículo em PDF, DOC ou DOCX.",
       "resumeTooLarge": "O currículo deve ter no máximo 10 MB.",
       "resumeRequired": "O currículo é obrigatório.",
+      "resumeFormat": "Envie o currículo em {formats}.",
+      "coverLetterRequired": "A carta de apresentação é obrigatória.",
+      "coverLetterFormat": "Envie a carta de apresentação em PDF.",
+      "linkedinRequired": "Informe o link do seu perfil no LinkedIn.",
       "imageType": "Envie uma imagem PNG, JPG, SVG ou WEBP.",
       "imageTooLarge": "A imagem deve ter no máximo 5 MB.",
       "imageRequired": "A imagem é obrigatória."
@@ -13523,6 +13557,10 @@
       },
       "applicationValidation": {
         "resumeRequired": "O currículo é obrigatório.",
+        "resumeFormat": "Envie o currículo em {formats}.",
+        "coverLetterRequired": "A carta de apresentação é obrigatória.",
+        "coverLetterFormat": "Envie a carta de apresentação em PDF.",
+        "linkedinRequired": "Informe o link do seu perfil no LinkedIn.",
         "resumeInvalid": "O envio do currículo é inválido.",
         "questionRequired": "Esta pergunta é obrigatória.",
         "consentRequired": "Você precisa concordar para continuar sua candidatura.",
@@ -13628,6 +13666,10 @@
         "failures": {
           "jobUnavailable": "Vaga indisponível.",
           "resumeRequired": "O currículo é obrigatório.",
+          "resumeFormat": "Envie o currículo em {formats}.",
+          "coverLetterRequired": "A carta de apresentação é obrigatória.",
+          "coverLetterFormat": "Envie a carta de apresentação em PDF.",
+          "linkedinRequired": "Informe o link do seu perfil no LinkedIn.",
           "resumeInvalid": "O envio do currículo é inválido.",
           "consentRequired": "Você precisa concordar com a política de privacidade para enviar sua candidatura.",
           "alreadyApplied": "Você já se candidatou a esta vaga.",
@@ -13649,6 +13691,10 @@
         "urlInvalid": "Informe uma URL válida.",
         "urlNotHttps": "A URL deve começar com https://",
         "resumeRequired": "O currículo é obrigatório.",
+        "resumeFormat": "Envie o currículo em {formats}.",
+        "coverLetterRequired": "A carta de apresentação é obrigatória.",
+        "coverLetterFormat": "Envie a carta de apresentação em PDF.",
+        "linkedinRequired": "Informe o link do seu perfil no LinkedIn.",
         "resumeInvalid": "O envio do currículo é inválido.",
         "resumeFilenameRequired": "O currículo precisa de um nome de arquivo.",
         "resumeTooLarge": "O currículo deve ter no máximo 10 MB.",

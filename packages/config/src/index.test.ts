@@ -54,6 +54,19 @@ const production = {
 };
 
 describe("loadHarlyConfig", () => {
+  it("canonicalises legacy plomum.com.br origins to people.plomum.com", () => {
+    for (const url of [
+      "https://people.plomum.com.br",
+      "https://vagas.plomum.com.br",
+      "https://pessoas.plomum.com.br",
+      "https://plomum.com.br",
+    ]) {
+      const config = loadHarlyConfig({ ...production, HARLY_URL: url });
+      expect(config.HARLY_URL, url).toBe("https://people.plomum.com");
+      expect(config.publicUrl.hostname, url).toBe("people.plomum.com");
+    }
+  });
+
   it("accepts a complete production configuration", () => {
     expect(loadHarlyConfig(production).HARLY_URL).toBe(
       "https://harly.example.com",

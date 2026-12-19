@@ -6,7 +6,9 @@ import { getTranslations } from "@/i18n/server";
 import type { CareerPageConfig } from "./config";
 import type { WorkspaceBoardBranding } from "@/features/workspaces/board";
 import type { Job } from "@harly/db";
-import type { Locale } from "@/i18n/config";
+import { publicDefaultLocale, type Locale } from "@/i18n/config";
+import { translateDynamicTexts } from "@/i18n/dynamic-translation";
+import { storedEnglishTranslation } from "@/features/jobs/translation";
 import { publicBoardLinks, type PublicBoardLinks } from "@/lib/public-board-urls";
 import { getPublicBoardBase } from "@/lib/public-urls";
 
@@ -18,7 +20,18 @@ function origin() {
   // A production deployment without a public URL should never publish
   // localhost as its canonical origin. Relative URLs remain valid metadata
   // until the deployment is configured correctly.
-  return (configured ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:3000")).replace(/\/$/, "");
+  const value = (configured ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:3000")).replace(/\/$/, "");
+  // Canonical host is people.plomum.com only: a legacy .com.br env value
+  // must never be published as the canonical/OG origin (no DNS there).
+  try {
+    const hostname = new URL(value).hostname;
+    if (hostname === "plomum.com.br" || hostname.endsWith(".plomum.com.br")) {
+      return "https://people.plomum.com";
+    }
+  } catch {
+    // Relative/empty value: keep the existing fallback behaviour.
+  }
+  return value;
 }
 
 function plainText(value: string) {
@@ -50,17 +63,30 @@ const OG_LOCALE: Record<Locale, string> = {
   "nl-NL": "nl_NL",
 };
 
+function ogLocale(locale: string): string {
+  return OG_LOCALE[locale as Locale] ?? OG_LOCALE[publicDefaultLocale];
+}
+
 export async function publicBoardMetadata(
   workspace: WorkspaceBoardBranding,
   config: CareerPageConfig,
+  locale: string = publicDefaultLocale,
 ): Promise<Metadata> {
-  const t = await getTranslations("server.careerPage.seo");
+  const t = await getTranslations({ namespace: "server.careerPage.seo", locale });
   const url = (await canonicalBoardLinks(workspace.slug)).boardUrl;
-  const title = config.seo.title || workspace.name || t("boardTitleFallback");
+  // Meta copy follows the visitor locale: catalog fallbacks via next-intl,
+  // recruiter-authored title/description via dynamic translation.
+  const [seoTitle, seoDescription, workspaceDescription, workspaceTagline] =
+    await translateDynamicTexts(
+      [config.seo.title, config.seo.description, workspace.description ?? "", workspace.tagline ?? ""],
+      "text",
+      { targetLocale: locale, sourceLocale: config.language },
+    );
+  const title = seoTitle || workspace.name || t("boardTitleFallback");
   const description =
-    config.seo.description ||
-    workspace.description ||
-    workspace.tagline ||
+    seoDescription ||
+    workspaceDescription ||
+    workspaceTagline ||
     t("boardDescription", { name: workspace.name });
   const image = config.seo.socialImageUrl ?? config.hero.imageUrl ?? workspace.heroImageUrl ?? workspace.logoUrl ?? undefined;
 
@@ -70,7 +96,7 @@ export async function publicBoardMetadata(
     robots: robots(config.seo.indexable),
     alternates: { canonical: url },
     icons: { icon: PLOMUM_FAVICONS },
-    openGraph: { type: "website", url, title, description, siteName: workspace.name, locale: OG_LOCALE[config.language], images: image ? [{ url: image }] : undefined },
+    openGraph: { type: "website", url, title, description, siteName: workspace.name, locale: ogLocale(locale), alternateLocale: [ogLocale(locale === "en" ? publicDefaultLocale : "en")], images: image ? [{ url: image }] : undefined },
     twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
   };
 }
@@ -79,13 +105,22 @@ export async function publicJobMetadata(
   workspace: WorkspaceBoardBranding,
   config: CareerPageConfig,
   job: Job,
+  locale: string = publicDefaultLocale,
 ): Promise<Metadata> {
-  const t = await getTranslations("server.careerPage.seo");
+  const t = await getTranslations({ namespace: "server.careerPage.seo", locale });
   const url = (await canonicalBoardLinks(workspace.slug)).jobUrl(job.slug);
-  const title = t("jobTitle", { title: job.title, name: workspace.name });
+  const storedEn = locale === "en" ? storedEnglishTranslation(job.translations) : null;
+  const [jobTitle, jobDescription] = storedEn
+    ? [storedEn.title, plainText(storedEn.description).slice(0, 180)]
+    : await translateDynamicTexts(
+        [job.title, plainText(job.description).slice(0, 180)],
+        "text",
+        { targetLocale: locale, sourceLocale: config.language },
+      );
+  const title = t("jobTitle", { title: jobTitle, name: workspace.name });
   const description =
-    plainText(job.description).slice(0, 180) ||
-    t("jobDescription", { title: job.title, name: workspace.name });
+    jobDescription ||
+    t("jobDescription", { title: jobTitle, name: workspace.name });
   const image = config.seo.socialImageUrl ?? config.hero.imageUrl ?? workspace.heroImageUrl ?? workspace.logoUrl ?? undefined;
   return {
     title,
@@ -93,7 +128,7 @@ export async function publicJobMetadata(
     robots: robots(config.seo.indexable),
     alternates: { canonical: url },
     icons: { icon: PLOMUM_FAVICONS },
-    openGraph: { type: "website", url, title, description, siteName: workspace.name, locale: OG_LOCALE[config.language], images: image ? [{ url: image }] : undefined },
+    openGraph: { type: "website", url, title, description, siteName: workspace.name, locale: ogLocale(locale), alternateLocale: [ogLocale(locale === "en" ? publicDefaultLocale : "en")], images: image ? [{ url: image }] : undefined },
     twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
   };
 }
@@ -103,13 +138,14 @@ export async function publicJobMetadata(
  * URL (the same one the page declares as canonical and the sitemap lists), and
  * `identifier` is the job's stable id within the hiring workspace.
  */
-export function jobPostingJsonLd(workspace: WorkspaceBoardBranding, job: Job, url: string) {
+export function jobPostingJsonLd(workspace: WorkspaceBoardBranding, job: Job, url: string, locale: string = publicDefaultLocale) {
   const employmentType: Record<Job["employmentType"], string> = {
     full_time: "FULL_TIME", part_time: "PART_TIME", contract: "CONTRACTOR", internship: "INTERN",
   };
   const posting: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
+    inLanguage: locale === "en" ? "en" : publicDefaultLocale,
     url,
     identifier: { "@type": "PropertyValue", name: workspace.name, value: job.id },
     title: job.title,

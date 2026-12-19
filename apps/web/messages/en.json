@@ -1859,7 +1859,9 @@
       "profile": "Profile",
       "profileDescription": "Choose whether to request a resume and profile links.",
       "resume": "Resume / CV",
-      "resumeDescription": "Candidates can upload a PDF, DOC, DOCX, TXT, or JSON Resume file.",
+      "resumeDescription": "Candidates can upload a PDF, DOC or DOCX résumé file.",
+      "resumeFormats": "Accepted résumé formats",
+      "resumeFormatsDescription": "Candidates can only upload the selected formats. Leave all selected for PDF, DOC and DOCX.",
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "website": "Website / Portfolio",
@@ -3492,6 +3494,10 @@
           "questionRequired": "This question is required.",
           "consentQuestion": "You must agree to continue with your application.",
           "resumeRequired": "Resume is required.",
+          "resumeFormat": "Upload your résumé in {formats}.",
+          "coverLetterRequired": "Cover letter is required.",
+          "coverLetterFormat": "Upload the cover letter as a PDF.",
+          "linkedinRequired": "Enter your LinkedIn profile link.",
           "consentRequired": "You must agree to the privacy policy to submit your application.",
           "formUnavailable": "Application form is not available.",
           "resumePrepare": "Unable to prepare resume upload.",
@@ -3545,7 +3551,8 @@
           "replaceFile": "Replace file",
           "uploadFile": "Upload file",
           "uploaded": "Uploaded: {name} ({size})",
-          "formats": "PDF, DOC, DOCX, TXT, or JSON Resume · up to 10MB",
+          "formats": "PDF, DOC or DOCX · up to 10 MB",
+          "formatsWith": "{formats} · up to 10 MB",
           "reading": "Reading your resume…",
           "autofillTitle": "Autofill from resume",
           "autofillHint": "Upload your resume to autofill key application fields.",
@@ -5430,10 +5437,26 @@
         "poweredBy": "Powered by",
         "copyright": "© {year} {workspaceName}",
         "candidatePortal": "Candidate portal",
+        "groups": {
+          "plomum": "Plomum",
+          "presence": "Presence",
+          "legal": "Legal"
+        },
+        "links": {
+          "homepage": "Homepage",
+          "portal": "Portal",
+          "suite": "Suite",
+          "crunchbase": "Crunchbase",
+          "startupBase": "StartupBase",
+          "linkedin": "LinkedIn",
+          "instagram": "Instagram",
+          "github": "GitHub"
+        },
         "legal": {
           "privacyPolicy": "Privacy Policy",
           "termsOfService": "Terms of Service",
           "cookiePolicy": "Cookie Policy",
+          "securityPolicy": "Security",
           "candidateNotice": "Candidate Notice",
           "aiTransparencyNotice": "AI Transparency"
         }
@@ -5638,6 +5661,7 @@
           "privacyPolicy": "Privacy Policy",
           "termsOfService": "Terms of Service",
           "cookiePolicy": "Cookie Policy",
+          "securityPolicy": "Security",
           "candidateNotice": "Candidate Notice",
           "aiTransparency": "AI Transparency"
         }
@@ -7273,6 +7297,7 @@
           "termsOfService": "The rules and terms for using this service.",
           "cookiePolicy": "How cookies and similar technologies are used.",
           "candidateNotice": "Privacy information specific to job applicants.",
+          "securityPolicy": "How we protect the portal, accounts and candidate data.",
           "aiTransparencyNotice": "How AI is used and reviewed in hiring decisions."
         }
       },
@@ -8274,6 +8299,7 @@
         "termsOfService": "Terms of Service",
         "cookiePolicy": "Cookie Policy",
         "candidateNotice": "Candidate Notice",
+        "securityPolicy": "Security",
         "aiTransparency": "AI Transparency"
       },
       "PortalLoginForm": {
@@ -9843,6 +9869,7 @@
           "termsOfService": "Terms of Service",
           "cookiePolicy": "Cookie Policy",
           "candidateNotice": "Candidate Privacy Notice",
+          "securityPolicy": "Security Policy",
           "aiTransparencyNotice": "AI Transparency Notice"
         },
         "pagePlaceholders": {
@@ -9850,6 +9877,7 @@
           "termsOfService": "Write your terms of service here...",
           "cookiePolicy": "Write your cookie policy here...",
           "candidateNotice": "Write your candidate privacy notice here...",
+          "securityPolicy": "Write your security policy here...",
           "aiTransparencyNotice": "Write your AI transparency notice here..."
         },
         "placeholders": {
@@ -11376,6 +11404,7 @@
           "termsOfService": "Terms of Service",
           "cookiePolicy": "Cookie Policy",
           "candidateNotice": "Candidate Privacy Notice",
+          "securityPolicy": "Security Policy",
           "aiTransparencyNotice": "AI Transparency Notice"
         }
       }
@@ -11844,6 +11873,7 @@
         "termsOfService": "Terms of Service",
         "cookiePolicy": "Cookie Policy",
         "candidateNotice": "Candidate Privacy Notice",
+        "securityPolicy": "Security Policy",
         "aiTransparencyNotice": "AI Transparency Notice"
       }
     },
@@ -12471,6 +12501,10 @@
       "resumeType": "Upload a PDF, DOC, DOCX, TXT, or JSON Resume.",
       "resumeTooLarge": "Resume must be 10MB or smaller.",
       "resumeRequired": "Resume is required.",
+      "resumeFormat": "Upload your résumé in {formats}.",
+      "coverLetterRequired": "Cover letter is required.",
+      "coverLetterFormat": "Upload the cover letter as a PDF.",
+      "linkedinRequired": "Enter your LinkedIn profile link.",
       "imageType": "Upload a PNG, JPG, SVG, or WEBP image.",
       "imageTooLarge": "Image must be 5MB or smaller.",
       "imageRequired": "Image is required."
@@ -13523,6 +13557,10 @@
       },
       "applicationValidation": {
         "resumeRequired": "Resume is required.",
+        "resumeFormat": "Upload your résumé in {formats}.",
+        "coverLetterRequired": "Cover letter is required.",
+        "coverLetterFormat": "Upload the cover letter as a PDF.",
+        "linkedinRequired": "Enter your LinkedIn profile link.",
         "resumeInvalid": "Resume upload is invalid.",
         "questionRequired": "This question is required.",
         "consentRequired": "You must agree to continue with your application.",
@@ -13628,6 +13666,10 @@
         "failures": {
           "jobUnavailable": "Job not available.",
           "resumeRequired": "Resume is required.",
+          "resumeFormat": "Upload your résumé in {formats}.",
+          "coverLetterRequired": "Cover letter is required.",
+          "coverLetterFormat": "Upload the cover letter as a PDF.",
+          "linkedinRequired": "Enter your LinkedIn profile link.",
           "resumeInvalid": "Resume upload is invalid.",
           "consentRequired": "You must agree to the privacy policy to submit your application.",
           "alreadyApplied": "You've already applied to this job.",
@@ -13649,6 +13691,10 @@
         "urlInvalid": "Enter a valid URL.",
         "urlNotHttps": "URL must start with https://",
         "resumeRequired": "Resume is required.",
+        "resumeFormat": "Upload your résumé in {formats}.",
+        "coverLetterRequired": "Cover letter is required.",
+        "coverLetterFormat": "Upload the cover letter as a PDF.",
+        "linkedinRequired": "Enter your LinkedIn profile link.",
         "resumeInvalid": "Resume upload is invalid.",
         "resumeFilenameRequired": "Resume filename is required.",
         "resumeTooLarge": "Resume must be 10MB or smaller.",

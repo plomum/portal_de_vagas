@@ -5,10 +5,10 @@ import {
   createDocumentStorageKey,
   documentUploadRequestSchema,
 } from "@/lib/storage-validation";
-import { storage, storageProvider } from "@/lib/storage";
+import { storage } from "@/lib/storage";
 import {
-  appendStorageUploadIntent,
   createStorageUploadIntent,
+  workerStorageUploadUrl,
 } from "@/lib/storage-upload-intent";
 
 export const runtime = "nodejs";
@@ -34,7 +34,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ...result,
       key,
-      uploadUrl: storageProvider === "local" ? appendStorageUploadIntent(result.uploadUrl, intent) : result.uploadUrl,
+      // Worker-routed upload, same origin (no bucket CORS needed).
+      uploadUrl: workerStorageUploadUrl(key, intent),
     });
   } catch {
     return NextResponse.json({ error: "You do not have permission to upload documents." }, { status: 403 });

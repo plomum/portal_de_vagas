@@ -4,8 +4,7 @@ import {
   createPublicApplicationImageStorageKey,
   imageUploadRequestSchema,
 } from "@/lib/storage-validation";
-import { storage, storageProvider } from "@/lib/storage";
-import { appendStorageUploadIntent, createStorageUploadIntent } from "@/lib/storage-upload-intent";
+import { createStorageUploadIntent, workerStorageUploadUrl } from "@/lib/storage-upload-intent";
 import { toHarlyPublicUrl } from "@/lib/public-origin";
 import { resolvePublicWorkspace } from "@/server/api/public";
 import { readJsonBody } from "@/server/api/body";
@@ -34,14 +33,11 @@ export const POST = withApi(async (request) => {
   }
 
   const key = createPublicApplicationImageStorageKey(workspace.workspaceId, parsed.data.filename);
-  const result = await storage.getPresignedUploadUrl({
-    key,
-    contentType: parsed.data.contentType,
-    contentLength: parsed.data.contentLength,
-  });
-
   const intent = createStorageUploadIntent({ workspaceId: workspace.workspaceId, key, contentType: parsed.data.contentType, contentLength: parsed.data.contentLength, expiresAt: Date.now() + 10 * 60_000 });
-  return apiOk({ ...result, uploadUrl: storageProvider === "local" ? toHarlyPublicUrl(appendStorageUploadIntent(result.uploadUrl, intent)) : result.uploadUrl, key }, { cors: true });
+  // Same Worker-routed upload as the resume presign (no bucket CORS), and
+  // the stored photo is served back by the Worker image route, never by a
+  // direct bucket URL the private bucket does not expose.
+  return apiOk({ fileUrl: toHarlyPublicUrl(`/api/storage/image?key=${encodeURIComponent(key)}`), uploadUrl: toHarlyPublicUrl(workerStorageUploadUrl(key, intent)), key }, { cors: true });
 }, { cors: true });
 
 export function OPTIONS() {

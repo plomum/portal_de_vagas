@@ -134,7 +134,7 @@ export type ApplicationTransition =
        * The stage-change email (forward moves into a stage that offers it).
        * `true` sends it, `false` suppresses it, omitted lets the stage setting
        * decide (REST, MCP, automations). The dashboard always passes the
-       * recruiter's choice, quiet by default.
+       * recruiter's choice, on by default.
        */
       notifyCandidate?: boolean;
     }
@@ -1202,7 +1202,8 @@ async function resolveTransition(
       rejection:
         transition.rejection ?? {
           reasonCode: DEFAULT_REJECTION_REASON_CODE,
-          sendEmail: false,
+          // Rejection email on by default, as in the reject dialog/REST.
+          sendEmail: true,
         },
     },
     refused: null,
