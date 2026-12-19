@@ -90,7 +90,10 @@
   // verify-full. Criar a config (cache desligado) e preencher o id:
   //   wrangler cert upload certificate-authority --ca-cert prod-ca-2021.crt --name supabase-root-2021
   //   wrangler hyperdrive create people-plomum-db --connection-string="<session pooler 5432>" --ca-certificate-id <CA_ID> --sslmode verify-full --caching-disabled
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "73bf3e1df8f9483688ed82ca84700d82" }]
+  // localConnectionString dummy: só satisfaz o platform proxy do OpenNext
+  // no deploy/local (sem segredo, sem banco). Produção usa o id acima.
+  // Para dev local real, exporte CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "73bf3e1df8f9483688ed82ca84700d82", "localConnectionString": "postgres://hyperdrive-local:hyperdrive-local@127.0.0.1:5432/hyperdrive_local" }]
   // Locks advisory foram substituídos por runtime_leases e o realtime já
   // usa Durable Objects, então o pool transacional não quebra semântica.
   // DATABASE_URL direta continua só como fallback verify-full (CA pública)
