@@ -30,15 +30,36 @@ const harlyVersion = (
 const isProd = process.env.NODE_ENV === "production";
 const embedHosts =
   "https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com";
+// CAPTCHA widgets load their script and challenge frame from the vendor.
+const captchaScriptHosts =
+  "https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://js.hcaptcha.com https://*.hcaptcha.com";
+const captchaFrameHosts =
+  "https://challenges.cloudflare.com https://www.google.com https://*.hcaptcha.com";
+// Enforced policy. `script-src` keeps 'unsafe-inline' (Next.js bootstrap and
+// the theme script are inline; a nonce policy needs per-request nonces from
+// proxy.ts), but every other source is pinned: no foreign scripts, objects,
+// frames or workers, and images/media/connect limited to https (candidate
+// avatars, presigned uploads to object storage). `form-action` stays absent
+// for the OAuth redirect reason above.
 const contentSecurityPolicy = [
-  "frame-ancestors 'self'",
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} ${captchaScriptHosts}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https: wss:",
+  "media-src 'self' blob: https:",
+  `frame-src 'self' blob: ${embedHosts} ${captchaFrameHosts}`,
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
+  "frame-ancestors 'self'",
 ].join("; ");
 const contentSecurityPolicyReportOnly = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
-  `frame-src 'self' blob: ${embedHosts}`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} ${captchaScriptHosts}`,
+  `frame-src 'self' blob: ${embedHosts} ${captchaFrameHosts}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

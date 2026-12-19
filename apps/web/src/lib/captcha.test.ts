@@ -59,6 +59,15 @@ describe("verifyCaptchaToken", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("fails closed when a site key is configured but the secret is missing", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "");
+    vi.stubEnv("RECAPTCHA_SECRET_KEY", "");
+    vi.stubEnv("HCAPTCHA_SECRET_KEY", "");
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "site-key-for-tests");
+    expect(await verifyCaptchaToken("tok", "ws1")).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("warns (once) and skips verification when no provider is configured", async () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "");
     vi.stubEnv("RECAPTCHA_SECRET_KEY", "");

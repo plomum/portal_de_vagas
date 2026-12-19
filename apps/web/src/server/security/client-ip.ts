@@ -18,6 +18,12 @@
  *
  * With no proxy in front of Harly the header is fully client-controlled; that
  * deployment cannot be protected from headers alone, see the proxy docs.
+ *
+ * Cloudflare Workers exception: inside the Workers runtime the request can
+ * only have arrived through Cloudflare's edge, which sets (and overwrites)
+ * `cf-connecting-ip` with the real client address, so it is authoritative
+ * there and immune to a forged `x-forwarded-for`. Outside Workers the header
+ * is just another client-settable header and is never trusted.
  */
 
 function normalizeIp(value: string): string {
@@ -34,6 +40,10 @@ function trustedProxyIps(): Set<string> {
 }
 
 export function resolveClientIp(headers: Pick<Headers, "get">): string | undefined {
+  if ("Cloudflare" in globalThis) {
+    const cfIp = headers.get("cf-connecting-ip")?.trim();
+    if (cfIp) return cfIp;
+  }
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) {
     const hops = forwarded

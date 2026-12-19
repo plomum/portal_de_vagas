@@ -293,6 +293,20 @@ export async function verifyCaptchaToken(
 ): Promise<boolean> {
   const resolved = await resolveActiveCaptchaSecret(workspaceId);
   if (!resolved) {
+    // Fail closed when a CAPTCHA was configured but its secret is missing or
+    // undecryptable: the widget renders from the site key, so submissions
+    // must not sail through unverified because half the config is absent.
+    // Only a deployment with no CAPTCHA configured at all skips verification.
+    const siteKeyConfigured = CAPTCHA_PROVIDERS.some(
+      (provider) => process.env[PROVIDERS[provider].siteEnv],
+    );
+    if (siteKeyConfigured) {
+      log.warn(
+        { workspaceId },
+        "CAPTCHA site key is configured but no secret could be resolved; refusing submission",
+      );
+      return false;
+    }
     warnUnconfiguredOnce();
     return true; // Not configured -> skip
   }

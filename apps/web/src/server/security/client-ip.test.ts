@@ -5,6 +5,7 @@ import { getClientIp, resolveClientIp } from "./client-ip";
 const original = process.env.TRUSTED_PROXY_IPS;
 
 afterEach(() => {
+  delete (globalThis as Record<string, unknown>).Cloudflare;
   if (original === undefined) delete process.env.TRUSTED_PROXY_IPS;
   else process.env.TRUSTED_PROXY_IPS = original;
 });
@@ -58,6 +59,30 @@ describe("resolveClientIp", () => {
     expect(
       resolveClientIp(headers({ "x-forwarded-for": "198.51.100.7, ::ffff:192.0.2.1" })),
     ).toBe("198.51.100.7");
+  });
+
+  it("prefers cf-connecting-ip inside the Cloudflare Workers runtime", () => {
+    (globalThis as Record<string, unknown>).Cloudflare = {};
+    expect(
+      resolveClientIp(
+        headers({
+          "cf-connecting-ip": "203.0.113.20",
+          "x-forwarded-for": "6.6.6.6, 198.51.100.7",
+        }),
+      ),
+    ).toBe("203.0.113.20");
+  });
+
+  it("never trusts cf-connecting-ip outside Workers", () => {
+    delete (globalThis as Record<string, unknown>).Cloudflare;
+    expect(
+      resolveClientIp(
+        headers({
+          "cf-connecting-ip": "6.6.6.6",
+          "x-forwarded-for": "10.9.9.9, 203.0.113.9",
+        }),
+      ),
+    ).toBe("203.0.113.9");
   });
 
   it("falls back to x-real-ip, then undefined or 'unknown'", () => {

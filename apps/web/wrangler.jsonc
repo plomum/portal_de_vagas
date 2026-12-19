@@ -30,6 +30,9 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HarlyJob", "HarlyRealtime"] }],
   "minify": true,
+  // Nunca expor workers.dev/preview: furaria o Cloudflare Access do domínio.
+  "workers_dev": false,
+  "preview_urls": false,
   // Sourcemaps somam >120 MiB e estouram o limite de 60 MiB do upload
   // (erro 10021). Nunca subir sourcemaps deste Worker.
   "upload_source_maps": false,
