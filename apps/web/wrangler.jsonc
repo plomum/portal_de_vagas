@@ -67,7 +67,7 @@
   // cpu_ms 300000 (5 min) exige Workers Paid. No plano gratuito o limite é
   // 10 ms de CPU por requisição — inviável para o Harly. Ver relatório.
   "limits": { "cpu_ms": 300000 },
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true }, "traces": { "enabled": true, "head_sampling_rate": 1, "persist": true } },
   "vars": {
     "STORAGE_PROVIDER": "s3",
     "RATE_LIMIT_STORE": "database",

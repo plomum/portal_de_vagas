@@ -15,6 +15,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Added
 
+- Full Workers observability: persisted logs and traces at 100% sampling, structured JSON request/job/cron events with request id, route template, status and duration (no secrets or PII), unhandled-exception capture, `x-request-id` response header, and per-check database/email status in `/api/health/ready`. See `OBSERVABILIDADE.md`.
+
 - Manual GitHub Actions workflow (`migrate-people.yml`) to run the database migrations against the production Supabase database from the repository secret `DATABASE_URL`, without printing its value.
 
 ### Security

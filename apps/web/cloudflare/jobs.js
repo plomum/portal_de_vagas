@@ -3,6 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 // for the Durable Object class, so a static @harly/db import would spend the
 // 1s startup budget on the Drizzle schema before any handler runs.
 import { activeJobs, DEFAULT_JOB_TIMEOUT_MS } from "../../../tooling/runtime/src/jobs.ts";
+import { logError, logEvent } from "./observability.js";
 
 const loadDb = () => import("@harly/db/client");
 
@@ -59,7 +60,7 @@ export class HarlyJob extends DurableObject {
       }
     } catch (error) {
       if (!interval) throw error;
-      console.error("Harly scheduled operation failed", error instanceof Error ? error.name : "Error");
+      logError("job_alarm_failed", error, {});
     } finally {
       try {
         if (interval) await this.ctx.storage.setAlarm(Date.now() + interval);
@@ -96,6 +97,7 @@ export class HarlyJob extends DurableObject {
       status = "failed";
       failure = "Scheduled request failed";
     }
+    logEvent(status === "failed" ? "error" : "info", "job_run", { job: job.name, status, duration_ms: Date.now() - started });
     await recordFallback(this.env, job, started, status, failure);
     if (failure) throw new Error(`Scheduled job failed: ${job.name}: ${failure}`);
   }

@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 globalThis.require ??= createRequire(import.meta.url);
 import { supportedEmailLocales } from "@harly/config/email-locale";
 import releasePackage from "../../package.json" with { type: "json" };
+import { logError, logEvent, requestId, routeTemplate } from "./cloudflare/observability.js";
 
 // Entry lives at the base_dir root so "./.open-next/worker.js" resolves
 // inside the uploaded module registry (additional modules, wrangler.jsonc).
@@ -122,8 +123,12 @@ function databaseUrl(env) {
 
 const worker = {
   async fetch(request, env, ctx) {
+    const started = Date.now();
+    const id = requestId(request);
+    const route = routeTemplate(new URL(request.url).pathname);
     const connectionString = databaseUrl(env);
     if (!connectionString) {
+      logEvent("error", "db_route_missing", { request_id: id, route, method: request.method, status: 503, duration_ms: Date.now() - started });
       return Response.json({ error: "Workers requires a Hyperdrive binding or a PostgreSQL URL with verified TLS." }, {
         status: 503,
         headers: { "Cache-Control": "no-store" },
@@ -170,6 +175,7 @@ const worker = {
           await scoped.complete;
         }
       } catch (error) {
+        logError("request_unhandled", error, { request_id: id, route, method: request.method, duration_ms: Date.now() - started });
         rejectResponse(error);
       } finally {
         for (let index = 0; index < pending.length;) {
@@ -180,14 +186,26 @@ const worker = {
       }
     }).catch(rejectResponse);
     ctx.waitUntil(lifetime);
-    return response;
+    const result = await response;
+    logEvent(result.status >= 500 ? "error" : result.status >= 400 ? "warn" : "info", "request", {
+      request_id: id, route, method: request.method, status: result.status,
+      duration_ms: Date.now() - started, db_route: env.HYPERDRIVE?.connectionString ? "hyperdrive" : "direct",
+    });
+    const headers = new Headers(result.headers);
+    headers.set("x-request-id", id);
+    return new Response(result.body, { status: result.status, statusText: result.statusText, headers });
   },
 
-  scheduled(_event, env, ctx) {
+  scheduled(event, env, ctx) {
+    const started = Date.now();
     if (!databaseUrl(env)) {
+      logEvent("error", "cron_db_route_missing", { cron: event.cron, status: 503 });
       throw new Error("Workers requires a Hyperdrive binding or a PostgreSQL URL with verified TLS.");
     }
-    ctx.waitUntil(import("./cloudflare/jobs.js").then(({ seedSchedules }) => seedSchedules(env)));
+    ctx.waitUntil(import("./cloudflare/jobs.js")
+      .then(({ seedSchedules }) => seedSchedules(env))
+      .then(() => logEvent("info", "cron_seeded", { cron: event.cron, duration_ms: Date.now() - started }))
+      .catch((error) => { logError("cron_seed_failed", error, { cron: event.cron, duration_ms: Date.now() - started }); throw error; }));
   },
 };
 

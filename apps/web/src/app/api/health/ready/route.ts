@@ -40,10 +40,10 @@ export async function GET() {
   }
   const email = await emailDetail();
   if (ready) {
-    return NextResponse.json({ status: "ok", version: harlyVersion, email });
+    return NextResponse.json({ status: "ok", version: harlyVersion, checks: { database: "ok", email: email.status }, email });
   }
   return NextResponse.json(
-    { status: "unavailable", version: harlyVersion, email },
+    { status: "unavailable", version: harlyVersion, checks: { database: "unavailable", email: email.status }, email },
     { status: 503 },
   );
 }
