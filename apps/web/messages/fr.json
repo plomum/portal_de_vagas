@@ -33,10 +33,6 @@
       "organizationSettings": "Paramètres de l’organisation",
       "inviteTeammates": "Inviter des collègues",
       "showSetupChecklist": "Afficher la liste de configuration",
-      "starOnGithub": "Ajouter une étoile sur GitHub",
-      "publicBeta": "Bêta publique",
-      "documentation": "Documentation",
-      "reportIssue": "Signaler un problème",
       "signingOut": "Déconnexion en cours…",
       "signOut": "Se déconnecter",
       "roles": {
@@ -111,7 +107,6 @@
       "candidatesGroup": "Candidats",
       "automationGroup": "Automatisation et IA",
       "securityGroup": "Sécurité et conformité",
-      "installation": "Installation",
       "company": "Entreprise et marque",
       "companyHint": "Logo, nom, couleur de marque et liens utilisés dans Harly et sur votre page carrière.",
       "members": "Membres et rôles",
@@ -134,8 +129,6 @@
       "securityHint": "2FA, SSO, clés d’accès et journaux d’audit.",
       "legal": "Juridique et conformité",
       "legalHint": "Entité juridique, conservation, confidentialité et conditions.",
-      "updates": "Mises à jour",
-      "updatesHint": "Version de Harly et mises à jour automatiques ou en un clic.",
       "allSettings": "Tous les paramètres",
       "searchSettings": "Rechercher dans les paramètres",
       "searchPlaceholder": "Rechercher un paramètre",
@@ -1114,46 +1107,6 @@
     "signingOut": "Déconnexion…",
     "signOut": "Se déconnecter"
   },
-  "accessSetup": {
-    "visit": "Harly, visiter harly.dev",
-    "firstRun": "Configuration initiale",
-    "heading": "Configurez votre Harly",
-    "instructions": "La commande <code>harly init</code> a affiché un jeton de configuration à usage unique. Collez-le ci-dessous pour prendre possession de cette installation. Il reste valide pendant 15 minutes.",
-    "failed": "Impossible d'autoriser la configuration.",
-    "token": "Jeton de configuration",
-    "tokenPlaceholder": "Collez votre jeton à usage unique",
-    "authorized": "Autorisé",
-    "authorizing": "Autorisation…",
-    "authorize": "Autoriser la configuration",
-    "ownerOnly": "L'autorisation est réservée à l'adresse e-mail du propriétaire configurée lors de <code>init</code>.",
-    "pointOneTitle": "Votre ATS, votre serveur",
-    "pointOneBody": "Open source et auto-hébergé. Les données des candidats restent dans votre infrastructure.",
-    "pointTwoTitle": "Moins de tâches répétitives pour recruter",
-    "pointTwoBody": "Présélection, planification et suivi des candidatures réunis au même endroit.",
-    "pointThreeTitle": "Vous gardez le contrôle",
-    "pointThreeBody": "Sans tarif par utilisateur ni dépendance à un fournisseur. Invitez votre équipe et commencez à recruter.",
-    "brandHeading": "Configurons votre espace de recrutement.",
-    "tagline": "Logiciel open source de suivi des candidatures",
-    "github": "Harly sur GitHub"
-  },
-  "accessDemo": {
-    "title": "Accéder à la démo",
-    "back": "Retour aux offres",
-    "intro": "Explorez un espace de recrutement prêt à l'emploi. Modifiez des postes, déplacez des candidats et essayez les outils. Rien n'est permanent.",
-    "verificationFailed": "La vérification a échoué. Réessayez.",
-    "capacity": "La démo est complète pour le moment. Réessayez dans quelques minutes.",
-    "turnstileMissing": "Turnstile n'est pas configuré (clé de site manquante).",
-    "entering": "Accès à la démo…",
-    "verifying": "Vérification…",
-    "badge": "Démo du produit",
-    "brandHeading": "Essayez Harly.",
-    "pointOneTitle": "De nombreuses possibilités à explorer",
-    "pointOneBody": "Candidats, postes, entretiens, offres, automatisations, formulaires et analyses sont déjà configurés.",
-    "pointTwoTitle": "Essayez les automatisations",
-    "pointTwoBody": "Créez un flux ou modifiez-en un existant pour voir le résultat.",
-    "pointThreeTitle": "Parcourez la page carrière",
-    "pointThreeBody": "Ouvrez le site d’offres public comme le ferait un candidat, puis postulez à un poste de bout en bout."
-  },
   "accessInvitation": {
     "joinFailed": "Impossible de rejoindre l'espace de travail.",
     "acceptFailed": "Impossible d'accepter l'invitation.",
@@ -1234,62 +1187,6 @@
     "secure": "Protégez votre compte",
     "securityActive": "L'authentification à deux facteurs est active.",
     "or": "ou"
-  },
-  "accessOwnerOnboarding": {
-    "company": "Entreprise",
-    "companyDesc": "Nommez votre espace de recrutement",
-    "branding": "Identité",
-    "brandingDesc": "Logo, couleur et slogan",
-    "you": "Vous",
-    "youDesc": "Photo et poste",
-    "createFailed": "Impossible de créer votre espace de travail.",
-    "brandingFailed": "Impossible d'enregistrer l'identité.",
-    "titleFailed": "Impossible d'enregistrer votre poste.",
-    "photoFailed": "Impossible d'enregistrer votre photo.",
-    "finishFailed": "Impossible de terminer la configuration.",
-    "finish": "Terminer la configuration",
-    "continue": "Continuer",
-    "railTitle": "Configuration",
-    "railFootnote": "Chaque étape est facultative et ne prend que quelques secondes. Vous pourrez tout modifier dans les paramètres.",
-    "greeting": "Bienvenue, {name}",
-    "companyQuestion": "Quel est le nom de votre entreprise ?",
-    "companyHelp": "Les candidats verront ce nom sur votre page carrière et dans les e-mails. Si vous passez cette étape, nous utiliserons un nom provisoire modifiable plus tard.",
-    "companyName": "Nom de l'entreprise",
-    "brandHeading": "Personnalisez votre espace",
-    "brandHelp": "Ajoutez votre logo, un slogan et une couleur. Tout est facultatif et modifiable plus tard.",
-    "logoHint": "Logo carré · PNG, JPG, SVG ou WEBP",
-    "taglinePlaceholder": "Une courte phrase sur votre entreprise",
-    "customColor": "Couleur personnalisée",
-    "profileHeading": "Mettez un visage sur votre nom",
-    "profileHelp": "Votre photo et votre poste sont affichés à côté de votre activité et auprès de l'équipe de recrutement. Facultatif.",
-    "photoHint": "Photo de profil · PNG, JPG ou WEBP",
-    "titlePlaceholder": "Responsable recrutement",
-    "useColor": "Utiliser {color}",
-    "companyLogo": "Logo de l'entreprise",
-    "tagline": "Slogan de la page carrière",
-    "accent": "Couleur de marque",
-    "custom": "Personnalisée",
-    "photo": "Photo de profil",
-    "jobTitle": "Votre poste",
-    "logoHelp": "Affiché comme icône de l'application et sur la page carrière. Un format carré est conseillé.",
-    "photoHelp": "Affichée sur votre profil et à côté de votre activité.",
-    "createJob": "Créez votre premier poste",
-    "createJobHelp": "Décrivez le poste, puis publiez-le",
-    "invite": "Invitez votre équipe",
-    "inviteHelp": "Facultatif. Ajoutez des collègues à tout moment",
-    "import": "Importez des candidats",
-    "importHelp": "Depuis un fichier CSV",
-    "connectAi": "Connectez l'IA (facultatif)",
-    "connectAiHelp": "Utilisez votre fournisseur pour présélectionner et rédiger",
-    "workspaceCreated": "Espace de travail créé",
-    "brandingSaved": "Page carrière personnalisée",
-    "profileSaved": "Profil mis à jour",
-    "ready": "{workspace} est prêt",
-    "workspace": "Votre espace de travail",
-    "readyHelp": "Vous pouvez commencer à recruter. Voici ce qui est fait et les prochaines étapes possibles.",
-    "dashboard": "Accéder au tableau de bord",
-    "companyPlaceholder": "Acme Recruiting",
-    "defaultWorkspaceName": "Espace de travail de {name}"
   },
   "accessAuthErrors": {
     "invalidEmail": "Saisissez une adresse e-mail valide.",
@@ -6024,9 +5921,6 @@
       }
     },
     "demo": {
-      "demoEntryButton": {
-        "cta": "Découvrir l’ATS"
-      },
       "sandboxBoardRibbon": {
         "preview": "Aperçu de la démo Harly",
         "expires": "expire à {time} UTC",
@@ -6035,19 +5929,6 @@
       },
       "demoLockedNotice": {
         "default": "Désactivé dans la démo : cette action modifierait la sécurité du compte ou enverrait des données hors de votre bac à sable."
-      },
-      "demoCandidatePortalCard": {
-        "title": "Voir ce que voit cette personne",
-        "description": "Ouvre le portail candidat connecté en tant que cette personne d’exemple : candidatures, étapes, entretiens et demandes de documents. Sans e-mail ni connexion.",
-        "open": "Voir en tant que candidat",
-        "error": "Impossible d’ouvrir le portail candidat. Réessayez."
-      },
-      "demoPortalEntry": {
-        "title": "Vous explorez la démo ?",
-        "description": "Passez la connexion et découvrez le portail comme l’un des candidats d’exemple : candidatures, entretiens et demandes de documents.",
-        "open": "Explorer comme candidat d’exemple",
-        "opening": "Ouverture…",
-        "error": "Impossible d’ouvrir le portail candidat. Réessayez."
       }
     },
     "developers": {
@@ -6218,7 +6099,7 @@
         "createEndpointFailed": "Impossible de créer le point de terminaison.",
         "endpointFormDescription": "Harly envoie une charge utile JSON en POST à cette URL pour chaque événement sélectionné.",
         "endpointUrl": "URL du point de terminaison",
-        "endpointUrlPlaceholder": "https://example.com/webhooks/harly",
+        "endpointUrlPlaceholder": "https://example.com/webhooks/plomum",
         "endpointUrlHelp": "Doit être une adresse HTTPS publique. Les adresses privées et locales sont bloquées.",
         "descriptionOptional": "Description (facultative)",
         "descriptionPlaceholder": "par ex. notificateur Slack",
@@ -9181,80 +9062,6 @@
       },
       "taskUi": {
         "noDate": "Aucune date"
-      }
-    },
-    "updates": {
-      "autoUpdateCard": {
-        "title": "Installer les mises à jour automatiquement en dehors des heures de travail",
-        "description": "Lorsqu’une version est publiée, l’outil de mise à jour l’installe pendant la plage ci-dessous. Harly est indisponible quelques minutes le temps du redémarrage, et une sauvegarde est effectuée au préalable.",
-        "enableAriaLabel": "Installer les mises à jour automatiquement",
-        "on": "Activé",
-        "off": "Désactivé",
-        "whichReleases": "Versions concernées",
-        "patchOnly": "Correctifs uniquement (0.2.4 → 0.2.5)",
-        "patchAndMinor": "Correctifs et versions mineures (0.2.4 → 0.3.0)",
-        "releasesNote": "Les versions majeures ne sont jamais installées automatiquement. Une version ayant échoué une fois n’est pas non plus réessayée automatiquement.",
-        "daysLabel": "Jours",
-        "weekdays": {
-          "mon": "Lun",
-          "tue": "Mar",
-          "wed": "Mer",
-          "thu": "Jeu",
-          "fri": "Ven",
-          "sat": "Sam",
-          "sun": "Dim"
-        },
-        "from": "De",
-        "until": "Jusqu’à",
-        "timeZone": "Fuseau horaire",
-        "overnightNote": "Cette plage se déroule pendant la nuit : elle commence un jour sélectionné et se termine le lendemain matin.",
-        "hoursMustDiffer": "Les heures de début et de fin doivent être différentes.",
-        "pickDay": "Sélectionnez au moins un jour.",
-        "nextWindow": "La prochaine plage s’ouvre {when} ({timeZone}).",
-        "nothingInstalled": "Aucune mise à jour n’est installée automatiquement tant que cette option est désactivée.",
-        "save": "Enregistrer",
-        "saved": "Paramètres de mise à jour automatique enregistrés."
-      },
-      "updatesPanel": {
-        "checkedToast": "Canal de publication vérifié.",
-        "updateQueuedToast": "Mise à jour programmée. L’outil de mise à jour la démarrera dans la minute.",
-        "updateAvailable": "{version} disponible",
-        "upToDate": "À jour",
-        "notChecked": "Non vérifié",
-        "title": "Version de Harly",
-        "description": "Les mises à jour sont installées par l’outil de mise à jour qui tourne sur votre serveur. Harly crée d’abord une sauvegarde, puis récupère la nouvelle version, migre la base de données et redémarre.",
-        "checkNow": "Vérifier maintenant",
-        "running": "Version installée",
-        "latestStable": "Dernière version stable",
-        "unknown": "Inconnue",
-        "lastChecked": "Dernière vérification",
-        "never": "Jamais",
-        "checksDisabledTitle": "Les vérifications de mise à jour sont désactivées",
-        "checksDisabled": "Cette installation définit HARLY_DISABLE_UPDATE_CHECK, elle ne contacte donc jamais le canal de publication. Exécutez <code>harly update</code> sur le serveur pour mettre à jour manuellement.",
-        "checkErrorTitle": "Impossible de joindre le canal de publication",
-        "checkError": "{error}. Harly réessaiera bientôt.",
-        "versionAvailable": "Harly {version} est disponible",
-        "versionAvailableMajor": "Harly {version} est disponible (version majeure)",
-        "readReleaseNotes": "Lire les notes de version",
-        "updateNow": "Mettre à jour maintenant",
-        "updaterOfflineTitle": "L’outil de mise à jour du serveur ne fonctionne pas",
-        "updaterOffline": "{lastSeen, select, yes {Dernière activité : {when}.} other {Il ne s’est jamais manifesté.}} Sur le serveur, exécutez <code>harly updater install-service</code> (ou <code>harly updater run</code> dans un terminal) pour activer les mises à jour en un clic et les mises à jour automatiques. D’ici là, mettez à jour avec <code>harly update</code>.",
-        "recentUpdates": "Mises à jour récentes",
-        "automatic": "automatique",
-        "manual": "manuelle",
-        "updaterLog": "Journal de l’outil de mise à jour",
-        "updateDialogTitle": "Mettre Harly à jour vers {version} ?",
-        "latestVersionFallback": "la dernière version",
-        "updateDialogDescription": "Harly sera indisponible quelques minutes le temps du redémarrage. Tous les utilisateurs, y compris les candidats qui remplissent un formulaire de candidature, verront une erreur jusqu’à son retour.",
-        "acknowledge": "Je comprends que Harly sera brièvement indisponible",
-        "backupStep": "Une sauvegarde de la base de données et des fichiers importés est créée au préalable et conservée dans le dossier <code>backups</code> du serveur.",
-        "downloadStep": "La nouvelle version est téléchargée et la base de données est migrée.",
-        "rollbackStep": "Si la mise à jour échoue après cette étape, l’outil de mise à jour restaure la sauvegarde et relance la version précédente.",
-        "activeTitle": "{status} : {from} → {to}",
-        "waitingForUpdater": "En attente de l’outil de mise à jour.",
-        "activeRequested": "{message} Demandé {when}.",
-        "activeDowntime": "{message} Demandé {when}. Harly sera indisponible quelques minutes ; cette page se reconnectera automatiquement.",
-        "cancelRequest": "Annuler la demande"
       }
     },
     "workspaces": {
@@ -12658,17 +12465,6 @@
         "start": "Commencer"
       }
     },
-    "updates": {
-      "status": {
-        "pending": "En attente du programme de mise à jour",
-        "claimed": "Démarrage",
-        "running": "Mise à jour en cours",
-        "succeeded": "Mise à jour effectuée",
-        "failed": "Échec",
-        "rolled_back": "Retour arrière effectué",
-        "cancelled": "Annulée"
-      }
-    },
     "storageValidation": {
       "resumeType": "Importez un CV au format PDF, DOC ou DOCX.",
       "resumeTooLarge": "Le CV doit faire 10 Mo maximum.",
@@ -14360,25 +14156,6 @@
         "failed": "Une erreur est survenue. Réessayez."
       }
     },
-    "updates": {
-      "actions": {
-        "onlyOwners": "Seuls les propriétaires de l’espace de travail peuvent gérer les mises à jour.",
-        "somethingWrong": "Une erreur est survenue.",
-        "checkFailed": "Impossible de vérifier les mises à jour : {reason}",
-        "upToDate": "Harly est déjà à jour.",
-        "versionChanged": "La version {version} a été publiée pendant que cette page était ouverte. Vérifiez-la et confirmez à nouveau.",
-        "updaterNotConnected": "Le programme de mise à jour de l’hôte n’est pas connecté. Démarrez-le avec `harly updater run`, puis réessayez.",
-        "alreadyInProgress": "Une mise à jour est déjà en cours.",
-        "alreadyPickedUp": "Le programme de mise à jour a déjà pris cette demande en charge, elle ne peut plus être annulée.",
-        "invalidSettings": "Ces paramètres ne sont pas valides.",
-        "window": {
-          "noDays": "Choisissez au moins un jour.",
-          "hours": "Les heures doivent être comprises entre 0 et 23.",
-          "sameHours": "La plage doit avoir une heure de début différente de l’heure de fin.",
-          "timezone": "Fuseau horaire inconnu."
-        }
-      }
-    },
     "people": {
       "username": {
         "tooShort": "Le nom d’utilisateur doit contenir au moins {min} caractères.",
@@ -14399,13 +14176,6 @@
         "nameRequired": "Donnez un nom à votre assistant.",
         "nameTooLong": "Utilisez {max} caractères maximum.",
         "avatarUrlInvalid": "L'avatar doit être une URL valide."
-      }
-    },
-    "demo": {
-      "candidatePortal": {
-        "unavailable": "La vue du portail en tant que candidat n’est disponible que dans votre espace de démo.",
-        "seededOnly": "Seuls les candidats d’exemple fournis avec la démo peuvent être affichés dans le portail.",
-        "portalOff": "Activez le portail candidat dans les paramètres pour le voir en tant que candidat."
       }
     },
     "compliance": {
