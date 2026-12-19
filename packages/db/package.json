@@ -29,6 +29,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./stage-kind": "./src/stage-kind.ts",
-    "./client": "./src/client.ts"
+    "./client": "./src/client.ts",
+    "./supabase-tls": "./src/supabase-tls.ts"
   }
 }

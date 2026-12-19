@@ -13,12 +13,16 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ## [Unreleased]
 
+### Added
+
+- Manual GitHub Actions workflow (`migrate-people.yml`) to run the database migrations against the production Supabase database from the repository secret `DATABASE_URL`, without printing its value.
+
 ### Security
 
 - Enforced Content-Security-Policy now pins script, style, image, font, connect, media, frame and worker sources (CAPTCHA vendor hosts allowed), instead of only frame-ancestors/object/base-uri.
 - Client IP resolution prefers `cf-connecting-ip` inside the Cloudflare Workers runtime, where the edge sets it authoritatively; it is never trusted elsewhere.
 - CAPTCHA verification fails closed when a site key is configured but no secret can be resolved, instead of skipping verification.
-- Supabase Postgres connections with `sslmode=verify-full` verify against the pinned public Supabase Root 2021 CA outside Workers, instead of failing against the system trust store.
+- Supabase Postgres connections with `sslmode=verify-full` verify against the pinned public Supabase Root 2021 CA outside Workers, including the migration/scheduler/doctor runtime clients, instead of failing against the system trust store.
 - Workers config declares `workers_dev: false` and `preview_urls: false` so a deploy cannot reopen the workers.dev subdomain or preview URLs.
 
 ### Changed

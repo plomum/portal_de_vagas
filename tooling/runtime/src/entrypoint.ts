@@ -27,9 +27,16 @@ import {
   validateRuntimeFilesystem,
 } from "../../../packages/config/src/index";
 import { migrationLockTimeoutMs } from "./migration-settings";
+import { supabaseTls } from "../../../packages/db/src/supabase-tls";
 import { activeJobs, DEFAULT_JOB_TIMEOUT_MS, type Job } from "./jobs";
 
 const command = process.argv[2] ?? "serve";
+
+/** Direct driver clients must get the same pinned-CA TLS as the app pool. */
+function databaseClient(connectionString: string, max: number) {
+  const ssl = supabaseTls(connectionString);
+  return postgres(connectionString, { ...(ssl ? { ssl } : {}), max, prepare: false });
+}
 
 function jsonLog(
   level: "info" | "error" | "warn",
@@ -113,7 +120,7 @@ const MIGRATION_LOCK_WAIT_MS = 10 * 60 * 1000;
 
 async function runMigrations() {
   const config = await runtimeConfig({ validateFilesystem: false });
-  const client = postgres(config.DATABASE_URL!, { max: 1, prepare: false });
+  const client = databaseClient(config.DATABASE_URL!, 1);
   try {
     // Nothing else serialises this. A rolling deploy, a replica set where every
     // pod runs an init container, or a redeploy that overlaps the previous one
@@ -183,7 +190,7 @@ const schedulerStaleAfterMs = Math.max(
 async function scheduler() {
   const config = await runtimeConfig({ validateFilesystem: false });
   const appOrigin = process.env.HARLY_INTERNAL_URL ?? "http://app:3000";
-  const database = postgres(config.DATABASE_URL!, { max: 2, prepare: false });
+  const database = databaseClient(config.DATABASE_URL!, 2);
   let stopping = false;
   const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -329,7 +336,7 @@ async function doctor() {
   const strict = process.argv.includes("--strict");
   const config = await runtimeConfig({ validateFilesystem: false });
   const appOrigin = process.env.HARLY_INTERNAL_URL ?? config.HARLY_URL;
-  const database = postgres(config.DATABASE_URL!, { max: 1, prepare: false });
+  const database = databaseClient(config.DATABASE_URL!, 1);
   const expectedJobs = activeJobs(isDemoMode());
   const expectedJobNames = expectedJobs.map((job) => job.name);
   const checks: Array<{ name: string; ok: boolean; warn?: boolean; detail?: string }> = [];
