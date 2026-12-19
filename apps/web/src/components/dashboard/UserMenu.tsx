@@ -5,13 +5,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import {
-  BookOpen,
   Building2,
   Check,
   ExternalLink,
   ListChecks,
   LogOut,
-  MessageSquare,
   Moon,
   Sun,
   UserPlus,
@@ -21,7 +19,6 @@ import Link from "next/link";
 
 import { authClient, signOut } from "@/lib/auth-client";
 import { UserAvatar } from "@/components/ui/UserAvatar";
-import { GithubIcon } from "@/components/ui/icons/GithubIcon";
 import { WorkspaceMark } from "@/components/dashboard/WorkspaceSwitcher";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -36,10 +33,6 @@ import { useTheme } from "@/components/ThemeProvider";
 import type { WorkspaceOption } from "@/features/workspaces/data";
 import { restoreSetupChecklistAction } from "@/features/onboarding/checklist-actions";
 
-const REPO_URL = "https://github.com/Vytral/harly";
-const ISSUES_URL = `${REPO_URL}/issues`;
-const DOCS_URL = "https://docs.harly.dev";
-
 type UserMenuProps = {
   user: { name: string; email: string; image: string | null; username: string | null };
   role: string;
@@ -47,8 +40,6 @@ type UserMenuProps = {
   workspaceOptions: WorkspaceOption[];
   /** The public demo hides the beta chip and the checklist restore entry. */
   demoMode?: boolean;
-  /** Running Harly version, resolved on the server at request time. */
-  version?: string | null;
   /** Whether the viewer may open organization settings. */
   canManageSettings?: boolean;
   /** When set, the menu offers "Invite teammates" and calls this on select. */
@@ -89,7 +80,6 @@ export function UserMenu({
   workspace,
   workspaceOptions,
   demoMode = false,
-  version = null,
   canManageSettings = false,
   onInvite,
 }: UserMenuProps) {
@@ -119,9 +109,6 @@ export function UserMenu({
 
   const isWorkspaceAdmin = role === "owner" || role === "admin";
   const canRestoreChecklist = !demoMode && isWorkspaceAdmin;
-  // Product links (GitHub, docs, issues, beta badge) are for whoever runs the
-  // install, not for day-to-day recruiters and interviewers.
-  const showProductLinks = !demoMode && isWorkspaceAdmin;
 
   function switchTo(organizationId: string) {
     if (organizationId === workspace.id) return;
@@ -273,54 +260,6 @@ export function UserMenu({
           ) : null}
         </div>
 
-        {/* ── GitHub ── */}
-        {showProductLinks ? (
-        <>
-        <DropdownMenuSeparator className="m-0" />
-        <div className="px-3 py-2">
-          <DropdownMenuItem asChild className={itemClass}>
-            <a href={REPO_URL} target="_blank" rel="noreferrer">
-              <GithubIcon className="size-4 text-muted-foreground" />
-              <span className="flex-1">{t("starOnGithub")}</span>
-              <ExternalLink className="size-3 text-muted-foreground/60" />
-            </a>
-          </DropdownMenuItem>
-        </div>
-        </>
-        ) : null}
-
-        {/* ── Public beta: quiet status, plus where to get help ── */}
-        {showProductLinks ? (
-          <>
-            <DropdownMenuSeparator className="m-0" />
-            <div className="px-3 py-2">
-              <div className="flex items-center justify-between px-2 py-1.5">
-                <Badge variant="outline" className="text-[11px] font-normal">
-                  {t("publicBeta")}
-                </Badge>
-                {version ? (
-                  <span className="font-mono text-[0.65rem] text-muted-foreground">
-                    v{version}
-                  </span>
-                ) : null}
-              </div>
-              <DropdownMenuItem asChild className={itemClass}>
-                <a href={DOCS_URL} target="_blank" rel="noreferrer">
-                  <BookOpen className="size-4 text-muted-foreground" />
-                  <span className="flex-1">{t("documentation")}</span>
-                  <ExternalLink className="size-3 text-muted-foreground/60" />
-                </a>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className={itemClass}>
-                <a href={ISSUES_URL} target="_blank" rel="noreferrer">
-                  <MessageSquare className="size-4 text-muted-foreground" />
-                  <span className="flex-1">{t("reportIssue")}</span>
-                  <ExternalLink className="size-3 text-muted-foreground/60" />
-                </a>
-              </DropdownMenuItem>
-            </div>
-          </>
-        ) : null}
 
         <DropdownMenuSeparator className="m-0" />
 

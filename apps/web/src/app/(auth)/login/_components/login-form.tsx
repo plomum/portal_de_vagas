@@ -380,7 +380,7 @@ export function LoginForm({
               </label>
               <Link
                 href="/forgot-password"
-                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex min-h-12 items-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {t("forgotPassword") }
               </Link>
@@ -399,7 +399,7 @@ export function LoginForm({
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-0 top-0 text-muted-foreground transition-colors hover:text-foreground"
+                className="absolute right-0 top-0 flex size-12 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
                 aria-label={showPassword ? t("hidePassword") : t("showPassword")}
               >
                 {showPassword ? <EyeOffIcon /> : <EyeIcon />}
@@ -470,7 +470,7 @@ export function LoginForm({
               type="button"
               onClick={() => signInWithPasskey()}
               disabled={isBusy}
-              className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-mist-border bg-card py-3 text-sm font-medium text-foreground transition-colors hover:bg-soft-kraft disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-mist-border bg-card py-3 text-sm font-medium text-foreground transition-colors hover:bg-soft-kraft disabled:cursor-not-allowed disabled:opacity-50"
             >
               {pending === "passkey" ? <AuthSpinner /> : <PasskeyIcon />}
               {t("continuePasskey") }
@@ -507,7 +507,7 @@ function ContinueButton({
       // a reload hydrates `disabled={null}` against the client's `true`.
       autoComplete="off"
       disabled={disabled || pending ? true : undefined}
-      className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--pine-strong)] disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+      className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--pine-strong)] disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
     >
       {pending ? (
         <>

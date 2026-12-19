@@ -223,11 +223,11 @@ export const INTEGRATIONS: IntegrationDefinition[] = [
   },
   {
     slug: "harly-sign",
-    name: "Harly Sign",
+    name: "Plomum Sign",
     category: "signing",
     description: "Built-in e-signatures — no setup, always on.",
     detail:
-      "Harly's native signing engine — candidates draw or type a signature and place it on documents and offers right inside the portal. No external account, no API keys: it's built into Harly and connected by default. Choose it as your offer delivery channel, or connect DocuSeal below for hosted third-party signing instead.",
+      "Plomum's native signing engine — candidates draw or type a signature and place it on documents and offers right inside the portal. No external account, no API keys: it's built into Plomum People and connected by default. Choose it as your offer delivery channel, or connect DocuSeal below for hosted third-party signing instead.",
     // House feature (no brand) — Harly evergreen, same treatment as Webhooks.
   },
   {

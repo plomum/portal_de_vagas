@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getWorkspaceContextOrNull } from "@/features/workspaces/context";
 import { getPendingInvitationForEmail } from "@/features/workspaces/data";
-import { organizationExists } from "@/lib/self-host";
 import { OnboardingSignOut } from "@/app/(onboarding)/onboarding/_components/OnboardingSignOut";
 import { NOINDEX_METADATA } from "@/lib/seo/noindex";
 
@@ -23,7 +22,6 @@ export default async function NoWorkspacePage() {
     fallbackToFirstOrganization: false,
   });
   if (context) redirect("/dashboard");
-  if (!(await organizationExists())) redirect("/onboarding");
 
   // A pending invitation is only offered to an address the identity provider
   // has verified (Google sign-in, for example). The invitation id is the proof
@@ -43,8 +41,11 @@ export default async function NoWorkspacePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center justify-between px-8 py-6">
-        <Link href="/" className="font-display text-lg tracking-tight text-pine">
-          Harly
+        <Link href="/" aria-label="Plomum" className="inline-flex min-h-12 items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/plomum/plomum_dark.svg" alt="Plomum" className="h-9 w-auto dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/plomum/plomum_light.svg" alt="Plomum" className="hidden h-9 w-auto dark:block" />
         </Link>
         <OnboardingSignOut />
       </header>

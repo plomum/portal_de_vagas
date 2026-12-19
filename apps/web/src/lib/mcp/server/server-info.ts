@@ -2,7 +2,7 @@ import type { Implementation } from "@modelcontextprotocol/server";
 
 /** Public icon URL for the workspace logo, or the Harly mark when it can't be served from here. */
 export function resolveIconUrl(logo: string | null | undefined, appOrigin: string): string {
-  const fallback = `${appOrigin}/favicon.svg`;
+  const fallback = `${appOrigin}/plomum/icon_dark.svg`;
   if (!logo) return fallback;
   const value = logo.trim();
   if (value.startsWith("data:")) return fallback;

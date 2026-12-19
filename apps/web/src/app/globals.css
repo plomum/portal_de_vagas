@@ -38,7 +38,7 @@
   /* ── Ink ── */
   --near-ink: #14171b;     /* primary text + primary solid actions */
   --page-max: 1600px;
-  --faint-ink: #7a8491;
+  --faint-ink: #5e6875;   /* Plomum on-surface-variant, AA sobre branco/papel */
   --near-ink-hover: #1a4bf0;
   --neutral-wash: #eceef1;
   --neutral-ink: #4a525d;
@@ -47,7 +47,7 @@
   --warning-ink: #b45309;
   --danger-ink: #b91c1c;
   --soft-ink: #5e6875;     /* secondary body, column headers , ≥4.5:1 on paper */
-  --quiet-mist: #9aa3ae;   /* placeholders, disabled labels, tertiary meta */
+  --quiet-mist: #5e6875;   /* placeholders/meta: AA (manual 4.5:1 texto) */
 
   /* ── Lines ── */
   --hairline-c: #d9dde2;   /* borders that almost disappear */
@@ -384,6 +384,10 @@
      a hard gray rectangle on the white card. Repaint these with the card
      surface so the autofilled value blends into the underline field instead of
      showing a boxed fill. */
+  /* Campo de auth: altura minima de 48px (manual, alvo de toque). */
+  .auth-field {
+    min-height: 3rem;
+  }
   .auth-field:-webkit-autofill,
   .auth-field:-webkit-autofill:hover,
   .auth-field:-webkit-autofill:focus,
@@ -846,7 +850,7 @@
   --warning-ink: #fbbf24;
   --danger-ink: #f87171;
   --soft-ink: #9aa3ae;
-  --quiet-mist: #7a8491;
+  --quiet-mist: #9aa3ae;   /* AA sobre grafite */
 
   --hairline-c: #353b44;
   --mist-border: #4a525d;

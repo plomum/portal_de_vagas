@@ -12,6 +12,15 @@ function get(path: string) {
   return proxy(new NextRequest(`https://careers.example.test${path}`));
 }
 
+function post(path: string, headers: Record<string, string> = {}) {
+  return proxy(
+    new NextRequest(`https://careers.example.test${path}`, {
+      method: "POST",
+      headers,
+    }),
+  );
+}
+
 function passesThrough(response: Response) {
   return response.headers.get("x-middleware-next") === "1";
 }
@@ -35,6 +44,51 @@ describe("proxy for anonymous visitors", () => {
       const response = await get(path);
       expect(passesThrough(response), path).toBe(true);
       expect(response.headers.get("location"), path).toBeNull();
+    }
+  });
+
+  // Public jobs need no account: browsing and opening the application form
+  // must never bounce an anonymous visitor to a login (staff or portal).
+  // Sign-in/registration belongs to the candidate portal, not to viewing.
+  it("serves the public board, job pages and apply forms without a login", async () => {
+    for (const path of [
+      "/",
+      "/jobs",
+      "/jobs/software-engineer",
+      "/apply/software-engineer",
+      "/board/acme",
+      "/board/acme/jobs/software-engineer",
+      "/board/acme/apply/software-engineer",
+      "/board/acme/legal/privacy",
+    ]) {
+      const response = await get(path);
+      expect(passesThrough(response), path).toBe(true);
+      expect(response.headers.get("location"), path).toBeNull();
+      expect(response.headers.get("x-robots-tag"), path).toBeNull();
+    }
+  });
+
+  it("lets an anonymous candidate submit the application (server action POST)", async () => {
+    for (const path of ["/apply/software-engineer", "/board/acme/apply/software-engineer"]) {
+      const response = await post(path, { "next-action": "test-action-id" });
+      expect(passesThrough(response), path).toBe(true);
+      expect(response.headers.get("location"), path).toBeNull();
+    }
+    // The apply form's resume/photo uploads presign through the public API.
+    for (const path of ["/api/public/v1/resume/presign", "/api/public/v1/image/presign"]) {
+      const response = await post(path);
+      expect(passesThrough(response), path).toBe(true);
+      expect(response.headers.get("location"), path).toBeNull();
+    }
+  });
+
+  it("still sends the candidate portal's signed-in area to the portal login", async () => {
+    for (const path of ["/portal/dashboard", "/portal/applications", "/portal/jobs", "/portal/profile"]) {
+      const response = await get(path);
+      expect(response.status, path).toBe(307);
+      expect(response.headers.get("location"), path).toBe(
+        `https://careers.example.test/portal/login?next=${encodeURIComponent(path)}`,
+      );
     }
   });
 

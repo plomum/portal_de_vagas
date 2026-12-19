@@ -97,7 +97,7 @@ function AiFitNote({
         </span>
       </TooltipTrigger>
       <TooltipContent>
-        {t("fitTooltip", { engine: source === "rules" ? "Harly Algorithm" : "Harly AI", score })}
+        {t("fitTooltip", { engine: source === "rules" ? "Algoritmo Plomum" : "Assistente Plomum", score })}
       </TooltipContent>
     </Tooltip>
   );

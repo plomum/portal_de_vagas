@@ -76,7 +76,7 @@ export function HarlySignConnectPanel({
       <IntegrationHeader
       logo={PencilIcon}
         tileSurface={tileSurface}
-        name="Harly Sign"
+        name="Plomum Sign"
         description={description}
         statusLabel={t("connected")}
         statusTone="success"

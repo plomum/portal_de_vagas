@@ -67,7 +67,7 @@ export async function LegalPageView({
 
       <main className="mx-auto max-w-3xl px-6 py-12">
         <div className="mb-10">
-          <span className="inline-block rounded-full bg-sage/40 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-pine">
+          <span className="inline-block rounded-full bg-sage/40 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sage-ink">
             {t("legal")}
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -148,10 +148,10 @@ export async function LegalPageView({
                   {t.rich("poweredBy", {
                     harly: (chunks) => (
                       <a
-                        href="https://github.com/Vytral/harly"
+                        href="https://www.plomum.com"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-foreground transition hover:text-pine"
+                        className="font-medium text-foreground transition hover:text-pine-strong"
                       >
                         {chunks}
                       </a>

@@ -243,7 +243,7 @@ export function isStrandedAssistantTurn(input: {
  */
 export function chatErrorMessage(
   error: unknown,
-  unavailable = "Harly AI is temporarily unavailable. Please try again in a moment.",
+  unavailable = "Plomum Assistant is temporarily unavailable. Please try again in a moment.",
 ): string | null {
   if (error == null) return null;
   if (typeof error === "string") return unwrapJsonError(error.trim()) || null;

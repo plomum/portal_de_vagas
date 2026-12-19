@@ -2,7 +2,7 @@
 
 import type { ComponentType, ReactNode } from "react";
 import { useRef, useState } from "react";
-import { ArrowUpRightIcon, CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { useTranslations } from "next-intl";
@@ -113,8 +113,8 @@ export function InlineReveal({
 
 /**
  * Shown when an integration needs server configuration an admin cannot do
- * from the browser: which variables to set, each with a copy button, and where
- * the configuration reference lives. Fills the page with the way forward
+ * from the browser: which variables to set, each with a copy button. Fills
+ * the page with the way forward
  * instead of a one-line warning above empty space.
  */
 export function IntegrationSetupGuide({
@@ -151,15 +151,6 @@ export function IntegrationSetupGuide({
         ) : null}
         <li>{t("stepRestart")}</li>
       </ol>
-      <a
-        href="https://docs.harly.dev/deployment/configuration"
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex w-fit items-center gap-1 text-small font-medium text-near-ink underline-offset-4 hover:underline"
-      >
-        {t("docs")}
-        <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
-      </a>
     </Card>
   );
 }

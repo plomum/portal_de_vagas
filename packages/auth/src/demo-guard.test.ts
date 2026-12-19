@@ -22,7 +22,7 @@ describe("isDemoBlockedAuthPath", () => {
     expect(isDemoBlockedAuthPath("/organization/leave")).toBe(true);
   });
 
-  it("blocks credential sign-in so only /api/demo/enter can mint sessions", () => {
+  it("blocks credential sign-in so no session can be minted", () => {
     expect(isDemoBlockedAuthPath("/sign-in/email")).toBe(true);
     expect(isDemoBlockedAuthPath("/sign-in/social")).toBe(true);
     expect(isDemoBlockedAuthPath("/sign-in/passkey")).toBe(true);

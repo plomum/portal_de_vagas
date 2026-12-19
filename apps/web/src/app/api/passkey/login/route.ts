@@ -14,7 +14,7 @@ import { clientIp, enforceRateLimit } from "@/server/api/ratelimit";
 
 const log = createLogger("api-passkey-login");
 
-// Demo lockdown: the public demo mints sessions only through /api/demo/enter
+// Demo lockdown (legacy DEMO_MODE guards): no credential sign-in at all
 // (Turnstile + server-minted session). Better Auth's /sign-in/passkey is already
 // blocked by the demo guard; this hand-rolled route sits outside Better Auth
 // and must refuse sign-in itself, for options (GET) and verify (POST).

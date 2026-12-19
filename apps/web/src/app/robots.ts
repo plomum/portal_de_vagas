@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
  * apply pages, other workspaces' `/board/<slug>`) is open; only private areas
  * that hold no public content are blocked.
  *
- * Sign-in and account pages (/login, /signup, /forgot-password, /setup,
+ * Sign-in and account pages (/login, /signup, /forgot-password,
  * /portal/login, …) are deliberately NOT disallowed: they answer with
  * `noindex` (metadata and an X-Robots-Tag header), and a crawler only sees
  * that if it may fetch the page. Blocking them here would keep URLs that were

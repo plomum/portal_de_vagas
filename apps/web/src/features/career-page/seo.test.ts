@@ -132,7 +132,7 @@ describe("career page SEO", () => {
     expect(metadata.icons).toEqual({ icon: "https://cdn.example.com/syntrix.svg" });
   });
 
-  it("uses the Harly favicon when workspace branding has no logo", async () => {
+  it("uses the Plomum favicon when workspace branding has no logo", async () => {
     const metadata = await publicBoardMetadata(
       {
         name: "Syntrix",
@@ -154,6 +154,6 @@ describe("career page SEO", () => {
       normalizeCareerPageConfig({}),
     );
 
-    expect(metadata.icons).toEqual({ icon: "/favicon.svg" });
+    expect(metadata.icons).toEqual({ icon: "/plomum/icon_dark.svg" });
   });
 });

@@ -38,7 +38,7 @@ function robots(indexable: boolean) {
   return indexable ? { index: true, follow: true } : { index: false, follow: true };
 }
 
-const HARLY_FAVICON = "/favicon.svg";
+const PLOMUM_FAVICON = "/plomum/icon_dark.svg";
 
 /** Open Graph wants language_TERRITORY. */
 const OG_LOCALE: Record<Locale, string> = {
@@ -63,7 +63,7 @@ export async function publicBoardMetadata(
     workspace.tagline ||
     t("boardDescription", { name: workspace.name });
   const image = config.seo.socialImageUrl ?? config.hero.imageUrl ?? workspace.heroImageUrl ?? workspace.logoUrl ?? undefined;
-  const favicon = config.seo.faviconUrl ?? workspace.logoUrl ?? HARLY_FAVICON;
+  const favicon = config.seo.faviconUrl ?? workspace.logoUrl ?? PLOMUM_FAVICON;
 
   return {
     title,
@@ -88,7 +88,7 @@ export async function publicJobMetadata(
     plainText(job.description).slice(0, 180) ||
     t("jobDescription", { title: job.title, name: workspace.name });
   const image = config.seo.socialImageUrl ?? config.hero.imageUrl ?? workspace.heroImageUrl ?? workspace.logoUrl ?? undefined;
-  const favicon = config.seo.faviconUrl ?? workspace.logoUrl ?? HARLY_FAVICON;
+  const favicon = config.seo.faviconUrl ?? workspace.logoUrl ?? PLOMUM_FAVICON;
   return {
     title,
     description,

@@ -393,7 +393,7 @@ export async function POST(req: Request) {
       return Response.json(
         {
           error:
-            "You've reached the Harly AI limit for the demo. Try again later.",
+            "You've reached the Plomum Assistant limit for the demo. Try again later.",
         },
         { status: 429 },
       );
@@ -410,7 +410,7 @@ export async function POST(req: Request) {
     // the visitor should open Settings.
     return Response.json(
       {
-        error: "Harly AI isn't available in this demo right now.",
+        error: "Plomum Assistant isn't available in this demo right now.",
         reason: "demo_ai_unavailable",
       },
       { status: 503 },
@@ -562,7 +562,7 @@ export async function POST(req: Request) {
   if (demo && !(await consumeDemoAiDailyBudget())) {
     return Response.json(
       {
-        error: "Harly AI has reached today's demo limit. Try again tomorrow.",
+        error: "Plomum Assistant has reached today's demo limit. Try again tomorrow.",
         reason: "demo_budget_exhausted",
       },
       { status: 429 },
@@ -745,7 +745,7 @@ export async function POST(req: Request) {
     // Friendly, non-leaky message sent to the client if the stream fails
     // mid-flight (IA-05 / IA-11).
     onError: () =>
-      "Harly AI is temporarily unavailable. Please try again in a moment.",
+      "Plomum Assistant is temporarily unavailable. Please try again in a moment.",
     onEnd: async ({ messages: finalMessages }) => {
       recordHarlyAgentTrace({
         conversationId,

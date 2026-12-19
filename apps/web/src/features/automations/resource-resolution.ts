@@ -581,7 +581,7 @@ export async function resolveAutomationResources(
         },
         {
           id: "harly-sign",
-          name: "Harly Sign",
+          name: "Plomum Sign",
           description: t("integrationDescriptions.harlySign"),
           metadata: { connected: true },
         },

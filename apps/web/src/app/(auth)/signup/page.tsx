@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 
 import { getAvailableLoginMethods } from "@/features/auth/login-methods.server";
 import { getAuthBranding } from "@/features/auth/branding.server";
-import { organizationExists } from "@/lib/self-host";
 import { getWorkspaceByInviteToken } from "@/features/workspaces/data";
 import { isRootBoardPublished } from "@/features/career-page/data";
 import { AuthShell, AuthCard } from "../_components/auth-shell";
@@ -22,14 +21,16 @@ export default async function SignupPage({
   const inviteWorkspace = inviteToken
     ? await getWorkspaceByInviteToken(inviteToken)
     : null;
-  // Self-host model: one workspace per deployment. The first account
-  // bootstraps it; afterwards signups are invite-only (enforced in
-  // enforceInviteOnly). Anyone landing here directly gets the message
-  // instead of a form that can only fail.
-  const [methods, branding, inviteOnly, t, boardPublished] = await Promise.all([
+  // One Plomum workspace, provisioned by staff Cloudflare Access sign-in.
+  // Account creation here is invite-only (enforced in authorizeUserCreation);
+  // anyone landing here directly gets the message instead of a form that
+  // can only fail. (In Access mode the proxy bounces /signup to /dashboard
+  // before this page renders at all.)
+  const inviteOnly = !inviteWorkspace;
+  const closed = inviteOnly;
+  const [methods, branding, t, boardPublished] = await Promise.all([
     getAvailableLoginMethods(),
     getAuthBranding(),
-    organizationExists(),
     getTranslations("accessSignup"),
     isRootBoardPublished(),
   ]);
@@ -66,7 +67,7 @@ export default async function SignupPage({
           </div>
         }
       >
-        {inviteOnly && !inviteWorkspace ? (
+        {inviteOnly ? (
           <div className="rounded-lg bg-muted px-4 py-3">
             <p className="text-sm font-medium text-foreground">
               {t("inviteOnly")}

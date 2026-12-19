@@ -67,7 +67,7 @@ export async function LegalIndexView({
 
       <main className="mx-auto max-w-3xl px-6 py-12">
         <div className="auth-card-enter mb-10">
-          <span className="inline-block rounded-full bg-sage/40 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-pine">
+          <span className="inline-block rounded-full bg-sage/40 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sage-ink">
             {t("legal")}
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -107,7 +107,7 @@ export async function LegalIndexView({
           </div>
         ) : (
           <div className="flex min-h-[14rem] flex-col items-center justify-center rounded-2xl border border-dashed border-hairline bg-paper-raised px-6 py-12 text-center">
-            <span className="mb-3 flex size-11 items-center justify-center rounded-2xl bg-sage/40 text-pine">
+            <span className="mb-3 flex size-11 items-center justify-center rounded-2xl bg-sage/40 text-sage-ink">
               <ScaleIcon />
             </span>
             <h2 className="text-sm font-semibold text-foreground">
@@ -150,10 +150,10 @@ export async function LegalIndexView({
                   {t.rich("poweredBy", {
                     harly: (chunks) => (
                       <a
-                        href="https://github.com/Vytral/harly"
+                        href="https://www.plomum.com"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-foreground transition hover:text-pine"
+                        className="font-medium text-foreground transition hover:text-pine-strong"
                       >
                         {chunks}
                       </a>

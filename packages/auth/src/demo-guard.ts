@@ -20,7 +20,7 @@ import { isDemoMode } from "@harly/config";
  * Paths here are Better Auth's plugin-relative paths (no `/api/auth` prefix),
  * matching ctx.path. Sign-out / get-session / set-active stay allowed so the
  * shared demo session can navigate. Credential sign-in is BLOCKED — the only
- * allowed entry is POST /api/demo/enter (Turnstile + server-minted session).
+ * allowed entry at all (the demo entry screen was removed).
  */
 export const DEMO_BLOCKED_AUTH_PATHS: readonly string[] = [
   // Enter-only: block password/social sign-in so Turnstile cannot be bypassed
@@ -30,7 +30,7 @@ export const DEMO_BLOCKED_AUTH_PATHS: readonly string[] = [
   "/sign-in/username",
   "/sign-in/passkey",
   // Magic link mints a session from an emailed link: another way around the
-  // Turnstile-gated /api/demo/enter entry.
+  // (Removed) demo entry.
   "/sign-in/magic-link",
   "/magic-link/verify",
   "/email-otp/send-verification-otp",

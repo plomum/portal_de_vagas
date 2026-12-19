@@ -45,7 +45,7 @@ describe("assistant branding", () => {
       },
     });
     const read = readAssistantBranding(raw);
-    expect(read.assistantName).toBe("Harly AI");
+    expect(read.assistantName).toBe("Assistente Plomum");
     expect(read.assistantAvatar).toEqual({ kind: "harly" });
     expect(read.showPoweredBy).toBe(false);
   });

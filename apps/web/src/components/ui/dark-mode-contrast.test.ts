@@ -8,13 +8,9 @@ import { describe, expect, it } from "vitest";
  * a solid `bg-pine` surface with `text-white` text is invisible in dark mode.
  * Solid actions must use `bg-primary text-primary-foreground` instead.
  *
- * The auth, setup and enter layouts are wrapped in `.light`, which keeps pine
- * dark there, so their brand panels are allowed to pair the two.
+ * The auth layouts are wrapped in `.light`, which keeps pine dark there.
  */
-const LIGHT_SCOPED_FILES = new Set([
-  "app/(public)/enter/_components/enter-brand-panel.tsx",
-  "app/(public)/setup/SetupBrandPanel.tsx",
-]);
+const LIGHT_SCOPED_FILES = new Set<string>([]);
 
 const SOLID_PINE = /(^|[\s"'`])bg-pine(?![\w/-])/;
 const WHITE_TEXT = /(^|[\s"'`])text-white(?![\w/-])/;

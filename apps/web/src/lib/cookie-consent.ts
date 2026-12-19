@@ -22,7 +22,6 @@ const PRIVATE_PREFIXES = [
   "/forgot-password",
   "/reset-password",
   "/change-password",
-  "/setup",
   "/setup-2fa",
   "/onboarding",
   "/invite",

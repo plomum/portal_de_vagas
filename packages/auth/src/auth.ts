@@ -6,9 +6,7 @@ import { sso } from "@better-auth/sso";
 
 import {
   db,
-  lockRuntimeKey,
   schema,
-  organization as organizationTable,
   workspaceSettings,
   oauthProviders,
   user as userTable,
@@ -29,7 +27,6 @@ import {
   INVITATION_ID_HEADER,
   INVITE_LINK_HEADER,
   authorizeUserCreation,
-  setupClaimCookieName,
 } from "./setup";
 import {
   buildResetPasswordAuthMessage,
@@ -359,18 +356,6 @@ function getSocialProviders() {
   return socialProvidersPromise;
 }
 
-async function organizationExists(): Promise<boolean> {
-  const result = await db.transaction(async (tx) => {
-    await lockRuntimeKey(tx, "organization-exists");
-    const [row] = await tx
-      .select({ id: organizationTable.id })
-      .from(organizationTable)
-      .limit(1);
-    return Boolean(row);
-  });
-  return result;
-}
-
 /**
  * Dev only: extra origins (comma-separated `HARLY_DEV_ORIGINS`, e.g.
  * "http://192.168.0.8:3000") so the dev server can be opened from another
@@ -418,7 +403,6 @@ export const auth = betterAuth({
             invitationId:
               context?.headers?.get(INVITATION_ID_HEADER) ??
               context?.request?.headers.get(INVITATION_ID_HEADER),
-            claimId: context?.getCookie(setupClaimCookieName(appUrl)),
             inviteLinkToken:
               context?.headers?.get(INVITE_LINK_HEADER) ??
               context?.request?.headers.get(INVITE_LINK_HEADER),
@@ -442,9 +426,8 @@ export const auth = betterAuth({
       organizationHooks: {
         beforeCreateOrganization: async () => {
           throw new APIError("FORBIDDEN", {
-            message: (await organizationExists())
-              ? "This deployment already has a workspace."
-              : "Complete the initial workspace through the protected setup flow.",
+            message:
+              "Workspace creation is disabled: the Plomum workspace is provisioned by staff Cloudflare Access sign-in.",
           });
         },
       },

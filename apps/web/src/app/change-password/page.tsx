@@ -41,7 +41,7 @@ export default async function ChangePasswordPage() {
 
       <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pb-20">
         <div className="w-full max-w-sm">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-pine">
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-sage-ink">
             {t("required")}
           </p>
           <h1 className="mt-3 text-center font-display text-3xl tracking-tight text-foreground">

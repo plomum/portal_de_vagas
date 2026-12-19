@@ -234,7 +234,7 @@ export async function getWorkspaceContext() {
   const context = await resolveWorkspaceContext();
 
   if (!context) {
-    redirect((isDemoMode() ? "/enter" : "/onboarding") as Route);
+    redirect("/onboarding" as Route);
   }
 
   return context;

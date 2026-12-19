@@ -89,7 +89,7 @@ async function loadApplicationValues(input: {
       candidate_full_name: `${row.firstName} ${row.lastName}`.trim(),
       job_title: row.jobTitle,
       stage_name: row.stageName ?? "",
-      company_name: workspace?.name ?? "Harly",
+      company_name: workspace?.name ?? "Plomum",
       sender_name: actor?.name ?? "",
       portal_link: `${origin}/portal/applications/${input.applicationId}`,
       ...(offer ? offerTemplateValues(offer, { locale: input.locale, timeZone }) : {

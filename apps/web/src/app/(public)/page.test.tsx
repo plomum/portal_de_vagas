@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 const {
   redirect,
+  notFound,
   getPublicWorkspaceSlug,
   getCareerPageData,
   isPortalEnabled,
@@ -11,22 +12,22 @@ const {
   redirect: vi.fn((href: string) => {
     throw new Error(`redirect:${href}`);
   }),
+  notFound: vi.fn(() => {
+    throw new Error("not-found");
+  }),
   getPublicWorkspaceSlug: vi.fn(),
   getCareerPageData: vi.fn(),
   isPortalEnabled: vi.fn(),
   resolveSignedInRootRoute: vi.fn(),
 }));
 
-vi.mock("next/navigation", () => ({ redirect }));
+vi.mock("next/navigation", () => ({ redirect, notFound }));
 vi.mock("@/features/onboarding/root-route", () => ({ resolveSignedInRootRoute }));
 vi.mock("@/lib/public-workspace", () => ({ getPublicWorkspaceSlug }));
 vi.mock("@/features/career-page/data", () => ({ getCareerPageData }));
 vi.mock("@/lib/portal-auth", () => ({ isPortalEnabled }));
 vi.mock("@/features/career-page/PublicCareerPage", () => ({
   PublicCareerPage: () => null,
-}));
-vi.mock("@/features/demo/DemoEntryButton", () => ({
-  DemoEntryButton: () => null,
 }));
 
 import HomePage from "./page";
@@ -68,13 +69,23 @@ describe("public home page", () => {
       config: { template: "minimal" },
     });
 
-    const page = (await HomePage({ searchParams: Promise.resolve({}) })) as ReactElement<{ children: ReactElement<{ boardRoot: string; jobs: Array<{ slug: string }> }>[] }>;
-    const board = page.props.children[0];
+    const board = (await HomePage({ searchParams: Promise.resolve({}) })) as ReactElement<{ boardRoot: string; jobs: Array<{ slug: string }> }>;
 
     expect(redirect).not.toHaveBeenCalled();
     expect(getCareerPageData).toHaveBeenCalledWith("acme");
     expect(board.props.boardRoot).toBe("");
     expect(board.props.jobs).toEqual([expect.objectContaining({ slug: "software-engineer" })]);
+  });
+
+  it("answers 404 before the workspace is provisioned, never a setup screen", async () => {
+    getPublicWorkspaceSlug.mockResolvedValue(null);
+
+    await expect(
+      HomePage({ searchParams: Promise.resolve({}) }),
+    ).rejects.toThrow("not-found");
+
+    expect(notFound).toHaveBeenCalled();
+    expect(redirect).not.toHaveBeenCalled();
   });
 
   it("shows the board to a signed-in member who opened it from the app with ?preview=1", async () => {

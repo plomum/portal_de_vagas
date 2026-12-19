@@ -9,7 +9,7 @@ import { z } from "zod";
  * next to whatever other keys that column already holds.
  */
 export const ASSISTANT_BRANDING_KEY = "assistantBranding";
-export const DEFAULT_ASSISTANT_NAME = "Harly AI";
+export const DEFAULT_ASSISTANT_NAME = "Assistente Plomum";
 export const ASSISTANT_NAME_MAX = 24;
 
 /** Validation copy, resolved by the caller for the workspace's language. */

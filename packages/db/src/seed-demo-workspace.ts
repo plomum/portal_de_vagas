@@ -21,8 +21,8 @@ type SeedClient = ReturnType<typeof createDatabaseClient>;
  * wipes all workspace-scoped data first, then re-inserts — so this doubles as
  * the periodic demo reset.
  *
- * The workspace + its owner member must already exist (created via the /setup
- * bootstrap). Demo teammates are created here (no auth). Callers:
+ * The workspace + its owner member must already exist (provisioned by
+ * staff Cloudflare Access sign-in). Demo teammates are created here (no auth). Callers:
  *   - the CLI wrapper `scripts/seed-demo.ts` (resolves the workspace by email)
  *   - the `/api/cron/demo-reset` route (passes the demo workspace id directly)
  */

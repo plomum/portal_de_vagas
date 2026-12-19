@@ -519,7 +519,7 @@ async function loadTemplateValues(
   let candidate: { firstName: string; lastName: string; email: string } | null = null;
   // Dates are written for the candidate who reads them, not in the server's language.
   let dateLocale: string = resolveEmailLocale(null);
-  let companyName = "Harly";
+  let companyName = "Plomum";
   let jobTitle = "";
   let stageName = "";
   let senderName = "";

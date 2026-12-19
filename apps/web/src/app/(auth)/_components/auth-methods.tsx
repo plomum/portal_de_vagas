@@ -77,7 +77,7 @@ export function AuthMethodsRow({
         type="button"
         onClick={m.onSelect}
         disabled={disabled || m.loading}
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-mist-border bg-card py-3 text-sm font-medium text-foreground transition-colors hover:bg-soft-kraft disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-mist-border bg-card py-3 text-sm font-medium text-foreground transition-colors hover:bg-soft-kraft disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span className="flex size-5 items-center justify-center">
           {m.loading ? <AuthSpinner /> : m.icon}

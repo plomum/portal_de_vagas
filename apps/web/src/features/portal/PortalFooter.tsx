@@ -42,7 +42,7 @@ export function PortalFooter({
   hideHarlyBranding = false,
 }: PortalFooterProps) {
   const t = useTranslations("features.portal.PortalFooter");
-  const accentColor = orgColor ?? "#3f6212";
+  const accentColor = orgColor ?? "#2f63ff";
   const visibleSocials = socials.filter((s) => s.url.trim());
 
   return (
@@ -99,7 +99,7 @@ export function PortalFooter({
                   rel="noopener noreferrer"
                   aria-label={socialLabel(s.platform)}
                   title={socialLabel(s.platform)}
-                  className="flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground active:scale-95 motion-reduce:transition-none"
+                  className="flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground active:scale-95 motion-reduce:transition-none"
                 >
                   <SocialIcon platform={s.platform} className="size-4" />
                 </a>
@@ -116,7 +116,7 @@ export function PortalFooter({
               <a
                 key={slug}
                 href={`/legal/${slug}`}
-                className="transition-colors hover:text-foreground"
+                className="inline-flex min-h-12 items-center transition-colors hover:text-foreground"
               >
                 {LEGAL_LINK_KEYS[slug] ? t(LEGAL_LINK_KEYS[slug]) : slug}
               </a>
@@ -124,16 +124,16 @@ export function PortalFooter({
             <CookiePreferencesButton className="hover:text-foreground" />
           </div>
 
-          {/* Powered by Harly */}
+          {/* Powered by Plomum */}
           {hideHarlyBranding ? null : (
           <a
-            href="https://github.com/Vytral/harly"
+            href="https://www.plomum.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            className="group inline-flex min-h-12 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
             <span className="font-medium">{t("poweredBy")}</span>
-            <span className="font-display font-semibold text-foreground">Harly</span>
+            <span className="font-display font-semibold text-foreground">Plomum</span>
           </a>
           )}
         </div>

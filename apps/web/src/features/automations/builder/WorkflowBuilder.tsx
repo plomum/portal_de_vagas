@@ -890,14 +890,24 @@ export function WorkflowBuilder({
                       {aiOpen ? (
                         <X className="size-[17px]" strokeWidth={2} />
                       ) : (
-                        <Image
-                          src="/harly-ai-animado.svg"
-                          alt="Harly AI"
-                          width={22}
-                          height={22}
-                          className="size-[22px] shrink-0"
-                          unoptimized
-                        />
+                        <>
+                          <Image
+                            src="/plomum/icon_dark.svg"
+                            alt="Assistente Plomum"
+                            width={22}
+                            height={22}
+                            className="size-[22px] shrink-0 dark:hidden"
+                            unoptimized
+                          />
+                          <Image
+                            src="/plomum/icon_light.svg"
+                            alt="Assistente Plomum"
+                            width={22}
+                            height={22}
+                            className="hidden size-[22px] shrink-0 dark:block"
+                            unoptimized
+                          />
+                        </>
                       )}
                     </button>
                   </TooltipTrigger>

@@ -7,10 +7,17 @@ import {
   NOINDEX_HEADER,
   PROTECTED_PATH_PREFIXES,
   REQUEST_PATHNAME_HEADER,
+  STAFF_PATH_PREFIXES,
   matchesPathPrefix,
   requiresSession,
 } from "@/lib/proxy-routes";
 import { mustSetUp2fa } from "@/lib/two-factor";
+import {
+  CF_ACCESS_JWT_HEADER,
+  cloudflareAccessConfig,
+  verifyCloudflareAccessJwt,
+  type CloudflareAccessConfig,
+} from "@/server/security/cloudflare-access";
 import { detectSuspiciousSession, getTrustedClientIp, isEmailDomainAllowed, isIpAllowed } from "@/server/security/policy";
 
 const PORTAL_SESSION_COOKIE = "harly_portal_session";
@@ -53,21 +60,6 @@ function publicRedirectUrl(request: NextRequest, pathname: string): URL {
   return new URL(pathname, configuredOrigin ?? request.nextUrl.origin);
 }
 
-// In demo mode the standard auth entry points are replaced by the shared-
-// credential `/enter` screen. The career board at `/` is untouched.
-const DEMO_REDIRECT_TO_ENTER = ["/login", "/signup", "/forgot-password", "/setup"];
-
-function isMcpPath(pathname: string) {
-  return (
-    pathname === "/mcp" ||
-    pathname.startsWith("/mcp/") ||
-    pathname === "/oauth" ||
-    pathname.startsWith("/oauth/") ||
-    pathname.startsWith("/.well-known/oauth-") ||
-    pathname === "/.well-known/openid-configuration"
-  );
-}
-
 /**
  * Continue to the route, telling it which path is rendering (the career
  * site's language is chosen per path in i18n/request.ts). A client-sent value
@@ -77,6 +69,244 @@ function passThrough(request: NextRequest): NextResponse {
   const headers = new Headers(request.headers);
   headers.set(REQUEST_PATHNAME_HEADER, request.nextUrl.pathname);
   return NextResponse.next({ request: { headers } });
+}
+
+// ── Cloudflare Access staff sign-in ───────────────────────────────────────
+// Staff never use the app login: Access (Google/METADAX) authenticates in
+// front of the staff paths and this proxy turns the verified JWT into a
+// Better Auth session, provisioning the account on first sight. The
+// candidate portal (/portal/*) is untouched. See
+// server/security/cloudflare-access.ts for the fail-closed contract.
+
+// App-login entry points. In Access mode they bounce to /dashboard, where
+// Access itself runs the corporate sign-in; no password form is served.
+const ACCESS_LOGIN_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password", "/setup"];
+
+// Credential endpoints that would mint a staff session outside Access.
+// Session reads, sign-out, organization and 2FA enrollment stay available.
+const ACCESS_BLOCKED_AUTH_PREFIXES = [
+  "/api/auth/sign-in",
+  "/api/auth/sign-up",
+  "/api/auth/callback",
+  "/api/auth/magic-link",
+  "/api/auth/forget-password",
+  "/api/auth/request-password-reset",
+  "/api/auth/reset-password",
+  "/api/auth/sso",
+  "/api/auth/oauth2",
+  "/api/passkey/login",
+  "/api/setup",
+];
+
+// Set for a few seconds after minting a session from an Access JWT. If the
+// browser comes back still unauthenticated, the cookie was not accepted —
+// answer with an explanation instead of redirect-looping.
+const ACCESS_MINT_COOKIE = "harly_access_mint";
+
+function isStaffPath(pathname: string): boolean {
+  return STAFF_PATH_PREFIXES.some((p) => matchesPathPrefix(pathname, p));
+}
+
+function accessErrorResponse(status: number, title: string, message: string): NextResponse {
+  const html = `<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} · Plomum People</title></head>
+<body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#111">
+<main style="max-width:28rem;margin:12vh auto;padding:0 1.5rem">
+<img src="/plomum/plomum_dark.svg" alt="Plomum" style="height:2rem;margin-bottom:2rem">
+<h1 style="font-size:1.375rem;margin:0 0 .75rem">${title}</h1>
+<p style="line-height:1.6;color:#333;margin:0 0 1.5rem">${message}</p>
+<p style="margin:0"><a href="/dashboard" style="color:#0e5a3c;font-weight:600">Tentar novamente</a></p>
+</main></body></html>`;
+  return new NextResponse(html, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+function accessMisconfiguredResponse(problems: string[]): NextResponse {
+  console.error("[proxy] Cloudflare Access staff sign-in is misconfigured:", problems.join("; "));
+  return accessErrorResponse(
+    503,
+    "Acesso da equipe indisponível",
+    "O acesso da equipe é feito somente pela conta corporativa (Cloudflare Access), " +
+      "mas a configuração do Access neste servidor está incompleta " +
+      `(${problems.join("; ")}). ` +
+      "Por segurança, o login do aplicativo não é oferecido como alternativa. " +
+      "Avise a pessoa administradora do portal para concluir a configuração.",
+  );
+}
+
+type AccessGateResult =
+  | { kind: "response"; response: NextResponse }
+  | { kind: "continue"; session?: { user: { id: string; email: string }; session: { id: string } } }
+  | { kind: "pass" };
+
+/**
+ * Enforce Access-only staff sign-in. Returns "pass" when Access mode is
+ * off (legacy app login) or the path is not staff-facing.
+ */
+async function cloudflareAccessGate(
+  request: NextRequest,
+  config: CloudflareAccessConfig,
+): Promise<AccessGateResult> {
+  const { pathname } = request.nextUrl;
+  if (config.mode === "disabled") {
+    return { kind: "pass" };
+  }
+
+  if (ACCESS_LOGIN_PATHS.some((p) => matchesPathPrefix(pathname, p))) {
+    if (config.mode === "misconfigured") {
+      return { kind: "response", response: accessMisconfiguredResponse(config.problems) };
+    }
+    // Access runs the sign-in at the staff path itself. Keep a safe
+    // staff redirect target when one was requested.
+    const target = request.nextUrl.searchParams.get("redirect");
+    const destination =
+      target && isStaffPath(target) ? target : "/dashboard";
+    return {
+      kind: "response",
+      response: NextResponse.redirect(publicRedirectUrl(request, destination)),
+    };
+  }
+
+  if (ACCESS_BLOCKED_AUTH_PREFIXES.some((p) => matchesPathPrefix(pathname, p))) {
+    return {
+      kind: "response",
+      response: NextResponse.json(
+        {
+          error:
+            "Staff sign-in is only available through the corporate account (Cloudflare Access).",
+        },
+        { status: 403, headers: { "cache-control": "no-store" } },
+      ),
+    };
+  }
+
+  const token = request.headers.get(CF_ACCESS_JWT_HEADER);
+
+  if (!isStaffPath(pathname)) {
+    // Non-staff paths (APIs, public pages) keep their own auth. A forged
+    // Access header is still a deny: a present token must verify.
+    if (token && config.mode === "enabled") {
+      const verification = await verifyCloudflareAccessJwt(token, config);
+      if (!verification.ok) {
+        console.warn("[proxy] invalid Cloudflare Access JWT on non-staff path", verification.reason);
+        return {
+          kind: "response",
+          response: NextResponse.json({ error: "Invalid Cloudflare Access token." }, { status: 403 }),
+        };
+      }
+    }
+    return { kind: "pass" };
+  }
+
+  if (config.mode === "misconfigured") {
+    return { kind: "response", response: accessMisconfiguredResponse(config.problems) };
+  }
+
+  const verification = await verifyCloudflareAccessJwt(token, config);
+  if (!verification.ok) {
+    console.warn("[proxy] Cloudflare Access verification failed", verification.reason, pathname);
+    const message =
+      verification.reason === "missing-token"
+        ? "Esta área é da equipe Plomum e o acesso é feito somente com a conta corporativa " +
+          "(@plomum.com ou @plomum.com.br) pelo Cloudflare Access. " +
+          "Nenhuma autenticação do Access foi detectada nesta requisição — " +
+          "abra o painel pelo endereço oficial do portal para entrar."
+        : verification.reason === "domain-not-allowed"
+          ? "A conta usada no Cloudflare Access não é uma conta corporativa Plomum " +
+            "(@plomum.com ou @plomum.com.br). Saia da conta atual e entre com a conta da empresa."
+          : "Não foi possível validar sua autenticação do Cloudflare Access. " +
+            "Tente novamente; se o problema continuar, avise a pessoa administradora do portal.";
+    return {
+      kind: "response",
+      response: accessErrorResponse(403, "Acesso da equipe", message),
+    };
+  }
+
+  const { email } = verification.identity;
+
+  // A live Better Auth session for the same person needs no work.
+  if (getSessionCookie(request)) {
+    const { auth } = await import("@harly/auth");
+    const session = await auth.api.getSession({ headers: request.headers });
+    if (session?.user && session.user.email.trim().toLowerCase() === email) {
+      return { kind: "continue", session };
+    }
+  }
+
+  if (request.cookies.get(ACCESS_MINT_COOKIE)?.value) {
+    const response = accessErrorResponse(
+      503,
+      "Sessão não foi aceita",
+      "Sua conta corporativa foi reconhecida, mas o navegador não aceitou a sessão do portal. " +
+        "Limpe os cookies deste site e tente novamente.",
+    );
+    response.cookies.delete(ACCESS_MINT_COOKIE);
+    return { kind: "response", response };
+  }
+
+  // First sight (or a different person than the current session):
+  // provision user + Plomum organization + admin membership as needed,
+  // mint the session cookie and reload this exact URL authenticated.
+  const { provisionAccessStaff, mintAccessSession, AccessProvisioningError } = await import(
+    "@/server/security/cloudflare-access-session"
+  );
+  try {
+    const provisioned = await provisionAccessStaff(email);
+    const cookies = await mintAccessSession({
+      userId: provisioned.userId,
+      organizationId: provisioned.organizationId,
+      ipAddress: getTrustedClientIp(request),
+      userAgent: request.headers.get("user-agent"),
+    });
+    const destination = publicRedirectUrl(request, pathname);
+    destination.search = request.nextUrl.search;
+    const response = NextResponse.redirect(destination, { status: 303 });
+    response.cookies.set(cookies.sessionToken.name, cookies.sessionToken.value, {
+      maxAge: cookies.sessionToken.maxAge,
+      path: cookies.sessionToken.path,
+      httpOnly: true,
+      secure: cookies.sessionToken.secure,
+      sameSite: cookies.sessionToken.sameSite,
+    });
+    // Drop any cookie-cache left by a previous account on this browser.
+    response.cookies.delete(cookies.sessionDataName);
+    response.cookies.set(ACCESS_MINT_COOKIE, "1", {
+      maxAge: 20,
+      path: "/",
+      httpOnly: true,
+      secure: cookies.sessionToken.secure,
+      sameSite: "lax",
+    });
+    return { kind: "response", response };
+  } catch (error) {
+    if (error instanceof AccessProvisioningError) {
+      return {
+        kind: "response",
+        response: accessErrorResponse(
+          error.status,
+          "Acesso da equipe",
+          error.status === 403
+            ? "Sua conta corporativa foi reconhecida, mas seu acesso ao portal está inativo. " +
+              "Peça a uma pessoa administradora do workspace para reativar seu acesso."
+            : "Não foi possível preparar seu acesso ao portal agora. Tente novamente em instantes.",
+        ),
+      };
+    }
+    console.error("[proxy] Cloudflare Access provisioning failed", error);
+    return {
+      kind: "response",
+      response: accessErrorResponse(
+        503,
+        "Acesso da equipe indisponível",
+        "Sua conta corporativa foi reconhecida, mas o portal não conseguiu concluir a entrada. " +
+          "Tente novamente em instantes.",
+      ),
+    };
+  }
 }
 
 export async function proxy(request: NextRequest) {
@@ -90,22 +320,6 @@ export async function proxy(request: NextRequest) {
 async function route(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
 
-  // ── Demo mode: funnel the normal auth pages to the shared /enter screen ──
-  // Whole-instance behavior (this is a dedicated demo VPS). `/` (the board),
-  // `/enter`, and `/api/*` are left alone so entry + APIs keep working.
-  if (
-    process.env.DEMO_MODE === "true" &&
-    DEMO_REDIRECT_TO_ENTER.some((p) => pathname === p || pathname.startsWith(`${p}/`))
-  ) {
-    return NextResponse.redirect(publicRedirectUrl(request, "/enter"));
-  }
-
-  // ── Demo mode: no MCP server, OAuth endpoints or discovery documents ────
-  // Sandboxes are throwaway and shared publicly, so AI agents never connect.
-  if (process.env.DEMO_MODE === "true" && isMcpPath(pathname)) {
-    return new NextResponse(null, { status: 404 });
-  }
-
   // ── Candidate portal protected routes (cookie-only, no DB) ──────────────
   if (isPortalProtected(pathname)) {
     const token = request.cookies.get(PORTAL_SESSION_COOKIE)?.value;
@@ -118,6 +332,15 @@ async function route(request: NextRequest): Promise<NextResponse> {
   }
   // ────────────────────────────────────────────────────────────────────────
 
+  // ── Staff sign-in only via Cloudflare Access (when configured) ────────
+  const accessConfig = cloudflareAccessConfig();
+  const accessGate = await cloudflareAccessGate(request, accessConfig);
+  if (accessGate.kind === "response") {
+    return accessGate.response;
+  }
+  const accessMode = accessConfig.mode !== "disabled";
+  const accessSession = accessGate.kind === "continue" ? accessGate.session : undefined;
+
   if (!requiresSession(pathname)) {
     return passThrough(request);
   }
@@ -125,6 +348,11 @@ async function route(request: NextRequest): Promise<NextResponse> {
   const sessionCookie = getSessionCookie(request);
 
   if (!sessionCookie) {
+    // In Access mode staff pages were already handled above; what remains
+    // is API/upload traffic, which gets a 401 — never the app login.
+    if (accessMode) {
+      return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+    }
     return NextResponse.redirect(publicRedirectUrl(request, "/login"));
   }
 
@@ -136,9 +364,15 @@ async function route(request: NextRequest): Promise<NextResponse> {
     const skipSetupGates =
       isSecurityExempt(pathname) && !isServerActionRequest(request);
     const { auth } = await import("@harly/auth");
-    const session = await auth.api.getSession({ headers: request.headers });
+    const session =
+      accessSession ?? (await auth.api.getSession({ headers: request.headers }));
 
     if (!session?.user) {
+      if (accessMode) {
+        // Session expired between the Access check and here: reload the
+        // same staff path so Access re-mints it. Never the app login.
+        return NextResponse.redirect(publicRedirectUrl(request, pathname));
+      }
       const loginUrl = publicRedirectUrl(request, "/login");
       loginUrl.searchParams.set("redirect", pathname);
       return NextResponse.redirect(loginUrl);

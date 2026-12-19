@@ -13,32 +13,32 @@ import { negotiateLocale } from "@/i18n/negotiate";
 const copy: Record<Locale, { title: string; body: string; retry: string }> = {
   en: {
     title: "Something went wrong",
-    body: "The application could not render this page. Try again, or return to Harly if the problem continues.",
+    body: "The application could not render this page. Try again, or return to Plomum People if the problem continues.",
     retry: "Try again",
   },
   es: {
     title: "Algo salió mal",
-    body: "La aplicación no pudo mostrar esta página. Inténtalo de nuevo o vuelve a Harly si el problema continúa.",
+    body: "La aplicación no pudo mostrar esta página. Inténtalo de nuevo o vuelve a Plomum People si el problema continúa.",
     retry: "Reintentar",
   },
   "pt-BR": {
     title: "Algo deu errado",
-    body: "O aplicativo não conseguiu exibir esta página. Tente novamente ou volte ao Harly se o problema continuar.",
+    body: "O aplicativo não conseguiu exibir esta página. Tente novamente ou volte ao Plomum People se o problema continuar.",
     retry: "Tentar novamente",
   },
   de: {
     title: "Etwas ist schiefgelaufen",
-    body: "Die Anwendung konnte diese Seite nicht anzeigen. Versuche es noch einmal oder kehre zu Harly zurück, wenn das Problem bestehen bleibt.",
+    body: "Die Anwendung konnte diese Seite nicht anzeigen. Versuche es noch einmal oder kehre zu Plomum People zurück, wenn das Problem bestehen bleibt.",
     retry: "Erneut versuchen",
   },
   fr: {
     title: "Un problème est survenu",
-    body: "L’application n’a pas pu afficher cette page. Réessayez, ou revenez à Harly si le problème persiste.",
+    body: "L’application n’a pas pu afficher cette page. Réessayez, ou revenez à Plomum People si le problème persiste.",
     retry: "Réessayer",
   },
   "nl-NL": {
     title: "Er is iets misgegaan",
-    body: "De applicatie kon deze pagina niet weergeven. Probeer het opnieuw of ga terug naar Harly als het probleem aanhoudt.",
+    body: "De applicatie kon deze pagina niet weergeven. Probeer het opnieuw of ga terug naar Plomum People als het probleem aanhoudt.",
     retry: "Opnieuw proberen",
   },
 };
@@ -73,10 +73,10 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
       <body style={{ margin: 0, minHeight: "100vh", fontFamily: "system-ui, sans-serif", background: "var(--ge-bg)", color: "var(--ge-fg)" }}>
         <main style={{ display: "grid", minHeight: "100vh", placeItems: "center", padding: "2rem" }}>
           <section style={{ maxWidth: 520, border: "1px solid var(--ge-line)", borderRadius: 16, background: "var(--ge-card)", padding: "2rem", boxShadow: "0 12px 40px var(--ge-shadow)" }}>
-            <p style={{ margin: 0, color: "var(--ge-muted)", fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>Harly</p>
+            <p style={{ margin: 0, color: "var(--ge-muted)", fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>Plomum People</p>
             <h1 style={{ margin: "1rem 0 .5rem", fontSize: 28 }}>{t.title}</h1>
             <p style={{ margin: 0, color: "var(--ge-muted)", lineHeight: 1.6 }}>{t.body}</p>
-            <button type="button" onClick={() => retry()} style={{ marginTop: "1.5rem", cursor: "pointer", border: 0, borderRadius: 8, background: "#b8f04a", color: "#23300a", padding: ".7rem 1rem", fontWeight: 700 }}>{t.retry}</button>
+            <button type="button" onClick={() => retry()} style={{ marginTop: "1.5rem", cursor: "pointer", border: 0, borderRadius: 8, background: "#2f63ff", color: "#ffffff", minHeight: 48, padding: ".7rem 1.25rem", borderRadius: 9999, fontWeight: 700 }}>{t.retry}</button>
           </section>
         </main>
       </body>

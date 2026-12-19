@@ -69,17 +69,10 @@ const TOP_LEVEL: Record<string, "staff" | "auth" | "public" | "api"> = {
   uploads: "api",
 };
 
-/** Pages inside `(public)` that are sign-in screens, not career pages. */
-const PUBLIC_GROUP_AUTH = new Set(["setup", "enter"]);
-
 function kindOf(route: AppRoute) {
   const top = route.segments[0];
   if (!top) return "public" as const; // metadata routes at the app root
-  const kind = TOP_LEVEL[top];
-  if (kind === "public" && top === "(public)" && PUBLIC_GROUP_AUTH.has(route.segments[1] ?? "")) {
-    return "auth" as const;
-  }
-  return kind;
+  return TOP_LEVEL[top];
 }
 
 describe("proxy route coverage", () => {
@@ -133,6 +126,21 @@ describe("proxy route coverage", () => {
 });
 
 describe("proxy path rules", () => {
+  it("never requires a session for public jobs or the initial application form", () => {
+    for (const path of [
+      "/",
+      "/jobs",
+      "/jobs/software-engineer",
+      "/apply/software-engineer",
+      "/board/acme",
+      "/board/acme/jobs/software-engineer",
+      "/board/acme/apply/software-engineer",
+    ]) {
+      expect(requiresSession(path), path).toBe(false);
+      expect(isNoindexPath(path), path).toBe(false);
+    }
+  });
+
   it("passes unknown and metadata paths through instead of redirecting to the login", () => {
     for (const path of ["/careers", "/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/openapi.json", "/jobs/old-link"]) {
       expect(requiresSession(path), path).toBe(false);
@@ -145,6 +153,17 @@ describe("proxy path rules", () => {
     }
     // Prefixes match whole segments only.
     expect(requiresSession("/dashboards-are-public")).toBe(false);
+  });
+
+  it("keeps the removed setup/demo/updater APIs behind the session", () => {
+    // The Harly first-run /setup screen, demo /enter entry and host updater
+    // are gone; their API prefixes must never become anonymous again.
+    for (const path of ["/api/setup/claim", "/api/setup/complete", "/api/demo/enter", "/api/updater/claim"]) {
+      expect(requiresSession(path), path).toBe(true);
+    }
+    for (const path of ["/setup", "/enter"]) {
+      expect(isNoindexPath(path), path).toBe(true);
+    }
   });
 
   it("marks sign-in and private paths noindex, never the career site", () => {

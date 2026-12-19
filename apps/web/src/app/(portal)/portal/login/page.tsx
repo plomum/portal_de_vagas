@@ -5,8 +5,6 @@ import { and, eq, sql } from "drizzle-orm";
 
 import { db, jobs, organization, workspaceSettings } from "@harly/db";
 import { publicJobVisibilityConditions } from "@/features/jobs/visibility";
-import { isDemoMode } from "@harly/config";
-import { DemoPortalEntry } from "@/features/demo/DemoPortalEntry";
 import { PortalLoginForm } from "@/features/portal/PortalLoginForm";
 import { getSinglePortalWorkspace } from "@/lib/portal-auth";
 import { getPortalAuthMethods } from "@/lib/portal-auth-methods";
@@ -22,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("metadataTitle", { orgName: org.name }),
     icons: {
-      icon: org.logo ?? "/favicon.svg",
+      icon: org.logo ?? "/plomum/icon_dark.svg",
     },
   };
 }
@@ -80,7 +78,6 @@ export default async function PortalLoginPage() {
           <p className="text-sm text-muted-foreground">
             {t("unavailableBody")}
           </p>
-          {isDemoMode() ? <div className="pt-4"><DemoPortalEntry /></div> : null}
         </div>
       </main>
     );
@@ -92,7 +89,7 @@ export default async function PortalLoginPage() {
     getWorkspaceEmailSender(workspace.id).catch(() => null),
   ]);
 
-  const accentColor = org.primaryColor ?? "#18181b";
+  const accentColor = org.primaryColor ?? "#2f63ff";
   const departments =
     org.departments.length > 0
       ? org.departments
@@ -115,12 +112,16 @@ export default async function PortalLoginPage() {
               alt={org.name}
               className="absolute inset-0 size-full object-cover"
             />
-            <div className="absolute inset-0 bg-black/30" />
+            <div className="absolute inset-0 bg-[#14171b]/70" />
           </>
         ) : (
           <>
+            {/* Grafite fixo: texto branco AA independente da cor do workspace;
+                a cor da marca entra so como grafismo decorativo. */}
+            <div className="absolute inset-0 bg-[#14171b]" />
             <div
-              className="absolute inset-0"
+              aria-hidden
+              className="pointer-events-none absolute -left-24 top-1/3 size-72 rounded-full opacity-25 blur-3xl"
               style={{ backgroundColor: accentColor }}
             />
             {/* Subtle geometric pattern overlay */}
@@ -156,7 +157,7 @@ export default async function PortalLoginPage() {
             {org.name}
           </h1>
 
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/85">
             {org.tagline ??
               t("fallbackTagline")}
           </p>
@@ -166,7 +167,7 @@ export default async function PortalLoginPage() {
             {departments.map((label) => (
               <span
                 key={label}
-                className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white/80 backdrop-blur-sm"
+                className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
               >
                 {label}
               </span>
@@ -186,8 +187,6 @@ export default async function PortalLoginPage() {
               {t("signInSubtitle")}
             </p>
           </div>
-
-          {isDemoMode() ? <div className="mb-6"><DemoPortalEntry /></div> : null}
 
           <Suspense>
             <PortalLoginForm

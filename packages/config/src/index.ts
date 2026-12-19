@@ -64,9 +64,7 @@ const envSchema = z
     AI_ENCRYPTION_KEY: optionalString,
     STORAGE_UPLOAD_SECRET: optionalString,
     CRON_SECRET: optionalString,
-    HARLY_SETUP_SECRET: optionalString,
-    HARLY_INITIAL_ADMIN_EMAIL: optionalEmail,
-    /** Company name the operator typed in `harly init`; prefills the first-run workspace name. */
+    /** Workspace name used when Cloudflare Access provisions the Plomum workspace. */
     HARLY_ORG_NAME: optionalString,
     HARLY_VERSION: z.string().trim().default("0.1.0-dev"),
     STORAGE_PROVIDER: z.enum(["local", "s3"]).default("local"),
@@ -89,12 +87,11 @@ const envSchema = z
       .enum(["true", "false"])
       .default("false")
       .transform((value) => value === "true"),
-    // ── Demo mode ──────────────────────────────────────────────────────────
-    // When true, the ENTIRE instance behaves as a public demo (dedicated VPS):
-    // the career board stays at `/`, a floating "try it" button + `/enter`
-    // provide shared-credential login behind a Turnstile challenge, and the
-    // outbound-effect guards (email/webhooks no-op, etc.) engage. Never enable
-    // on a real workspace's instance.
+    // ── Legacy demo guards ─────────────────────────────────────────────────
+    // The public demo entry screen was removed from this deployment; what
+    // remains is the outbound-effect lockdown (email/webhooks no-op, etc.)
+    // keyed off DEMO_MODE. It is never set on the Plomum instance and must
+    // stay unset: there is no demo sign-in path anymore.
     DEMO_MODE: z
       .enum(["true", "false"])
       .default("false")
@@ -206,8 +203,6 @@ const envSchema = z
       // encrypted with a key derived from BETTER_AUTH_SECRET.
       "STORAGE_UPLOAD_SECRET",
       "CRON_SECRET",
-      "HARLY_SETUP_SECRET",
-      "HARLY_INITIAL_ADMIN_EMAIL",
     ] as const;
     if (env.NODE_ENV === "production") {
       for (const key of required) {
@@ -223,7 +218,6 @@ const envSchema = z
         "AI_ENCRYPTION_KEY",
         "STORAGE_UPLOAD_SECRET",
         "CRON_SECRET",
-        "HARLY_SETUP_SECRET",
       ] as const) {
         if (env[key] && !secret.safeParse(env[key]).success) {
           ctx.addIssue({

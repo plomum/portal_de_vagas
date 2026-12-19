@@ -36,7 +36,7 @@ export function useHarlyAI() {
   return useContext(HarlyAIContext);
 }
 
-/** Avatar for the assistant: the workspace's upload, or the animated Harly mark. */
+/** Avatar for the assistant: the workspace's upload, or the Plomum symbol. */
 export function AssistantAvatar({
   avatarUrl,
   size,
@@ -46,17 +46,39 @@ export function AssistantAvatar({
   size: number;
   className?: string;
 }) {
+  if (avatarUrl) {
+    return (
+      // Plain <img>: workspace uploads live on arbitrary storage hosts.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={avatarUrl}
+        alt=""
+        width={size}
+        height={size}
+        className={className}
+        style={{ objectFit: "cover" }}
+      />
+    );
+  }
+  // Default: simbolo oficial Plomum, variante por fundo (manual v2.1).
   return (
-    // Plain <img>: workspace uploads live on arbitrary storage hosts and the
-    // default mark is an animated SVG that next/image can't optimise anyway.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={avatarUrl ?? "/harly-ai-animado.svg"}
-      alt=""
-      width={size}
-      height={size}
-      className={className}
-      style={avatarUrl ? { objectFit: "cover" } : undefined}
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/plomum/icon_dark.svg"
+        alt=""
+        width={size}
+        height={size}
+        className={`${className ?? ""} dark:hidden`}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/plomum/icon_light.svg"
+        alt=""
+        width={size}
+        height={size}
+        className={`${className ?? ""} hidden dark:block`}
+      />
+    </>
   );
 }

@@ -15,7 +15,7 @@ import {
 /**
  * CLI wrapper for the demo seed. Resolves the target workspace from SEED_EMAIL
  * (the owner's first membership) and delegates to seedDemoWorkspace(). The
- * workspace + owner must already exist (created via /setup).
+ * workspace + owner must already exist (provisioned by staff Access sign-in).
  *
  * The reseed DELETES every workspace-scoped row of the target workspace, so the
  * CLI refuses unless the operator names the workspace it is about to wipe:
@@ -55,7 +55,7 @@ async function main() {
       .limit(1);
     if (!user) {
       throw new Error(
-        `No user found for ${SEED_EMAIL}. Complete /setup to create the owner + workspace first.`,
+        `No user found for ${SEED_EMAIL}. Sign in through Cloudflare Access first to provision the owner + workspace.`,
       );
     }
 
@@ -65,7 +65,7 @@ async function main() {
       .where(eq(schema.member.userId, user.id))
       .limit(1);
     if (!membership) {
-      throw new Error(`${SEED_EMAIL} has no workspace. Complete /setup first.`);
+      throw new Error(`${SEED_EMAIL} has no workspace. Sign in through Cloudflare Access first.`);
     }
 
     const pinned = process.env.DEMO_WORKSPACE_ID?.trim() || null;

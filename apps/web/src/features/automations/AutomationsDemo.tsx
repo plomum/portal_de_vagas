@@ -1,8 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import {
-  ArrowUpRightIcon,
-  InfoIcon,
   LightningIcon,
   LockSimpleIcon,
 } from "@/components/ui/icons/phosphor";
@@ -91,28 +89,6 @@ export async function AutomationsDemo() {
         </span>
       </div>
 
-      <p
-        role="note"
-        className="mt-6 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-xl border border-hairline bg-pure-snow px-4 py-3 text-sm text-soft-ink"
-      >
-        <InfoIcon className="size-4 shrink-0 text-near-ink" />
-        <span>
-          {t.rich("selfHostNote", {
-            link: (chunks) => (
-              <a
-                href="https://docs.harly.dev/self-hosting/overview"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-0.5 font-medium text-near-ink underline-offset-4 hover:underline"
-              >
-                {chunks}
-                <ArrowUpRightIcon className="size-3.5" />
-                <span className="sr-only"> {t("opensInNewTab")}</span>
-              </a>
-            ),
-          })}
-        </span>
-      </p>
 
       <section
         aria-label={t("sampleAutomations")}

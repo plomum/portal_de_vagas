@@ -11,8 +11,6 @@ import { describe, expect, it } from "vitest";
 const ROOT = join(__dirname, "..", "app");
 const DIRS = [
   "(auth)",
-  "(public)/setup",
-  "(public)/enter",
   "oauth",
   "no-workspace",
   "setup-2fa",
@@ -35,9 +33,6 @@ const FORBIDDEN: Array<[string, RegExp]> = [
 const ALLOW: Record<string, string[]> = {
   // QR codes must be dark-on-light to scan, regardless of theme.
   "setup-2fa/_components/setup-2fa-form.tsx": ["bg-white"],
-  // Brand panels are intentionally fixed evergreen with white text.
-  "(public)/setup/SetupBrandPanel.tsx": ["bg-white"],
-  "(public)/enter/_components/enter-brand-panel.tsx": ["bg-white"],
 };
 
 function walk(dir: string): string[] {

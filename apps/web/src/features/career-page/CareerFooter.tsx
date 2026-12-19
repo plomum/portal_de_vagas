@@ -47,27 +47,27 @@ export function CareerFooter({
       <div
         className={`mb-6 flex flex-col items-center gap-6 sm:flex-row ${hideHarlyBranding ? "sm:justify-end" : "justify-between"}`}
       >
-        {/* Powered by Harly */}
+        {/* Powered by Plomum */}
         {hideHarlyBranding ? null : (
         <a
-          href="https://github.com/Vytral/harly"
+          href="https://www.plomum.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 text-soft-ink transition-colors hover:text-near-ink"
+          className="group inline-flex min-h-12 items-center gap-2 text-soft-ink transition-colors hover:text-near-ink"
         >
           <span className="text-xs font-medium">{t("poweredBy")}</span>
           {/* Black wordmark on light, white on dark , swapped via the .dark class
               set by ThemeWrapper. */}
           {/* eslint-disable @next/next/no-img-element */}
           <img
-            src="/harly-wordmark-black.svg"
-            alt="Harly"
-            className="h-4 w-auto opacity-80 transition-opacity group-hover:opacity-100 dark:hidden"
+            src="/plomum/plomum_dark.svg"
+            alt="Plomum"
+            className="h-[34px] w-auto dark:hidden"
           />
           <img
-            src="/harly-wordmark-white.svg"
-            alt="Harly"
-            className="hidden h-4 w-auto opacity-80 transition-opacity group-hover:opacity-100 dark:block"
+            src="/plomum/plomum_light.svg"
+            alt="Plomum"
+            className="hidden h-[34px] w-auto dark:block"
           />
           {/* eslint-enable @next/next/no-img-element */}
         </a>
@@ -84,7 +84,7 @@ export function CareerFooter({
                 rel="noopener noreferrer"
                 aria-label={socialLabel(s.platform, tSocial)}
                 title={socialLabel(s.platform, tSocial)}
-                className={`flex size-9 items-center justify-center ${iconRounded} border border-hairline text-soft-ink transition-[transform,color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:text-near-ink active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+                className={`flex size-12 items-center justify-center ${iconRounded} border border-hairline text-soft-ink transition-[transform,color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:text-near-ink active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
               >
                 <SocialIcon platform={s.platform} className="size-4" />
               </a>
@@ -101,7 +101,7 @@ export function CareerFooter({
           {portalEnabled ? (
             <a
               href="/portal"
-              className="transition-colors hover:text-near-ink"
+              className="inline-flex min-h-12 items-center transition-colors hover:text-near-ink"
             >
               {t("candidatePortal")}
             </a>
@@ -110,7 +110,7 @@ export function CareerFooter({
             <a
               key={slug}
               href={`${legalBasePath}/${slug}`}
-              className="transition-colors hover:text-near-ink"
+              className="inline-flex min-h-12 items-center transition-colors hover:text-near-ink"
             >
               {legalLabels[slug] ?? slug}
             </a>

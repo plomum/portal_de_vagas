@@ -51,8 +51,6 @@ const production = {
   AI_ENCRYPTION_KEY: "ci-only-ai-key-Hn3Zc6Yd1Fs5Jb0Xu8Pa",
   STORAGE_UPLOAD_SECRET: "ci-only-upload-Tg4Ke7Ow2Mi9Rv5Cn1Ly",
   CRON_SECRET: "ci-only-cron-secret-Bp6Qa3Xe8Uz1Wk4Dj7",
-  HARLY_SETUP_SECRET: "ci-only-setup-secret-Nf5Hs2Vy9Gt0Lm6Ro3",
-  HARLY_INITIAL_ADMIN_EMAIL: "owner@example.com",
 };
 
 describe("loadHarlyConfig", () => {

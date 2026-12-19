@@ -34,8 +34,11 @@ export default async function JoinPage({ params }: JoinPageProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center justify-between px-8 py-6">
-        <Link href="/" className="font-display text-lg tracking-tight text-pine">
-          Harly
+        <Link href="/" aria-label="Plomum" className="inline-flex min-h-12 items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/plomum/plomum_dark.svg" alt="Plomum" className="h-9 w-auto dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/plomum/plomum_light.svg" alt="Plomum" className="hidden h-9 w-auto dark:block" />
         </Link>
         {!session ? (
           <Link
@@ -62,7 +65,7 @@ export default async function JoinPage({ params }: JoinPageProps) {
         )}
 
         <div className="w-full max-w-sm">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-pine">
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-sage-ink">
             {t("invitation")}
           </p>
           <h1 className="mt-3 text-center font-display text-3xl tracking-tight text-foreground">
@@ -77,7 +80,7 @@ export default async function JoinPage({ params }: JoinPageProps) {
               <div className="space-y-3">
                 <Link
                   href={`/login?redirect=${encodeURIComponent(`/join/${token}`)}`}
-                  className="block w-full rounded-lg bg-primary py-3.5 text-center text-sm font-semibold text-primary-foreground transition hover:bg-pine-strong"
+                  className="block w-full flex min-h-12 items-center justify-center rounded-full bg-primary py-3.5 text-center text-sm font-semibold text-primary-foreground transition hover:bg-pine-strong"
                 >
                   {t("signInJoin")}
                 </Link>

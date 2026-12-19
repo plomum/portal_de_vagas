@@ -59,12 +59,12 @@ export default async function Setup2FAPage() {
 
       <div className="relative z-10 flex min-h-screen flex-col">
         <header className="flex items-center justify-between px-8 py-6">
-          <Link
-            href="/"
-            className="font-display text-lg tracking-tight text-pine"
-          >
-            Harly
-          </Link>
+          <Link href="/" aria-label="Plomum" className="inline-flex min-h-12 items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/plomum/plomum_dark.svg" alt="Plomum" className="h-9 w-auto dark:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/plomum/plomum_light.svg" alt="Plomum" className="hidden h-9 w-auto dark:block" />
+        </Link>
         </header>
 
         <main className="flex flex-1 flex-col items-center justify-center px-6 pb-20">
@@ -81,7 +81,7 @@ export default async function Setup2FAPage() {
                 />
               </div>
             )}
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-pine">
+            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-sage-ink">
               {t("securityRequired")}
             </p>
             <h1 className="mt-3 text-center font-display text-3xl tracking-tight text-foreground">

@@ -15,10 +15,6 @@ export const PUBLIC_PATHS = [
   "/signup",
   "/forgot-password",
   "/reset-password",
-  "/setup",
-  // Demo mode entry screen + its sign-in action (no-op when DEMO_MODE unset).
-  "/enter",
-  "/api/demo",
   "/api/auth",
   // Passkey login starts from the anonymous login form (register and
   // authenticate verify the session in-route, so they stay gated).
@@ -28,7 +24,6 @@ export const PUBLIC_PATHS = [
   // SSE authenticates in the route so unauthenticated EventSource clients get
   // a 401 response instead of a redirect to an HTML login page.
   "/api/realtime",
-  "/api/setup",
   "/api/webhooks",
   "/api/public",
   "/api/v1",
@@ -39,8 +34,6 @@ export const PUBLIC_PATHS = [
   // resource_metadata challenge instead of redirecting to /login.
   "/mcp",
   "/api/cron",
-  // The host updater authenticates with its own bearer token in the route.
-  "/api/updater",
   "/embed",
   "/api/applications/resume/presign",
   "/api/storage/presign",
@@ -108,6 +101,8 @@ export const NOINDEX_PATH_PREFIXES = [
   "/signup",
   "/forgot-password",
   "/reset-password",
+  // Removed Harly first-run/demo screens: the URLs 404 (or bounce to the
+  // staff area in Access mode) but stay noindex if previously indexed.
   "/setup",
   "/setup-2fa",
   "/enter",

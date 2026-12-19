@@ -62,7 +62,7 @@ describe("Automations page demo branch", () => {
     expect(markup).toContain("Starter recipes");
     expect(markup).toContain("View only");
     expect(markup).toContain("nothing runs and editing is off");
-    expect(markup).toContain("Self-host Harly");
+    expect(markup).toContain("Self-host Plomum People");
     // Display-only: no builder links, no toggles, no mutating controls.
     expect(markup).not.toContain("/dashboard/automations/");
     expect(markup).not.toContain("<button");

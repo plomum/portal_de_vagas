@@ -177,7 +177,7 @@ async function assertAutomationProposalStoreAvailable(): Promise<void> {
   );
   if (relation !== "automation_ai_proposals" || missingColumns.length > 0) {
     throw ApiError.internal(
-      `Harly AI automation proposals are unavailable because the database migration is missing or incomplete${missingColumns.length > 0 ? ` (missing columns: ${missingColumns.join(", ")})` : ""}. Apply the current migrations before retrying.`,
+      `Plomum Assistant automation proposals are unavailable because the database migration is missing or incomplete${missingColumns.length > 0 ? ` (missing columns: ${missingColumns.join(", ")})` : ""}. Apply the current migrations before retrying.`,
     );
   }
 }

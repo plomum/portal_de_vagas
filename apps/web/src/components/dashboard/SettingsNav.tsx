@@ -11,7 +11,6 @@ import {
   Building2Icon,
   ClipboardCheckIcon,
   CodeIcon,
-  DownloadIcon,
   IdCardIcon,
   MailIcon,
   PencilIcon,
@@ -126,17 +125,6 @@ const groups: SettingsGroup[] = [
         label: "legal",
         hint: "legalHint",
         icon: BadgeCheckIcon,
-      },
-    ],
-  },
-  {
-    label: "installation",
-    sections: [
-      {
-        href: "/settings/updates" as Route,
-        label: "updates",
-        hint: "updatesHint",
-        icon: DownloadIcon,
       },
     ],
   },

@@ -136,3 +136,21 @@ O handler caiu de ~59 MB para 56,27 MB. Nenhuma feature removida da interface.
 6. Deploy continua dependendo do restante da implantação (Postgres, R2,
    Resend, segredos) — ver `IMPLANTACAO-PEOPLE-PLOMUM.md`. Workers Paid já
    confirmado por Pedro.
+
+## Correcao 2026-12-19 (tarefa A): contraste e remocao de Harly da interface
+
+Causa do painel esquerdo ilegivel no /setup: o painel usava `bg-pine`, alias
+legado que no tema escuro resolve para quase-branco (`--pine: var(--near-ink)`)
+mantendo texto branco; no claro, blobs `sage/lime` claros sobre o azul
+derrubavam o contraste do texto secundario. Correcao: paineis de marca
+(setup/enter) em Grafite fixo `#14171B` com assinatura `plomum_light.svg`,
+grafismo azul/ciano/verde de baixa opacidade, faixa Fluxo na base, texto
+branco/branco-75/branco-70 (AA calculado, ver relatorio da tarefa); superficies
+claras usam `plomum_dark.svg` com troca `dark:` (mobile setup/enter, convite,
+join, no-workspace, setup-2fa, rodape de carreiras). Portal do candidato:
+painel grafite fixo (cor do workspace so como grafismo) e scrim grafite 70%
+sobre imagem. Catalogos pt-BR/en: 152 strings por idioma sem marca Harly
+(Plomum / Plomum People / Assistente Plomum), preservando chaves, tags ICU e
+identificadores funcionais (`HARLY_*`, comandos `harly update/updater`,
+placeholder de webhook). Alvos de 48px nos botoes/campos/links dessas telas;
+tokens `--faint-ink/--quiet-mist` ajustados para AA.

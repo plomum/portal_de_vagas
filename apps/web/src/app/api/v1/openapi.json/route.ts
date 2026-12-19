@@ -116,7 +116,7 @@ export const GET = withApi(async (request) => {
   const document = {
     openapi: "3.1.0",
     info: {
-      title: "Harly API",
+      title: "Plomum People API",
       version: process.env.HARLY_VERSION ?? "0.1.0-dev",
     },
     servers: [{ url: baseUrl() }],
@@ -126,7 +126,7 @@ export const GET = withApi(async (request) => {
         bearerAuth: {
           type: "http",
           scheme: "bearer",
-          bearerFormat: "Harly API key",
+          bearerFormat: "Plomum People API key",
         },
       },
       schemas: {},

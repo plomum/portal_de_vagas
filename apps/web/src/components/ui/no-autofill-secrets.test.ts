@@ -20,7 +20,6 @@ const REAL_PASSWORD_FILES = new Set([
   "features/security/TwoFactorCard.tsx",
   "features/workspaces/MembersSection.tsx",
   "features/workspaces/InviteOnboard.tsx",
-  "app/(public)/setup/SetupClaimForm.tsx",
   "app/(auth)/reset-password/_components/reset-password-form.tsx",
   "app/change-password/_components/change-password-form.tsx",
 ]);

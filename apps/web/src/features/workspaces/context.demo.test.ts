@@ -64,7 +64,7 @@ describe("workspace context in the public demo", () => {
     signedIn();
     mocks.live = false;
     expect(await getWorkspaceContextOrNull()).toBeNull();
-    await expect(getWorkspaceContext()).rejects.toThrow("redirect:/enter");
+    await expect(getWorkspaceContext()).rejects.toThrow("redirect:/onboarding");
   });
 
   it("does not consult sandboxes on normal installs", async () => {

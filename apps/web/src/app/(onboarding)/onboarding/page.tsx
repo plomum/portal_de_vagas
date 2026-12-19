@@ -6,13 +6,10 @@ import { and, eq } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
-import { customRoles, db, passkeys, user as userTable, workspaceSettings } from "@harly/db";
+import { customRoles, db, passkeys, user as userTable } from "@harly/db";
 import { auth } from "@/lib/auth";
 import { getWorkspaceContextOrNull } from "@/features/workspaces/context";
 import { getWorkspaceSecuritySettings } from "@/features/security/data";
-import { getWorkspaceAiStatus } from "@/lib/ai/config";
-import { organizationExists } from "@/lib/self-host";
-import { OwnerOnboarding } from "@/features/onboarding/OwnerOnboarding";
 import { RecruiterOnboarding } from "@/features/onboarding/RecruiterOnboarding";
 
 const BUILTIN_ROLE_KEYS = [
@@ -51,6 +48,12 @@ async function resolveRoleLabel(
   return customRole?.name ?? null;
 }
 
+/**
+ * Personal first-run for invited members only. There is no generic
+ * "create your workspace/company" wizard: the single Plomum workspace is
+ * provisioned by the first staff Cloudflare Access sign-in, and owners /
+ * admins go straight to the dashboard (branding lives in Settings).
+ */
 export default async function OnboardingPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
@@ -76,49 +79,12 @@ export default async function OnboardingPage() {
   const t = await getTranslations("pages.onboarding.page");
   const firstName = session.user.name?.split(" ")[0] ?? t("fallbackName");
 
-  // No membership yet.
-  if (!context) {
-    // A workspace exists but this account isn't in it → needs an invite.
-    if (await organizationExists()) redirect("/no-workspace" as Route);
-    // Fresh deployment → this user bootstraps the one workspace (becomes owner).
-    return (
-      <OwnerOnboarding
-        userName={firstName}
-        initialAvatar={userRow?.image ?? null}
-        suggestedCompanyName={process.env.HARLY_ORG_NAME?.trim() || null}
-      />
-    );
-  }
+  // No membership: staff access is provisioned via Cloudflare Access (or an
+  // invitation); nobody creates a workspace from here.
+  if (!context) redirect("/no-workspace" as Route);
 
-  // Has a membership but hasn't finished setup.
   if (context.roleKey === "owner" || context.roleKey === "admin") {
-    const [branding] = await db
-      .select({
-        tagline: workspaceSettings.tagline,
-        primaryColor: workspaceSettings.primaryColor,
-      })
-      .from(workspaceSettings)
-      .where(eq(workspaceSettings.organizationId, context.organization.id))
-      .limit(1);
-
-    const ai = await getWorkspaceAiStatus(context.organization.id);
-
-    // Resume the owner setup against the workspace they already created.
-    return (
-      <OwnerOnboarding
-        userName={firstName}
-        initialAvatar={userRow?.image ?? null}
-        aiConfigured={ai.enabled && ai.hasApiKey && ai.encryptionReady}
-        initialOrg={{
-          id: context.organization.id,
-          name: context.organization.name,
-          slug: context.organization.slug,
-          logo: context.organization.logo,
-          tagline: branding?.tagline ?? null,
-          primaryColor: branding?.primaryColor ?? null,
-        }}
-      />
-    );
+    redirect("/dashboard");
   }
 
   // Recruiter / hiring manager, short personal onboarding that enforces the

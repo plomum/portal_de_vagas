@@ -46,10 +46,11 @@ function withSocials(config: CareerPageConfig): CareerPageConfig {
 describe("Remove Harly branding on candidate-facing footers", () => {
   const config = CAREER_PRESETS.showcase();
 
-  it("shows Powered by Harly on the careers footer by default", () => {
+  it("shows Powered by Plomum on the careers footer by default", () => {
     const markup = careerFooter(withSocials(config));
     expect(markup).toContain("Powered by");
-    expect(markup).toContain("harly-wordmark-black.svg");
+    expect(markup).toContain("/plomum/plomum_dark.svg");
+    expect(markup).not.toContain("Harly");
   });
 
   it("removes the credit from the careers footer and keeps the socials", () => {

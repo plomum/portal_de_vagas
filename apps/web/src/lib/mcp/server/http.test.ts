@@ -55,7 +55,7 @@ describe("server info", () => {
 
   it("falls back to the Harly mark for missing, inline or non-http logos", () => {
     for (const logo of [null, "", "data:image/png;base64,AAAA", "javascript:alert(1)"]) {
-      expect(resolveIconUrl(logo, "https://harly.test")).toBe("https://harly.test/favicon.svg");
+      expect(resolveIconUrl(logo, "https://harly.test")).toBe("https://harly.test/plomum/icon_dark.svg");
     }
     expect(resolveIconUrl("https://cdn.acme.com/l.svg", "https://harly.test")).toBe("https://cdn.acme.com/l.svg");
   });

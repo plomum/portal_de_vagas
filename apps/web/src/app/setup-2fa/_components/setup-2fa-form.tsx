@@ -91,7 +91,7 @@ export function Setup2FAForm() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "harly-backup-codes.txt";
+    a.download = "plomum-backup-codes.txt";
     a.click();
     URL.revokeObjectURL(url);
   }

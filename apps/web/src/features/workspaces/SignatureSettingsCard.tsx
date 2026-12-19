@@ -86,7 +86,7 @@ export function SignatureSettingsCard({ settings }: { settings: Settings }) {
       <Card className="gap-5 p-6">
         <SectionHeader
           icon={PenLineIcon}
-          title="Harly Signature"
+          title="Assinatura Plomum"
           description={t("description")}
           badge={
             <StatusPill tone={value.nativeSignEnabled ? "success" : "neutral"}>

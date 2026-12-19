@@ -1,13 +1,12 @@
 import type { Route } from "next";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { getCareerPageData } from "@/features/career-page/data";
 import { PublicCareerPage } from "@/features/career-page/PublicCareerPage";
 import { getPublicWorkspaceSlug } from "@/lib/public-workspace";
 import { isPortalEnabled } from "@/lib/portal-auth";
 import { publicBoardMetadata } from "@/features/career-page/seo";
-import { DemoEntryButton } from "@/features/demo/DemoEntryButton";
 import { resolveSignedInRootRoute } from "@/features/onboarding/root-route";
 import { BOARD_PREVIEW_PARAM } from "@/lib/public-board-urls";
 
@@ -38,7 +37,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   const slug = await getPublicWorkspaceSlug();
   if (!slug) {
-    redirect("/setup" as Route);
+    // No workspace yet: the first staff sign-in through Cloudflare Access
+    // provisions the Plomum workspace. There is no public setup screen.
+    notFound();
   }
 
   const [data, portalEnabled] = await Promise.all([
@@ -46,7 +47,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     isPortalEnabled(),
   ]);
   if (!data) {
-    redirect("/setup" as Route);
+    notFound();
   }
 
   const jobs = data.jobs.map((job) => ({
@@ -67,15 +68,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   // and `/apply/<slug>`. Its `/board/<slug>` URLs redirect here permanently;
   // other workspaces keep their board at `/board/<slug>`.
   return (
-    <>
-      <PublicCareerPage
-        workspace={data.workspace}
-        jobs={jobs}
-        config={data.config}
-        boardRoot=""
-        portalEnabled={portalEnabled}
-      />
-      <DemoEntryButton />
-    </>
+    <PublicCareerPage
+      workspace={data.workspace}
+      jobs={jobs}
+      config={data.config}
+      boardRoot=""
+      portalEnabled={portalEnabled}
+    />
   );
 }
