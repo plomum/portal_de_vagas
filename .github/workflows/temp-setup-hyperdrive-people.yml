@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import os, re, urllib.parse
+          import os, re, shlex, urllib.parse
           src = open('packages/db/src/supabase-tls.ts').read()
           m = re.search(r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----', src, re.S)
           assert m, 'CA PEM not found in supabase-tls.ts'
@@ -31,9 +31,9 @@ jobs:
           password = urllib.parse.unquote(url.password or '')
           assert password, 'DATABASE_URL has no password'
           print(f'::add-mask::{password}')
-          with open(os.environ['GITHUB_ENV'], 'a') as f:
-              f.write('DB_PASSWORD=' + password + chr(10))
+          open('db.env', 'w').write('DB_PASSWORD=' + shlex.quote(password) + chr(10))
           PY
+          . ./db.env
           openssl x509 -in prod-ca-2021.crt -noout -subject -issuer -fingerprint -sha256
           npm install -g wrangler@4
           wrangler --version
