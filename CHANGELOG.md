@@ -34,6 +34,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Fixed
 
+- Workers home page returned 500: sharp (native libvips, loaded via `node:module` with `import.meta.url` undefined in additional modules) was still in the handler graph through resume-photo extraction and the Next.js image optimizer. The Workers build now stubs sharp, swaps resume-photo extraction for a best-effort null-returning version, serves `next/image` unoptimized (image conversion stays on the Cloudflare Images binding), and the entry `require` shim falls back to a valid base URL so `node:crypto/fs/path/os/util/stream` external loads resolve.
+
 - Hyperdrive binding declares a dummy `localConnectionString` (no secret, loopback only) so the OpenNext platform proxy during `wrangler deploy` no longer aborts demanding a local connection string; production still uses the deployed Hyperdrive configuration by id, and real local development overrides it via `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`.
 
 - Workers database route: the Worker now prefers a Hyperdrive binding, because Workers TCP sockets validate TLS only against public CA roots and reject custom-CA options, so a direct connection can never verify Supabase's private CA (and `sslmode=require` fails the same handshake). Hyperdrive holds the origin TLS leg with the uploaded Supabase CA at `verify-full`; direct `DATABASE_URL` remains a `verify-full`-only fallback for public-CA endpoints. PostgreSQL advisory locks, which transactional poolers do not preserve, are replaced by `runtime_leases` row locks and heartbeat leases (migration 0172).

@@ -116,6 +116,7 @@ const nextConfig: NextConfig = {
     .map((origin) => origin.trim().replace(/^https?:\/\//, "").replace(/:\d+$/, ""))
     .filter(Boolean),
   typedRoutes: true,
+  ...(workersBuild && { images: { unoptimized: true } }),
   transpilePackages: [
     "@harly/db",
     "@harly/auth",
@@ -147,6 +148,19 @@ const nextConfig: NextConfig = {
         config.plugins.push(new webpack.NormalModuleReplacementPlugin(
           /(?:image-processor-node|unicode-font-node)$/,
           path.join(process.cwd(), "src/lib/image-processor-workers.ts"),
+        ));
+        // sharp cannot load in Workers (native libvips; its ESM entry
+        // calls createRequire(import.meta.url), undefined in additional
+        // modules) and crashed every page via the handler. Image work
+        // uses the HARLY_IMAGES binding; resume-photo extraction is
+        // best-effort and returns null on Workers.
+        config.plugins.push(new webpack.NormalModuleReplacementPlugin(
+          /^sharp$/,
+          path.join(process.cwd(), "cloudflare/sharp-stub.ts"),
+        ));
+        config.plugins.push(new webpack.NormalModuleReplacementPlugin(
+          /resume\/extract-photo$/,
+          path.join(process.cwd(), "src/lib/resume/extract-photo-workers.ts"),
         ));
         // Plomum People bundle prune (Worker 64 MiB limit): the AI model
         // snapshot (755 KiB) is only an offline fallback; Workers fetch the

@@ -4,7 +4,21 @@ import { createRequire } from "node:module";
 // The OpenNext handler ships unbundled (additional module) and contains
 // CommonJS require() calls that wrangler's bundler used to shim. Provide the
 // shim before the handler is imported.
-globalThis.require ??= createRequire(import.meta.url);
+// import.meta.url is undefined inside additional modules, so never pass
+// it unchecked: createRequire(undefined) throws and every node:* external
+// load in the handler (node:crypto/fs/path/os/util/stream) fails with it.
+const nodeRequire = createRequire(import.meta.url ?? "file:///worker.js");
+globalThis.require ??= (id) => {
+  try {
+    return nodeRequire(id);
+  } catch (error) {
+    // Bare specifiers without the node: prefix resolve to the same builtin.
+    if (!id.startsWith("node:") && !id.startsWith(".") && !id.startsWith("/")) {
+      return nodeRequire(`node:${id}`);
+    }
+    throw error;
+  }
+};
 import { supportedEmailLocales } from "@harly/config/email-locale";
 import releasePackage from "../../package.json" with { type: "json" };
 import { logError, logEvent, requestId, routeTemplate } from "./cloudflare/observability.js";
