@@ -82,6 +82,8 @@
     // CF_ACCESS_AUD entram via `wrangler secret put` (ou vars aqui, quando
     // conhecidos) — sem eles o staff falha fechado (503), nunca cai p/ /login.
     "CF_ACCESS_REQUIRED": "true",
+    "CF_ACCESS_TEAM_DOMAIN": "metadax.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "33adf7dea872772ebb46dfab9ae7744ee64a9fec1d25e5dc7324facf3587f852",
     "S3_BUCKET": "people-plomum-files",
     "S3_ENDPOINT": "https://0f0701dff973e70115d89abf55ed224d.r2.cloudflarestorage.com",
     "S3_REGION": "auto"
