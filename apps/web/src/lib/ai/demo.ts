@@ -5,7 +5,7 @@ import { demoAiSettings, demoWorkspaceId, isDemoMode } from "@harly/config";
 import type { AiModelConfig } from "./providers";
 
 /**
- * Public-demo Harly AI policy.
+ * Public-demo Plomum AI policy.
  *
  * The demo reseed wipes any key stored on the workspace, so when
  * DEMO_MODE=true and DEMO_AI_API_KEY is set, AI resolves from env instead.

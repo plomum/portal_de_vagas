@@ -5,7 +5,7 @@ import { demoAiSettings } from "@harly/config";
 import { enforcePersistentRateLimit } from "@/server/api/ratelimit";
 
 /**
- * Spend budgets for the public demo's platform-funded Harly AI.
+ * Spend budgets for the public demo's platform-funded Plomum AI.
  *
  * Always on the Postgres-backed limiter (the existing rate_limit_buckets
  * table, which has no workspace_id so the demo reseed never wipes it), so a

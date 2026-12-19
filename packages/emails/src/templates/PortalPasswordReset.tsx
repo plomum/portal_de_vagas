@@ -46,5 +46,5 @@ export function PortalPasswordResetEmail({ candidateName, loginUrl, locale }: Po
 
 PortalPasswordResetEmail.PreviewProps = {
   candidateName: "Ava",
-  loginUrl: "https://app.harly.dev/portal/reset?code=abc123",
+  loginUrl: "https://people.plomum.com/portal/reset?code=abc123",
 } satisfies PortalPasswordResetEmailProps;

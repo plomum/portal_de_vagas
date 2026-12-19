@@ -1,7 +1,7 @@
 import { pixelBasedPreset, type TailwindConfig } from "react-email";
 
 // ---------------------------------------------------------------------------
-// Tailwind theme for all Harly email templates.
+// Tailwind theme for all Plomum email templates.
 //
 // Mirrors the structure of the Resend "Matte" demo set
 // (apps/demo/emails/02-Matte/theme.ts): a small Tailwind config wrapped on

@@ -9,7 +9,7 @@ import { tasksReportsAutomationsSettingsTools } from "./tasks-reports-automation
 import { workspaceTools } from "./workspace";
 
 /**
- * Every tool the Harly MCP server exposes. Names must be unique; the registry
+ * Every tool the Plomum MCP server exposes. Names must be unique; the registry
  * test (tools/index.test.ts) enforces naming, scopes and annotations.
  */
 export const MCP_TOOLS: McpToolDefinition[] = [

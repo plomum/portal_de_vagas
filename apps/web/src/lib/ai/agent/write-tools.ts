@@ -7,7 +7,7 @@ import type { Permission } from "@/features/workspaces/permissions";
 import { isToolAllowed } from "./tool-permissions";
 
 /**
- * WRITE tool definitions for Harly AI.
+ * WRITE tool definitions for Plomum AI.
  *
  * These intentionally have NO `execute`: the model emits the call, the panel
  * renders a confirm/cancel card, and on confirm the client routes the input
@@ -30,13 +30,13 @@ export function buildWriteTools(permissions?: readonly Permission[]) {
     undoAgentAction: tool({
       strict: true,
       description:
-        "Propose undoing one recent reversible Harly action. WRITE action — requires user confirmation. Use only the receiptId returned by recentAgentActions after the user says undo, deshazlo, or deshaz lo último; never invent or expose receipt ids.",
+        "Propose undoing one recent reversible Plomum action. WRITE action — requires user confirmation. Use only the receiptId returned by recentAgentActions after the user says undo, deshazlo, or deshaz lo último; never invent or expose receipt ids.",
       inputSchema: z.object({
         summary,
         receiptId: z
           .string()
           .min(1)
-          .describe("The recent reversible action receipt selected by Harly."),
+          .describe("The recent reversible action receipt selected by Plomum."),
       }),
     }),
 
@@ -425,7 +425,7 @@ export function buildWriteTools(permissions?: readonly Permission[]) {
     applyAutomationProposal: tool({
       strict: true,
       description:
-        "Apply one already prepared Harly automation proposal to its draft. WRITE action — requires user confirmation. This creates or updates a draft only; it never publishes the automation or runs its actions. Use only a proposalId returned by prepareAutomationPlan or prepareAutomationPatch.",
+        "Apply one already prepared Plomum automation proposal to its draft. WRITE action — requires user confirmation. This creates or updates a draft only; it never publishes the automation or runs its actions. Use only a proposalId returned by prepareAutomationPlan or prepareAutomationPatch.",
       inputSchema: z.object({
         summary,
         proposalId: z.string().uuid().describe("Prepared automation proposal id."),
@@ -435,7 +435,7 @@ export function buildWriteTools(permissions?: readonly Permission[]) {
     retryAutomationRun: tool({
       strict: true,
       description:
-        "Retry one failed Harly automation run from its retryable failed step. WRITE action — requires user confirmation; it never repeats a non-retryable provider action.",
+        "Retry one failed Plomum automation run from its retryable failed step. WRITE action — requires user confirmation; it never repeats a non-retryable provider action.",
       inputSchema: z.object({
         summary,
         runId: z.string().uuid().describe("The failed automation run id."),

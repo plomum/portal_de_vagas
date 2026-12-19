@@ -2,7 +2,7 @@
  * Fase 1 spike — vector signature capture (client only).
  *
  * Thin wrappers around pdfjs-dist's `SignatureExtractor` (same dependency
- * Harly already uses for PDF rendering in `usePdfPageRenderer.ts`).
+ * Plomum already uses for PDF rendering in `usePdfPageRenderer.ts`).
  * The extractor converts Type/Draw/Image input into resolution-independent
  * vector outlines instead of the PNG raster `SignaturePad` produces today
  * via `canvas.toDataURL("image/png")`.

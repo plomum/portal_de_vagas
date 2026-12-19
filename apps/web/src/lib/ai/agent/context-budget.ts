@@ -1,5 +1,5 @@
 /**
- * Context budget for the Harly AI chat route: what the model re-reads on every
+ * Context budget for the Plomum AI chat route: what the model re-reads on every
  * step. Tool results and earlier turns are replayed in full on every provider
  * call of a multi-step turn, so their size multiplies by the step count.
  *

@@ -17,7 +17,7 @@ const INTERNAL_MARKERS =
   /failed query|\bselect\b.+\bfrom\b|\binsert into\b|\bupdate\b.+\bset\b|\bdelete from\b|relation ".*"|column ".*"|violates|ECONN|ETIMEDOUT|ENOTFOUND|socket|\n\s+at |node_modules|\.tsx?:\d+|TypeError|ReferenceError|RangeError|is not a function|undefined is not|Cannot read/i;
 
 export const GENERIC_ERROR_MESSAGE =
-  "Something went wrong on the Harly server. Nothing was changed unless a previous message said so. Try again, and if it keeps failing give the request id to an administrator.";
+  "Something went wrong on the Plomum server. Nothing was changed unless a previous message said so. Try again, and if it keeps failing give the request id to an administrator.";
 
 export type MappedError = {
   result: FormattedToolResult;

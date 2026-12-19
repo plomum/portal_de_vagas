@@ -69,7 +69,7 @@ export type ScimFilter =
   | { attribute: "externalId"; value: string };
 
 /**
- * Parse the filters Harly supports: `userName eq "x"` and `externalId eq "x"`.
+ * Parse the filters Plomum supports: `userName eq "x"` and `externalId eq "x"`.
  * Anything else is rejected with `invalidFilter` rather than silently ignored,
  * so an IdP never mistakes "unsupported" for "matches everything".
  */
@@ -241,7 +241,7 @@ export function pickScimPatchFields(value: unknown): Partial<ScimUserInput> {
 }
 
 /**
- * Workspace owners are managed in Harly, never through the IdP: SCIM may not
+ * Workspace owners are managed in Plomum, never through the IdP: SCIM may not
  * deactivate, demote or re-address an owner (this also protects the last
  * owner from being locked out of their own workspace).
  */
@@ -262,7 +262,7 @@ export function assertScimMayModifyMember(
   );
   if (input.active === false || demotes || nextEmail !== existing.email.toLowerCase()) {
     throw new ScimError(
-      "Workspace owners cannot be deactivated, demoted or re-addressed through SCIM. Manage them in Harly.",
+      "Workspace owners cannot be deactivated, demoted or re-addressed through SCIM. Manage them in Plomum.",
       403,
       "mutability",
     );

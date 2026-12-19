@@ -45,7 +45,7 @@ type WorkspaceLayoutProps = {
   companyLogoUrl?: string;
   accentColor?: string;
   socialLinks?: SocialLink[];
-  /** When true, omit the "Powered by Harly" footer credit. */
+  /** When true, omit the "Powered by Plomum" footer credit. */
   hideBranding?: boolean;
   children: React.ReactNode;
 };
@@ -57,7 +57,7 @@ type WorkspaceLayoutProps = {
  * canvas by a diffuse evergreen-tinted shadow, with an inner bordered
  * surface. Header shows the company logo (email-optimized PNG from
  * /api/logo/convert) or a typographic lockup with the company name. Footer
- * credits both the sender company and "Powered by Harly".
+ * credits both the sender company and "Powered by Plomum".
  */
 export function WorkspaceLayout({
   preview,

@@ -3,14 +3,14 @@ import type { z } from "zod";
 import type { Permission } from "@/features/workspaces/permissions";
 
 /**
- * The contract every Harly MCP tool implements. Tool files live in
+ * The contract every Plomum MCP tool implements. Tool files live in
  * `lib/mcp/tools/<group>.ts` and export an array of these; `lib/mcp/tools/index.ts`
  * collects them. The MCP runtime (lib/mcp/server/*) turns each definition into
  * an MCP tool, and before `run` is called it:
  *   1. verifies the OAuth token and builds the actor (lib/mcp/actor.ts),
  *   2. checks the user still holds `mcp:use`,
  *   3. checks the token carries `scope`,
- *   4. checks every Harly `permission` listed here for the user's current role,
+ *   4. checks every Plomum `permission` listed here for the user's current role,
  *   5. validates `input` with the zod schema,
  *   6. runs `run` inside `runAsMcpActor`, so existing server actions and data
  *      loaders see this user's workspace context and enforce their own checks,
@@ -66,7 +66,7 @@ export type McpToolAnnotations = {
   destructiveHint: boolean;
   /** True when repeating the same call has no additional effect. */
   idempotentHint: boolean;
-  /** True when the call reaches outside Harly (sends email, posts to Slack...). */
+  /** True when the call reaches outside Plomum (sends email, posts to Slack...). */
   openWorldHint: boolean;
 };
 
@@ -75,7 +75,7 @@ export type McpToolContext = {
   userId: string;
   clientName: string;
   requestId: string;
-  /** Public origin of this Harly instance, for building links back into the app. */
+  /** Public origin of this Plomum instance, for building links back into the app. */
   appOrigin: string;
 };
 
@@ -93,7 +93,7 @@ export type McpToolDefinition<Input extends z.ZodType = z.ZodType> = {
   group: McpToolGroup;
   /** OAuth scope the token must carry. */
   scope: McpScope;
-  /** Harly RBAC permission(s) the user must hold (all of them). Null = any member. */
+  /** Plomum RBAC permission(s) the user must hold (all of them). Null = any member. */
   permission: Permission | Permission[] | null;
   annotations: McpToolAnnotations;
   /** zod object schema; every field described with `.describe()`. */

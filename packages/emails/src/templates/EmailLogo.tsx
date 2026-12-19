@@ -1,7 +1,7 @@
 import { Img, Link, Text } from "react-email";
 import { emailTranslator } from "../i18n";
 
-// Harly full wordmark served from the product CDN (raster PNG — Gmail and
+// Plomum full wordmark served from the product CDN (raster PNG — Gmail and
 // Outlook won't render an inline SVG <img>, so the brand logo must be PNG).
 // Source asset is 1672×941; rendered at height 62 → width ≈ 110.
 const HARLY_LOGO_URL = "https://cdn.plomum.com/images/png/plomum_dark.png"; // assinatura oficial Plomum (fundo claro)
@@ -14,15 +14,15 @@ type EmailLogoProps = {
   /** Display name shown as the typographic lockup when no logo image exists. */
   name: string;
   locale?: string | null;
-  /** When true, render the fixed Harly product logo regardless of name. */
+  /** When true, render the fixed Plomum product logo regardless of name. */
   variant?: "workspace" | "harly";
 };
 
 /**
  * Email header mark. Renders the workspace/company logo image when available
  * (email-optimized PNG from /api/logo/convert), otherwise a typographic
- * lockup: a small evergreen monogram tile + the name in ink. The Harly
- * variant renders the fixed Harly wordmark PNG for product-originated emails.
+ * lockup: a small evergreen monogram tile + the name in ink. The Plomum
+ * variant renders the fixed Plomum wordmark PNG for product-originated emails.
  *
  * Logo images must be raster — SVG is not supported by Gmail and many
  * Outlook clients, so we never render an inline SVG <img> here.
@@ -91,23 +91,23 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
 }
 
 /**
- * Inline "Powered by Harly" wordmark — render inside a <Text> footer, not
+ * Inline "Powered by Plomum" wordmark — render inside a <Text> footer, not
  * standalone. Uses an inline-styled link so it composes inside any footer
  * <Text> regardless of the surrounding Tailwind className.
  */
-export function poweredByHarlyInline(label = "Powered by") {
+export function poweredByHarlyInline(_label = "Developed by") {
   return (
     <>
-      {label}{" "}
+      Developed by{" "}
       <Link
-        href="https://harly.dev"
+        href="https://www.plomum.com"
         style={{
           color: "#2f63ff",
           fontWeight: 600,
           textDecoration: "underline",
         }}
       >
-        Harly
+        Plomum
       </Link>
     </>
   );

@@ -66,7 +66,10 @@ function createOptionalHttpsUrl(t: ValidationTranslate) {
       }
 
       const trimmed = value.trim();
-      return trimmed.length > 0 ? trimmed : undefined;
+      if (!trimmed) return undefined;
+      // Accept the example format shown in the form (linkedin.com/in/name)
+      // and other bare domains by completing the scheme.
+      return /^https?:\/\//i.test(trimmed) || !/^[^\s/]+\.[^\s/]+/.test(trimmed) ? trimmed : `https://${trimmed}`;
     },
     z
       .string()

@@ -82,7 +82,7 @@ function pageFailure(reason: AuthorizePageReason, error: string, description: st
 }
 
 const CLIENT_FAILURE_COPY: Record<string, string> = {
-  client_unknown: "This application is not registered with this Harly instance. Remove the connection in the app and add it again so it registers itself.",
+  client_unknown: "This application is not registered with this Plomum instance. Remove the connection in the app and add it again so it registers itself.",
   client_expired: "This application's registration expired. Remove the connection in the app and add it again.",
   client_blocked: "This application has been blocked by an administrator.",
   client_metadata_unverifiable: "This application's client metadata document could not be fetched or verified.",

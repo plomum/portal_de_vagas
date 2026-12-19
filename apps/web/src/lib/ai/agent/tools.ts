@@ -418,7 +418,7 @@ function safeAutomationToolError(error: unknown): string {
 }
 
 /**
- * Build the Harly AI READ tool set for a request.
+ * Build the Plomum AI READ tool set for a request.
  *
  * Every tool wraps an existing data/widget function (already workspace-scoped)
  * and returns a compact, JSON-serializable summary. WRITE tools live in
@@ -429,11 +429,11 @@ function buildReadTools(ctx: HarlyToolContext) {
     workspaceCapabilities: tool({
       strict: true,
       description:
-        "Product capabilities Harly supports, with explicit limitations. Call before saying whether Harly can publish, share, sync or integrate.",
+        "Product capabilities Plomum supports, with explicit limitations. Call before saying whether Plomum can publish, share, sync or integrate.",
       inputSchema: z.object({}),
       execute: async () => ({
         capabilities: getHarlyCapabilities(),
-        source: "Harly product capability registry",
+        source: "Plomum product capability registry",
         sourceId: "harly-capability-registry",
         confidence: "high" as const,
         observedAt: new Date().toISOString(),
@@ -443,7 +443,7 @@ function buildReadTools(ctx: HarlyToolContext) {
     listAutomationTools: tool({
       strict: true,
       description:
-        "List Harly automation tools, their supported versions, safe inputs/outputs, permissions, integration requirements, and simulation capability. Use before proposing an automation; never invent tool ids, versions, or provider capabilities.",
+        "List Plomum automation tools, their supported versions, safe inputs/outputs, permissions, integration requirements, and simulation capability. Use before proposing an automation; never invent tool ids, versions, or provider capabilities.",
       inputSchema: z.object({}),
       execute: async () => {
         await assertToolPermission(ctx, "automations:manage");
@@ -940,7 +940,7 @@ function buildReadTools(ctx: HarlyToolContext) {
     getAutomationJob: tool({
       strict: true,
       description:
-        "Read the status and bounded result of a durable Harly AI automation job created for this workspace. Use after queueAutomationSimulation; never claim a simulation is complete while the status is queued or running.",
+        "Read the status and bounded result of a durable Plomum AI automation job created for this workspace. Use after queueAutomationSimulation; never claim a simulation is complete while the status is queued or running.",
       inputSchema: z.object({ jobId: z.string().uuid() }),
       execute: async ({ jobId }) => {
         await assertToolPermission(ctx, "automations:manage");
@@ -1117,12 +1117,12 @@ function buildReadTools(ctx: HarlyToolContext) {
     harlyProductKnowledge: tool({
       strict: true,
       description:
-        "Search Harly product documentation (workflows, policies, integration limits). Not a substitute for live workspace data.",
+        "Search Plomum product documentation (workflows, policies, integration limits). Not a substitute for live workspace data.",
       inputSchema: z.object({
         query: z.string().min(1).max(160).describe("The product question."),
       }),
       execute: async ({ query }) => ({
-        ...evidence("versioned Harly product knowledge"),
+        ...evidence("versioned Plomum product knowledge"),
         results: searchHarlyProductKnowledge(query),
       }),
     }),
@@ -1130,7 +1130,7 @@ function buildReadTools(ctx: HarlyToolContext) {
     recentAgentActions: tool({
       strict: true,
       description:
-        "The user's most recent Harly actions, newest first, for 'what did you do' or undo. The receipt id is internal: only pass it to undoAgentAction.",
+        "The user's most recent Plomum actions, newest first, for 'what did you do' or undo. The receipt id is internal: only pass it to undoAgentAction.",
       inputSchema: z.object({
         limit: z
           .number()
@@ -1493,7 +1493,7 @@ function buildReadTools(ctx: HarlyToolContext) {
               ),
             },
             {
-              name: "Harly Sign",
+              name: "Plomum Sign",
               slug: "harly-sign",
               status: "connected",
             },
@@ -1987,7 +1987,7 @@ function buildReadTools(ctx: HarlyToolContext) {
               id: "linkedin.share_job_link",
               status: publicUrl ? "available" : "blocked",
               description: publicUrl
-                ? "Share the public Harly job link through LinkedIn's share flow."
+                ? "Share the public Plomum job link through LinkedIn's share flow."
                 : "The job must be publicly visible before it can be shared.",
               url: publicUrl
                 ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(publicUrl)}`
@@ -1998,7 +1998,7 @@ function buildReadTools(ctx: HarlyToolContext) {
             {
               id: "linkedin.publish_native_job",
               status: "unsupported",
-              description: "Create a native LinkedIn Job from Harly.",
+              description: "Create a native LinkedIn Job from Plomum.",
               limitation:
                 "No LinkedIn Jobs publishing integration is available.",
               url: null,

@@ -88,7 +88,7 @@ function requestHash(toolName: string, input: unknown): string {
 }
 
 /**
- * Reserves one Harly confirmation card for execution.
+ * Reserves one Plomum confirmation card for execution.
  *
  * The interface deliberately hides the transaction and storage details from
  * write-actions.ts. A duplicate confirmation replays the normalized result;
@@ -458,7 +458,7 @@ function genericReceiptMessage(success: boolean | null): string | null {
 }
 
 /**
- * Returns a compact, actor-scoped activity feed for Harly. Raw inputs and
+ * Returns a compact, actor-scoped activity feed for Plomum. Raw inputs and
  * action results stay server-side; the agent only needs enough information to
  * explain what happened and select a reversible receipt for an undo.
  *

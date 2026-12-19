@@ -219,7 +219,7 @@ describe("initialize and tools/list", () => {
     expect(response.status).toBe(200);
     const body = await reply(response);
     expect(body.result.serverInfo.name).toBe("harly");
-    expect(body.result.serverInfo.title).toBe("Acme · Harly");
+    expect(body.result.serverInfo.title).toBe("Acme · Plomum");
     expect(body.result.serverInfo.icons[0].src).toBe("https://harly.test/logo.png");
     expect(body.result.instructions).toContain("Acme");
   });

@@ -109,7 +109,7 @@ export function buildIcs(opts: IcsOptions): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Harly//Interview//EN",
+    "PRODID:-//Plomum//Interview//EN",
     "CALSCALE:GREGORIAN",
     `METHOD:${opts.method}`,
     "BEGIN:VEVENT",

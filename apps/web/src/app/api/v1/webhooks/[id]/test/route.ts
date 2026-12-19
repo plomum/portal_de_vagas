@@ -34,7 +34,7 @@ export const POST = withApi(
           event: "application.created",
           created: Math.floor(Date.now() / 1000),
           workspace: auth.workspaceId,
-          data: { test: true, message: "Harly webhook test ping." },
+          data: { test: true, message: "Plomum webhook test ping." },
         },
         status: "pending",
       })

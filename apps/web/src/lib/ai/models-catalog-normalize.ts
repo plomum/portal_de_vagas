@@ -139,7 +139,7 @@ export function compareModels(a: CatalogModel, b: CatalogModel): number {
 export const SNAPSHOT_MAX_MODELS_PER_PROVIDER = 25;
 
 /**
- * Criterio del snapshot: solo modelos de texto/chat con tool_call (los que Harly
+ * Criterio del snapshot: solo modelos de texto/chat con tool_call (los que Plomum
  * puede usar como agente), no deprecados, salida con modalidad "text"; por
  * proveedor se conservan los SNAPSHOT_MAX_MODELS_PER_PROVIDER más recientes.
  * Los proveedores sin modelos útiles se omiten. `rawJson` es el JSON crudo.

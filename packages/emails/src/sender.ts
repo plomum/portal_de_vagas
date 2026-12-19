@@ -220,7 +220,7 @@ function envConfig(): EmailProviderConfig | null {
     return null;
   }
 
-  const from = process.env.EMAIL_FROM ?? "Harly <noreply@harly.dev>";
+  const from = process.env.EMAIL_FROM ?? "Plomum <noreply@plomum.com>";
 
   return { provider: "resend", apiKey, from };
 }

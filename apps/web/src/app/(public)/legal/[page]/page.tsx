@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 
 import { getLegalPageData } from "@/features/legal/data";
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LegalPage({ params }: Props) {
   const { page } = await params;
+  if (page === "candidate-privacy-notice") redirect("/legal/candidate-notice");
   const slug = await getPublicWorkspaceSlug();
   const data = slug ? await getLegalPageData(slug, page) : null;
   if (!data) notFound();

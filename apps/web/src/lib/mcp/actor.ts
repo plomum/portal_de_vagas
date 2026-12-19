@@ -4,7 +4,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 /**
  * The MCP actor seam. Every permission check, server action and data loader in
- * Harly resolves "who is calling" through `resolveWorkspaceContext`
+ * Plomum resolves "who is calling" through `resolveWorkspaceContext`
  * (features/workspaces/context.ts), which normally reads the session cookie.
  * An MCP request has no cookie: it carries an OAuth access token instead. The
  * MCP endpoint verifies that token, then runs the tool inside

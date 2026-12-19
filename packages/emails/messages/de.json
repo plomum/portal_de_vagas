@@ -11,20 +11,20 @@
   },
   "reset": {
     "subject": "Passwort zurücksetzen",
-    "preview": "Setze dein Harly-Passwort zurück. Dieser Link läuft in 1 Stunde ab.",
+    "preview": "Setze dein Plomum-Passwort zurück. Dieser Link läuft in 1 Stunde ab.",
     "heading": "Passwort zurücksetzen",
-    "body": "Jemand hat angefordert, das Passwort für dein Harly-Konto zurückzusetzen. Wähle über die Schaltfläche unten ein neues Passwort.",
+    "body": "Jemand hat angefordert, das Passwort für dein Plomum-Konto zurückzusetzen. Wähle über die Schaltfläche unten ein neues Passwort.",
     "button": "Passwort ändern",
     "notice": "Wenn du dies nicht angefordert hast, ignoriere diese E-Mail. Dein Passwort bleibt unverändert, bis du den Link öffnest und ein neues erstellst."
   },
   "verify": {
     "subject": "E-Mail-Adresse bestätigen",
-    "preview": "Bestätige deine E-Mail-Adresse für Harly.",
+    "preview": "Bestätige deine E-Mail-Adresse für Plomum.",
     "heading": "E-Mail-Adresse bestätigen",
     "greeting": "Hallo {name},",
     "body": "Bestätige über die Schaltfläche unten deine Adresse und schließe die Einrichtung deines Kontos ab. Dieser Link läuft in 24 Stunden ab.",
     "button": "E-Mail-Adresse bestätigen",
-    "notice": "Du hast dich nicht bei Harly registriert? Dann kannst du diese E-Mail ignorieren."
+    "notice": "Du hast dich nicht bei Plomum registriert? Dann kannst du diese E-Mail ignorieren."
   },
   "portalMagic": {
     "subject": "Dein Anmeldelink",
@@ -33,7 +33,7 @@
     "body": "Melde dich über den Link unten an. Er kann einmal verwendet werden und läuft in 15 Minuten ab."
   },
   "staffMagic": {
-    "subject": "Bei Harly anmelden",
+    "subject": "Bei Plomum anmelden",
     "preview": "Dein Anmeldelink ist bereit.",
     "body": "Melde dich über den Link unten an. Wenn du ihn nicht angefordert hast, kannst du diese E-Mail ignorieren."
   },
@@ -46,7 +46,7 @@
     "notice": "Du hast diesen Link nicht angefordert? Dann kannst du diese E-Mail ignorieren. Dein Passwort wurde nicht geändert."
   },
   "welcome": {
-    "subject": "Willkommen bei Harly",
+    "subject": "Willkommen bei Plomum",
     "preview": "Willkommen bei {workspace}, {name}. Los geht’s.",
     "heading": "Willkommen, {name}",
     "body": "Dein Arbeitsbereich {workspace} ist bereit. Erstelle deine erste Stelle, veröffentliche sie auf deiner Karriereseite und behalte deine Kandidaten an einem Ort im Blick.",
@@ -54,7 +54,7 @@
   },
   "invitation": {
     "subject": "{inviter} hat dich zu {workspace} eingeladen",
-    "preview": "{inviter} hat dich zu {workspace} auf Harly hinzugefügt.",
+    "preview": "{inviter} hat dich zu {workspace} auf Plomum hinzugefügt.",
     "heading": "Du bist zu {workspace} eingeladen",
     "body": "<strong>{inviter}</strong> hat dich als <strong>{role}</strong> zu <strong>{workspace}</strong> hinzugefügt. Nimm die Einladung an, um dein Konto einzurichten.",
     "button": "Einladung annehmen",

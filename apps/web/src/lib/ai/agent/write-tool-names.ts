@@ -1,5 +1,5 @@
 /**
- * Client-safe registry of Harly AI write tool names. Kept separate from
+ * Client-safe registry of Plomum AI write tool names. Kept separate from
  * write-actions.ts (which is "use server" and may only export async functions)
  * so the panel can import the sync guard without pulling server code.
  *

@@ -101,7 +101,7 @@ type ActionResultLike = {
 };
 
 /**
- * Server actions in Harly return `{ success | ok, error? }` instead of
+ * Server actions in Plomum return `{ success | ok, error? }` instead of
  * throwing. Turn a failed result into a McpToolError carrying the same
  * message the web UI would show (plus the first validation issues, if any).
  */

@@ -11,20 +11,20 @@
   },
   "reset": {
     "subject": "Réinitialisez votre mot de passe",
-    "preview": "Réinitialisez votre mot de passe Harly. Ce lien expire dans 1 heure.",
+    "preview": "Réinitialisez votre mot de passe Plomum. Ce lien expire dans 1 heure.",
     "heading": "Réinitialisez votre mot de passe",
-    "body": "Une demande de réinitialisation du mot de passe de votre compte Harly a été effectuée. Utilisez le bouton ci-dessous pour choisir un nouveau mot de passe.",
+    "body": "Une demande de réinitialisation du mot de passe de votre compte Plomum a été effectuée. Utilisez le bouton ci-dessous pour choisir un nouveau mot de passe.",
     "button": "Modifier le mot de passe",
     "notice": "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail. Votre mot de passe ne changera que si vous ouvrez le lien et en créez un nouveau."
   },
   "verify": {
     "subject": "Vérifiez votre adresse e-mail",
-    "preview": "Vérifiez votre adresse e-mail Harly.",
+    "preview": "Vérifiez votre adresse e-mail Plomum.",
     "heading": "Vérifiez votre adresse e-mail",
     "greeting": "Bonjour {name},",
     "body": "Utilisez le bouton ci-dessous pour confirmer votre adresse et terminer la configuration de votre compte. Ce lien expire dans 24 heures.",
     "button": "Vérifier mon adresse",
-    "notice": "Vous ne vous êtes pas inscrit sur Harly ? Vous pouvez ignorer cet e-mail."
+    "notice": "Vous ne vous êtes pas inscrit sur Plomum ? Vous pouvez ignorer cet e-mail."
   },
   "portalMagic": {
     "subject": "Votre lien de connexion",
@@ -33,7 +33,7 @@
     "body": "Utilisez le lien ci-dessous pour vous connecter. Il est à usage unique et expire dans 15 minutes."
   },
   "staffMagic": {
-    "subject": "Connectez-vous à Harly",
+    "subject": "Connectez-vous à Plomum",
     "preview": "Votre lien de connexion est prêt.",
     "body": "Utilisez le lien ci-dessous pour vous connecter. Si vous ne l’avez pas demandé, vous pouvez ignorer cet e-mail."
   },
@@ -46,7 +46,7 @@
     "notice": "Vous n’avez pas demandé ce lien ? Vous pouvez ignorer cet e-mail. Votre mot de passe n’a pas changé."
   },
   "welcome": {
-    "subject": "Bienvenue sur Harly",
+    "subject": "Bienvenue sur Plomum",
     "preview": "Bienvenue chez {workspace}, {name}. Commençons.",
     "heading": "Bienvenue, {name}",
     "body": "Votre espace de travail {workspace} est prêt. Publiez votre première offre sur votre page carrière et suivez vos candidatures au même endroit.",
@@ -54,7 +54,7 @@
   },
   "invitation": {
     "subject": "{inviter} vous a invité à rejoindre {workspace}",
-    "preview": "{inviter} vous a ajouté à {workspace} sur Harly.",
+    "preview": "{inviter} vous a ajouté à {workspace} sur Plomum.",
     "heading": "Vous êtes invité à rejoindre {workspace}",
     "body": "<strong>{inviter}</strong> vous a ajouté à <strong>{workspace}</strong> avec le rôle <strong>{role}</strong>. Acceptez l’invitation pour configurer votre compte.",
     "button": "Accepter l’invitation",

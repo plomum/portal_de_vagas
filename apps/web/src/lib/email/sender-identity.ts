@@ -9,7 +9,7 @@ import type { EmailProviderConfig } from "@harly/emails";
 import type { WorkspaceEmailStatus } from "./config";
 
 /** The shared platform sender domain , never eligible for per-recruiter aliasing. */
-export const PLATFORM_DEFAULT_DOMAIN = "harly.dev";
+export const PLATFORM_DEFAULT_DOMAIN = "plomum.com";
 
 /** Pulls the domain out of a "From" string: `"Acme <hiring@acme.com>"` or a bare address. */
 export function extractDomain(emailFrom: string | null): string | null {
@@ -22,7 +22,7 @@ export function extractDomain(emailFrom: string | null): string | null {
  * True only when the workspace has fully configured its own sending domain ,
  * distinct from the shared platform default. Per-recruiter sender identities
  * are gated on this: aliasing arbitrary local-parts on a domain we don't
- * control (the shared harly.dev default) would wreck its deliverability.
+ * control (the shared plomum.com default) would wreck its deliverability.
  */
 export function hasCustomSendingDomain(
   status: Pick<WorkspaceEmailStatus, "enabled" | "provider" | "from">,

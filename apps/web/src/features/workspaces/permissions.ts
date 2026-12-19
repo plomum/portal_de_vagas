@@ -299,7 +299,7 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
       {
         key: "mcp:use",
         label: "Connect AI agents",
-        hint: "Connect Claude, ChatGPT, Cursor and other MCP clients to Harly. They act with your own permissions, never more",
+        hint: "Connect Claude, ChatGPT, Cursor and other MCP clients to Plomum. They act with your own permissions, never more",
       },
       {
         key: "mcp:manage",
@@ -543,7 +543,7 @@ export function isBuiltinRole(role: string): role is BuiltinRole {
 
 /**
  * Role keys stored before built-in roles existed, and the built-in role each
- * one means today. `member` is Better Auth's default membership role; Harly
+ * one means today. `member` is Better Auth's default membership role; Plomum
  * has always treated it as a recruiter (`normalizeWorkspaceRole`), so members
  * still holding it resolve to Recruiter's permissions, scope, label and count.
  * A custom role saved under the same key wins over the alias.

@@ -51,7 +51,7 @@ export function buildInterviewIcs(interview: CalendarInterview, now = new Date()
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Harly//Candidate Portal//EN",
+    "PRODID:-//Plomum//Candidate Portal//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

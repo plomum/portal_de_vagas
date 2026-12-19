@@ -11,20 +11,20 @@
   },
   "reset": {
     "subject": "Redefina sua senha",
-    "preview": "Redefina sua senha do Harly. Este link expira em 1 hora.",
+    "preview": "Redefina sua senha do Plomum. Este link expira em 1 hora.",
     "heading": "Redefina sua senha",
-    "body": "Alguém solicitou a redefinição da senha da sua conta no Harly. Use o botão abaixo para escolher uma nova senha.",
+    "body": "Alguém solicitou a redefinição da senha da sua conta no Plomum. Use o botão abaixo para escolher uma nova senha.",
     "button": "Alterar senha",
     "notice": "Se você não fez essa solicitação, ignore este e-mail. Sua senha não será alterada até você acessar o link e criar uma nova."
   },
   "verify": {
     "subject": "Verifique seu e-mail",
-    "preview": "Verifique seu endereço de e-mail no Harly.",
+    "preview": "Verifique seu endereço de e-mail no Plomum.",
     "heading": "Verifique seu e-mail",
     "greeting": "Olá, {name}!",
     "body": "Use o botão abaixo para confirmar seu endereço e concluir a configuração da sua conta. Este link expira em 24 horas.",
     "button": "Verificar e-mail",
-    "notice": "Não se cadastrou no Harly? Você pode ignorar este e-mail."
+    "notice": "Não se cadastrou no Plomum? Você pode ignorar este e-mail."
   },
   "portalMagic": {
     "subject": "Seu link de acesso",
@@ -33,7 +33,7 @@
     "body": "Use o link abaixo para entrar. Ele só pode ser usado uma vez e expira em 15 minutos."
   },
   "staffMagic": {
-    "subject": "Entre no Harly",
+    "subject": "Entre no Plomum",
     "preview": "Seu link de acesso está pronto.",
     "body": "Use o link abaixo para entrar. Se você não o solicitou, pode ignorar este e-mail."
   },
@@ -46,7 +46,7 @@
     "notice": "Não solicitou este link? Você pode ignorar este e-mail. Sua senha não foi alterada."
   },
   "welcome": {
-    "subject": "Boas-vindas ao Harly",
+    "subject": "Boas-vindas ao Plomum",
     "preview": "Boas-vindas ao {workspace}, {name}. Vamos começar.",
     "heading": "Boas-vindas, {name}",
     "body": "Seu espaço de trabalho {workspace} está pronto. Publique sua primeira vaga na página de carreiras e acompanhe candidatos em um só lugar.",
@@ -54,7 +54,7 @@
   },
   "invitation": {
     "subject": "{inviter} convidou você para {workspace}",
-    "preview": "{inviter} adicionou você ao {workspace} no Harly.",
+    "preview": "{inviter} adicionou você ao {workspace} no Plomum.",
     "heading": "Você foi convidado para {workspace}",
     "body": "<strong>{inviter}</strong> adicionou você ao <strong>{workspace}</strong> com a função de <strong>{role}</strong>. Aceite o convite para configurar sua conta.",
     "button": "Aceitar convite",

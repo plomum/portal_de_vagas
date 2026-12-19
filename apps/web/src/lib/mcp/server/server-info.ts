@@ -1,6 +1,6 @@
 import type { Implementation } from "@modelcontextprotocol/server";
 
-/** Public icon URL for the workspace logo, or the Harly mark when it can't be served from here. */
+/** Public icon URL for the workspace logo, or the Plomum mark when it can't be served from here. */
 export function resolveIconUrl(logo: string | null | undefined, appOrigin: string): string {
   const fallback = `${appOrigin}/plomum/icon_dark.svg`;
   if (!logo) return fallback;
@@ -34,7 +34,7 @@ export function buildServerInfo(input: {
   const mimeType = mimeTypeFor(icon);
   return {
     name: "harly",
-    title: `${input.workspaceName} · Harly`,
+    title: `${input.workspaceName} · Plomum`,
     version: input.version,
     description: `Recruiting workspace of ${input.workspaceName}: jobs, candidates, pipeline, email, interviews, offers, documents and tasks, with your own permissions.`,
     websiteUrl: input.appOrigin,

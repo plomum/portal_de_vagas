@@ -224,7 +224,7 @@ export async function sendAuthEmail(options: {
   try {
     await options.sender.send({ to: options.to, subject: options.subject });
   } catch (error) {
-    console.error(`[Harly] Failed to send "${options.subject}":`, error);
+    console.error(`[Plomum] Failed to send "${options.subject}":`, error);
     console.log(options.fallbackLog);
   }
 }
@@ -237,7 +237,7 @@ export async function sendMagicLinkEmail(options: {
   email: string;
   url: string;
   apiKey: string | undefined;
-  /** emailFrom override — defaults to "Harly <noreply@harly.dev>" */
+  /** emailFrom override — defaults to "Plomum <noreply@plomum.com>" */
   from?: string;
   /** Injected Resend client factory; defaults to dynamic import in production */
   sendFn?: (args: {
@@ -254,15 +254,15 @@ export async function sendMagicLinkEmail(options: {
     return;
   }
 
-  const from = options.from ?? "Harly <noreply@harly.dev>";
+  const from = options.from ?? "Plomum <noreply@plomum.com>";
 
   try {
     if (options.sendFn) {
       await options.sendFn({
         from,
         to: email,
-        subject: "Sign in to Harly",
-        text: `Use this link to sign in to Harly:\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
+        subject: "Sign in to Plomum",
+        text: `Use this link to sign in to Plomum:\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
       });
     } else {
       const { Resend } = await import("resend");
@@ -270,12 +270,12 @@ export async function sendMagicLinkEmail(options: {
       await resend.emails.send({
         from,
         to: email,
-        subject: "Sign in to Harly",
-        text: `Use this link to sign in to Harly:\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
+        subject: "Sign in to Plomum",
+        text: `Use this link to sign in to Plomum:\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
       });
     }
   } catch (error) {
-    console.error("[Harly] Failed to send magic link email:", error);
+    console.error("[Plomum] Failed to send magic link email:", error);
     console.log(`Magic link for ${email}: ${url}`);
   }
 }

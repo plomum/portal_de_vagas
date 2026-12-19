@@ -266,7 +266,7 @@ async function findTargetBySender(
 /**
  * Store a canonical inbound email and tell the team. The message is routed to:
  *
- * 1. the application named by the `reply+token` address Harly puts in Reply-To;
+ * 1. the application named by the `reply+token` address Plomum puts in Reply-To;
  * 2. else the one candidate whose address sent it (a reply from a mail client
  *    that dropped the Reply-To, or an email written from scratch);
  * 3. else nobody: the message is kept as an unlinked thread in the Inbox so it

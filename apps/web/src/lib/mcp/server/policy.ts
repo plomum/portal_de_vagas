@@ -7,7 +7,7 @@ import type { McpToolDefinition } from "../types";
  * callable tools are advertised) and the per-call re-check.
  *
  * A call needs all of: `mcp:use`, the tool's OAuth scope on the token, and every
- * Harly permission the tool declares. Scopes can only narrow what the user's
+ * Plomum permission the tool declares. Scopes can only narrow what the user's
  * role allows, never widen it.
  */
 

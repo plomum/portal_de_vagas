@@ -28,7 +28,7 @@ const workspaceInfo = defineMcpTool({
   name: "workspace_info",
   title: "Workspace and access info",
   description:
-    "Describe the Harly workspace you are connected to and who you are acting as: workspace name and URL, the signed-in user, their role and the exact Harly permissions that role grants, the OAuth scopes granted to this connection, and which integrations (email, calendar, Slack...) are connected. " +
+    "Describe the Plomum workspace you are connected to and who you are acting as: workspace name and URL, the signed-in user, their role and the exact Plomum permissions that role grants, the OAuth scopes granted to this connection, and which integrations (email, calendar, Slack...) are connected. " +
     "Call it first when you are unsure what you may do or when another tool refuses with a permission error. Takes no input and changes nothing.",
   group: "workspace",
   scope: "settings:read",
@@ -61,9 +61,9 @@ const workspaceSearch = defineMcpTool({
   name: "workspace_search",
   title: "Search the workspace",
   description:
-    "Search jobs, candidates, applications, tasks and teammates by name, email, title or keyword in one call; the same search as the command palette in Harly. " +
+    "Search jobs, candidates, applications, tasks and teammates by name, email, title or keyword in one call; the same search as the command palette in Plomum. " +
     "Use it to turn a name the user mentions into ids: jobs[].id is a jobId, candidates[].id a candidateId, applications[].applicationId an applicationId (with its candidateId). Only groups the user is allowed to see and this connection's OAuth scopes cover are returned, and only records inside their role's scope. " +
-    "Returns up to limitPerGroup hits per group, each with a url to the record in Harly, and hasMore flags. For long candidate lists use the dedicated candidate search tool instead.",
+    "Returns up to limitPerGroup hits per group, each with a url to the record in Plomum, and hasMore flags. For long candidate lists use the dedicated candidate search tool instead.",
   group: "workspace",
   scope: "candidates:read",
   permission: null,

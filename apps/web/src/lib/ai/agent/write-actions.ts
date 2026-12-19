@@ -87,7 +87,7 @@ import { jsonValueSchema } from "@/features/automations/definition/schema-v2";
 import { getAutomationToolManifestV2 } from "@/features/automations/registry";
 
 /**
- * Central dispatcher for Harly AI WRITE actions.
+ * Central dispatcher for Plomum AI WRITE actions.
  *
  * Each write tool the agent can propose has NO server-side `execute` (see
  * write-tools.ts). The model emits the call, the panel renders a confirm card,
@@ -1996,7 +1996,7 @@ export async function confirmAgentWriteAction(
   }
 }
 
-/** Undo a previously completed, reversible Harly write from its receipt. */
+/** Undo a previously completed, reversible Plomum write from its receipt. */
 export async function undoAgentWriteAction(
   receiptId: string,
 ): Promise<WriteResult> {

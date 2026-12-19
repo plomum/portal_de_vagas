@@ -776,7 +776,7 @@ export const documentTools = [
     name: "documents_send_for_signature",
     title: "Send document for signature",
     description:
-      "Send a PDF document to one or more people to e-sign. channel 'native' (Harly's built-in signing; up to 10 signers in order; needs signature boxes: pass fields, or autoPlaceSignature=true to put one box per signer at the bottom of the last page, or place them earlier in the app) or 'docuseal' (single recipient, needs DocuSeal connected). 'auto' uses native when remote signing is enabled, otherwise DocuSeal. Emails the signer(s) their personal signing link; the link itself is never returned. Only for unsigned documents. Confirm recipients with the user first. Track with documents_signature_status.",
+      "Send a PDF document to one or more people to e-sign. channel 'native' (Plomum's built-in signing; up to 10 signers in order; needs signature boxes: pass fields, or autoPlaceSignature=true to put one box per signer at the bottom of the last page, or place them earlier in the app) or 'docuseal' (single recipient, needs DocuSeal connected). 'auto' uses native when remote signing is enabled, otherwise DocuSeal. Emails the signer(s) their personal signing link; the link itself is never returned. Only for unsigned documents. Confirm recipients with the user first. Track with documents_signature_status.",
     group: "documents",
     scope: "documents:write",
     permission: "documents:manage",

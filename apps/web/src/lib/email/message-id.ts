@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { getHarlyPublicOrigin } from "@/lib/public-origin";
 
 /**
- * Domain used on the right-hand side of every Message-ID Harly generates.
+ * Domain used on the right-hand side of every Message-ID Plomum generates.
  * Mail filters penalize ids on a made-up domain, so it is the host of the
  * deployment's public URL. The value is deterministic for a deployment, so an
  * id derived from a row id stays the same across retries.

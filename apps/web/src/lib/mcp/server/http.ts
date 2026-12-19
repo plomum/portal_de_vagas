@@ -33,7 +33,7 @@ export function unauthorizedResponse(resourceMetadataUrl: string, options: { inv
     401,
     {
       error: options.invalidToken ? "invalid_token" : "unauthorized",
-      error_description: options.description ?? "Sign in to Harly to use this MCP server.",
+      error_description: options.description ?? "Sign in to Plomum to use this MCP server.",
     },
     { "www-authenticate": `Bearer ${parts.join(", ")}` },
   );

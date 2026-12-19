@@ -176,7 +176,7 @@ async function notifyCreatorOfFailures(
       recipientIds: [report.createdById],
       type: "report.schedule_failing",
       title: `Scheduled report keeps failing: ${report.name}`,
-      body: `The last ${failures} runs failed (${reason.slice(0, 200)}). Harly keeps retrying; check the schedule in Reports.`,
+      body: `The last ${failures} runs failed (${reason.slice(0, 200)}). Plomum keeps retrying; check the schedule in Reports.`,
       href: "/dashboard/reports",
       metadata: { scheduledReportId: report.id, failures },
       copy: { key: "scheduledReportFailing", values: { name: report.name, failures } },
@@ -235,9 +235,9 @@ export async function runDueScheduledReports(limit = 25, options: { workspaceId?
       for (const to of (Array.isArray(report.recipients) ? report.recipients : [])) {
         await enqueueEmailOutbox(report.workspaceId, "report.scheduled", {
           to,
-          subject: `${report.name} · Harly hiring report`,
+          subject: `${report.name} · Plomum hiring report`,
           bodyHtml: built.html,
-          companyName: "Harly",
+          companyName: "Plomum",
         }, scheduledReportEmailDedupeKey({ scheduledReportId: report.id, periodStart, recipient: to }));
       }
       await db.update(scheduledReportRuns).set({ status: "queued", sentAt: new Date() }).where(eq(scheduledReportRuns.id, run.id));

@@ -25,7 +25,7 @@ export type WorkspaceEmailBranding = {
   primaryColor?: string | null;
   websiteUrl?: string | null;
   socialLinks?: SocialLink[];
-  /** When true, omit the "Powered by Harly" footer credit for this workspace. */
+  /** When true, omit the "Powered by Plomum" footer credit for this workspace. */
   hideBranding?: boolean;
 };
 
@@ -42,8 +42,8 @@ type HarlyLayoutProps = {
  * workspace invitation, recruiter notifications). Structure mirrors the
  * Resend "Matte" demo: a card lifted on the paper canvas by a diffuse
  * evergreen-tinted shadow, with an inner bordered surface. Header shows the
- * workspace logo when branded, otherwise the Harly product wordmark. Footer
- * is always "Powered by Harly" because these originate from the product.
+ * workspace logo when branded, otherwise the Plomum product wordmark. Footer
+ * is always "Powered by Plomum" because these originate from the product.
  */
 export function HarlyLayout({
   preview,
@@ -54,7 +54,7 @@ export function HarlyLayout({
 }: HarlyLayoutProps) {
   const t = emailTranslator(locale);
   const workspaceName =
-    branding?.name && branding.name !== "Harly" ? branding.name : "Harly";
+    branding?.name && branding.name !== "Plomum" ? branding.name : "Plomum";
   const hasBrandedLogo = Boolean(branding?.logoUrl);
 
   return (
@@ -86,7 +86,7 @@ export function HarlyLayout({
                 {/* Footer */}
                 <Section className="border-stroke border-t px-10 py-8">
                   <Text className="text-[13px] leading-[1.5] tracking-[-0.039px] font-inter text-fg-3 m-0">
-                    {workspaceName !== "Harly" ? (
+                    {workspaceName !== "Plomum" ? (
                       branding?.hideBranding ? (
                         t("common.sentBy", { name: workspaceName })
                       ) : (

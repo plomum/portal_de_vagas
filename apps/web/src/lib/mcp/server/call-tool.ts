@@ -41,7 +41,7 @@ async function enforceCallLimits(tool: McpToolDefinition, actor: McpActor): Prom
 }
 
 /**
- * One tool call, end to end: rate limit, re-check of `mcp:use`, scope and Harly
+ * One tool call, end to end: rate limit, re-check of `mcp:use`, scope and Plomum
  * permissions against the user's CURRENT role, then the tool itself inside the
  * actor scope, with error mapping, size cap, injection notice and audit.
  * Never throws: every outcome is an MCP tool result.
@@ -83,7 +83,7 @@ export async function executeTool(
         return formatToolError(
           access === "missing_scope"
             ? `This connection was not granted the "${tool.scope}" scope. The user can reconnect and allow it.`
-            : "Your Harly role does not allow this action.",
+            : "Your Plomum role does not allow this action.",
           "forbidden",
         );
       }

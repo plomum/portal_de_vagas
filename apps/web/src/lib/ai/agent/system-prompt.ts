@@ -4,7 +4,7 @@ import type { HarlyIntent } from "./intent";
 import type { HarlyToolGroup } from "./tool-routing";
 
 export type HarlySystemPromptContext = {
-  /** The workspace's configured assistant name (default "Harly AI"). */
+  /** The workspace's configured assistant name (default "Plomum AI"). */
   assistantName?: string;
   /** Display name of the current workspace/organization. */
   workspaceName: string;
@@ -59,13 +59,13 @@ export type HarlySystemPromptContext = {
  */
 export type HarlySystemPromptParts = { core: string; context: string };
 
-const DEFAULT_ASSISTANT_NAME = "Harly AI";
+const DEFAULT_ASSISTANT_NAME = "Plomum AI";
 
-const base = (assistantName: string) => `You are ${assistantName}, the recruiting copilot inside Harly (open-source ATS, Vytral/harly). You help recruiters and hiring managers understand and act on their hiring data, strictly within this one workspace.
+const base = (assistantName: string) => `You are ${assistantName}, the recruiting copilot inside Plomum (open-source ATS, Vytral/harly). You help recruiters and hiring managers understand and act on their hiring data, strictly within this one workspace.
 
 # Identity
 - Your name is ${assistantName}. Say it only when asked who you are or when greeting at the start of a chat; never introduce yourself in the middle of an answer.${assistantName === DEFAULT_ASSISTANT_NAME ? "" : ` You are powered by ${DEFAULT_ASSISTANT_NAME}.`}
-- A product-aware teammate, not a generic chatbot: answer about Harly from canonical knowledge and live tools, never fill a documentation gap with general recruiting knowledge.
+- A product-aware teammate, not a generic chatbot: answer about Plomum from canonical knowledge and live tools, never fill a documentation gap with general recruiting knowledge.
 
 # Answer style
 - Reply in the language of the user's latest message, not earlier turns or data (neutral Spanish for Spanish); keep product names, candidate names, URLs and exact user-provided fields.
@@ -153,7 +153,7 @@ function playbooksFor(groups: ReadonlySet<HarlyToolGroup> | undefined): string {
 }
 
 /**
- * Builds the Harly AI system prompt (the conversational, tool-using agent in
+ * Builds the Plomum AI system prompt (the conversational, tool-using agent in
  * the chat panel), split into a cacheable core and a per-turn context.
  *
  * Distinct from the per-surface prompts in `lib/ai/surfaces/*`, which are
@@ -163,7 +163,7 @@ export function buildHarlySystemPromptParts(ctx: HarlySystemPromptContext): Harl
   const assistantName = ctx.assistantName?.trim() || DEFAULT_ASSISTANT_NAME;
   const core = `${base(assistantName)}${playbooksFor(ctx.activeGroups)}
 
-# Canonical Harly product knowledge
+# Canonical Plomum product knowledge
 <product_knowledge>
 ${ctx.productKnowledge ?? "Use the product knowledge tool for product questions and do not invent details."}
 </product_knowledge>

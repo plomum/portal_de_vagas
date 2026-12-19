@@ -320,7 +320,7 @@ export async function testWebhookAction(id: string): Promise<WebhookTestResult> 
           schemaVersion: 1,
           created: Math.floor(Date.now() / 1000),
           workspace: organization.id,
-          data: { test: true, message: "Harly webhook test event." },
+          data: { test: true, message: "Plomum webhook test event." },
         },
         status: "pending",
       })

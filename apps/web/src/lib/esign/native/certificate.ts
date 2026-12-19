@@ -49,7 +49,7 @@ export async function createCompletionCertificate(
   page.drawRectangle({ x: 0, y: 790, width: 595, height: 52, color: paper });
   page.drawRectangle({ x: 0, y: 788, width: 595, height: 2, color: lime });
   page.drawText("Completion Certificate", { x: 42, y: 808, size: 22, font: bold, color: navy });
-  page.drawText("Harly Signature", { x: 44, y: 765, size: 11, font: bold, color: navy });
+  page.drawText("Plomum Signature", { x: 44, y: 765, size: 11, font: bold, color: navy });
   page.drawText("Certificate version", { x: 410, y: 765, size: 8, font: regular, color: muted });
   page.drawText(String(NATIVE_CERTIFICATE_VERSION), { x: 510, y: 765, size: 10, font: bold, color: navy });
 

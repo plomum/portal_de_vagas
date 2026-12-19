@@ -48,5 +48,5 @@ export function VerifyEmail({ userName, verifyUrl, locale }: VerifyEmailProps) {
 
 VerifyEmail.PreviewProps = {
   userName: "Ava",
-  verifyUrl: "https://app.harly.dev/verify?token=abc123",
+  verifyUrl: "https://people.plomum.com/verify?token=abc123",
 } satisfies VerifyEmailProps;

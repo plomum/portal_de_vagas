@@ -1,6 +1,6 @@
 /**
  * Resend delivery events (`email.bounced`, `email.complained`, ...). They tell
- * Harly what happened to a message after the provider accepted it, which an
+ * Plomum what happened to a message after the provider accepted it, which an
  * accepted send alone never reveals. Signed exactly like Resend's inbound
  * webhook, so `verifyResendSignature` verifies both.
  */

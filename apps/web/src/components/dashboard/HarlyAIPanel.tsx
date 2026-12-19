@@ -148,7 +148,7 @@ export const TOOL_LABELS: Record<string, string> = {
   "tool-workspaceCapabilities": "Checking what's set up",
   "tool-connectedIntegrations": "Checking connected integrations",
   "tool-userPermissions": "Checking your access",
-  "tool-harlyProductKnowledge": "Checking how Harly works",
+  "tool-harlyProductKnowledge": "Checking how Plomum works",
   "tool-resolveCandidate": "Finding candidate",
   "tool-resolveJob": "Finding job",
   "tool-resolveApplication": "Finding the application",
@@ -218,7 +218,7 @@ function getLocalizedToolLabel(
  * An assistant turn that ran tools but produced neither prose nor a write
  * confirmation card is stranded — the stream was cut (route timeout, provider
  * error, or step budget) after the last tool finished. Without this check the
- * panel shows finished tool statuses in silence, which reads as "Harly never
+ * panel shows finished tool statuses in silence, which reads as "Plomum never
  * answered".
  */
 export function isStrandedAssistantTurn(input: {
@@ -2167,7 +2167,7 @@ type HarlyChatProps = {
 };
 
 /**
- * Editor snapshot shared with Harly AI when the chat panel is open inside the
+ * Editor snapshot shared with Plomum AI when the chat panel is open inside the
  * Automations builder. Mirrors `HarlyToolContext['activeAutomation']`
  * (tools.ts) and the `automationContext` schema in the chat route so the
  * three don't drift out of sync again (D5). `graph`/`layout` carry the
@@ -3492,4 +3492,4 @@ export function HarlyAIPanel({
 }
 
 // The launcher lives in HarlyAILauncher (bottom-right), rendered by
-// HarlyAIProvider; ⌘J and the command menu's "Ask Harly AI" open it too.
+// HarlyAIProvider; ⌘J and the command menu's "Ask Plomum AI" open it too.

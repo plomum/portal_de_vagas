@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Intelligent UI: the blocks Harly AI can show in a chat answer instead of
+ * Intelligent UI: the blocks Plomum AI can show in a chat answer instead of
  * describing lists, numbers and choices in prose. Shared by the `presentUi`
  * tool (server) and the panel renderer (client), so both agree on the shape.
  *

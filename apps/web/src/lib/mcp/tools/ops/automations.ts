@@ -490,7 +490,7 @@ export const automationsTools: McpToolDefinition[] = [
     },
   }),
 
-  // ----- Plan -> simulate -> apply pipeline (same validation as Harly AI) -----
+  // ----- Plan -> simulate -> apply pipeline (same validation as Plomum AI) -----
   defineMcpTool({
     name: "automations_prepare_plan",
     title: "Prepare an automation from a plan",

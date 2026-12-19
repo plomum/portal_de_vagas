@@ -18,7 +18,7 @@ export type McpServerContext = {
   version: string;
   workspaceName: string;
   workspaceLogo: string | null;
-  /** The user's current Harly permissions (resolved once per request). */
+  /** The user's current Plomum permissions (resolved once per request). */
   permissions: readonly Permission[];
   tools: readonly McpToolDefinition[];
   /** Builds the `harly://workspace` resource body; injected so this module stays testable. */
@@ -77,7 +77,7 @@ export function createHarlyMcpServer(context: McpServerContext): McpServer {
       "harly://workspace",
       {
         title: "Workspace summary",
-        description: "Who you are acting as in this Harly workspace: workspace name, your role and permissions, and the scopes granted to this connection.",
+        description: "Who you are acting as in this Plomum workspace: workspace name, your role and permissions, and the scopes granted to this connection.",
         mimeType: "application/json",
       },
       async (uri) => ({

@@ -217,7 +217,7 @@ export const INTEGRATIONS: IntegrationDefinition[] = [
     category: "communication",
     description: "Publish jobs and receive applications.",
     detail:
-      "Publish jobs to LinkedIn and receive applications straight into Harly. This integration is on the way.",
+      "Publish jobs to LinkedIn and receive applications straight into Plomum. This integration is on the way.",
     // Solid-blue LinkedIn mark , light bg so the blue reads.
     comingSoon: true,
   },
@@ -228,7 +228,7 @@ export const INTEGRATIONS: IntegrationDefinition[] = [
     description: "Built-in e-signatures — no setup, always on.",
     detail:
       "Plomum's native signing engine — candidates draw or type a signature and place it on documents and offers right inside the portal. No external account, no API keys: it's built into Plomum People and connected by default. Choose it as your offer delivery channel, or connect DocuSeal below for hosted third-party signing instead.",
-    // House feature (no brand) — Harly evergreen, same treatment as Webhooks.
+    // House feature (no brand) — Plomum evergreen, same treatment as Webhooks.
   },
   {
     slug: "docuseal",
@@ -236,7 +236,7 @@ export const INTEGRATIONS: IntegrationDefinition[] = [
     category: "signing",
     description: "Send offers for e-signatures with self-hosted DocuSeal.",
     detail:
-      "Connect your self-hosted DocuSeal instance so candidates sign their offer inside the candidate portal. When you send an offer, Harly creates a DocuSeal submission and the candidate signs on DocuSeal's hosted page. The signed PDF and audit log land back on the offer and the status flips automatically. Bring your own instance URL and API token — no data leaves your infrastructure.",
+      "Connect your self-hosted DocuSeal instance so candidates sign their offer inside the candidate portal. When you send an offer, Plomum creates a DocuSeal submission and the candidate signs on DocuSeal's hosted page. The signed PDF and audit log land back on the offer and the status flips automatically. Bring your own instance URL and API token — no data leaves your infrastructure.",
     // DocuSeal mark is indigo on white — light neutral surface so it reads
     // (saturated mark -> light bg per the contrast rule).
   },
@@ -276,9 +276,9 @@ export const INTEGRATIONS: IntegrationDefinition[] = [
     slug: "zapier",
     name: "Zapier & Make",
     category: "automation",
-    description: "Send Harly events to the rest of your stack.",
+    description: "Send Plomum events to the rest of your stack.",
     detail:
-      "Trigger workflows in Zapier or Make from hiring events and connect Harly to thousands of apps.",
+      "Trigger workflows in Zapier or Make from hiring events and connect Plomum to thousands of apps.",
     // Orange Zapier mark , cream surface (Zapier's own pairing).
     externalHref: "/settings/developers",
   },
@@ -289,7 +289,7 @@ export const INTEGRATIONS: IntegrationDefinition[] = [
     description: "Send structured events to your own services.",
     detail:
       "Send structured hiring events to your own services with signed webhooks.",
-    // House feature (no brand) , Harly evergreen.
+    // House feature (no brand) , Plomum evergreen.
     externalHref: "/settings/developers",
   },
 ];

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Per-workspace branding of the Harly AI assistant. Client-safe (no db): the
+ * Per-workspace branding of the Plomum AI assistant. Client-safe (no db): the
  * schema, defaults and (de)serialisation live here; the db access lives in
  * ./assistant-branding.ts.
  *
@@ -57,7 +57,7 @@ export const DEFAULT_ASSISTANT_BRANDING: AssistantBranding = {
   showPoweredBy: true,
 };
 
-/** What the client needs: the avatar collapsed to a URL (null = Harly mark). */
+/** What the client needs: the avatar collapsed to a URL (null = Plomum mark). */
 export type ClientAssistantBranding = {
   name: string;
   avatarUrl: string | null;

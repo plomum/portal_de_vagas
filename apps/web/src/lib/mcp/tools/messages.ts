@@ -121,7 +121,7 @@ const variablesField = z
   .record(z.string(), z.string().max(2000))
   .optional()
   .describe(
-    `Values for template variables Harly cannot fill itself (for example interview_date, interview_time, booking_link). Allowed keys: ${TEMPLATE_VARIABLES.map((variable) => variable.key).join(", ")}. Candidate name, job_title, stage_name, company_name and sender_name are filled automatically.`,
+    `Values for template variables Plomum cannot fill itself (for example interview_date, interview_time, booking_link). Allowed keys: ${TEMPLATE_VARIABLES.map((variable) => variable.key).join(", ")}. Candidate name, job_title, stage_name, company_name and sender_name are filled automatically.`,
   );
 
 const readNotes =
@@ -327,7 +327,7 @@ const markReadTool = defineMcpTool({
   name: "messages_mark_thread_read",
   title: "Mark thread read",
   description:
-    "Mark every message in an Inbox thread as read and clear its unread badge. Harly has no 'mark unread' action. Get threadId from messages_list_threads.",
+    "Mark every message in an Inbox thread as read and clear its unread badge. Plomum has no 'mark unread' action. Get threadId from messages_list_threads.",
   group: "messages",
   scope: "messages:send",
   permission: "collab:write",
@@ -522,7 +522,7 @@ const replyTool = defineMcpTool({
 const sendEmailTool = defineMcpTool({
   name: "messages_send_email",
   title: "Email a candidate",
-  description: `SENDS A REAL EMAIL to a candidate's address on file and opens a new Inbox thread; it cannot be unsent. The recipient is always the candidate's own email (sample-data candidates cannot receive mail). Either give subject and body (plain text), or a templateId (from messages_list_templates) which is filled in with the candidate's details; template variables Harly cannot fill (interview time, booking link) must be passed in \`variables\` or the send is refused. Replies route to the candidate's latest application. There is no CC/BCC. Use messages_draft_email first if you want an AI draft to review. Pass idempotencyKey so retries never send twice. Returns threadId and delivered.`,
+  description: `SENDS A REAL EMAIL to a candidate's address on file and opens a new Inbox thread; it cannot be unsent. The recipient is always the candidate's own email (sample-data candidates cannot receive mail). Either give subject and body (plain text), or a templateId (from messages_list_templates) which is filled in with the candidate's details; template variables Plomum cannot fill (interview time, booking link) must be passed in \`variables\` or the send is refused. Replies route to the candidate's latest application. There is no CC/BCC. Use messages_draft_email first if you want an AI draft to review. Pass idempotencyKey so retries never send twice. Returns threadId and delivered.`,
   group: "messages",
   scope: "messages:send",
   permission: operationPermission("email.send"),
@@ -642,7 +642,7 @@ const summarizeTool = defineMcpTool({
   name: "messages_summarize_thread",
   title: "Summarize an Inbox thread with AI",
   description:
-    "Ask the workspace's AI model to summarize an Inbox conversation (up to the last 20 messages). Returns the summary object produced by Harly's Inbox assistant. Needs AI enabled in settings; rate limited per user (20/hour).",
+    "Ask the workspace's AI model to summarize an Inbox conversation (up to the last 20 messages). Returns the summary object produced by Plomum's Inbox assistant. Needs AI enabled in settings; rate limited per user (20/hour).",
   group: "messages",
   scope: "messages:read",
   permission: "collab:write",
@@ -805,7 +805,7 @@ const setActiveTemplateTool = defineMcpTool({
   name: "messages_set_template_active",
   title: "Set the active auto-email template",
   description:
-    "Make a template the one Harly uses automatically for its type's system email (stage_change, rejection, offer, interview_invite), or switch it off to fall back to the built-in default. Activating deactivates any other active template of the same type. This changes which wording candidates receive on future automatic emails.",
+    "Make a template the one Plomum uses automatically for its type's system email (stage_change, rejection, offer, interview_invite), or switch it off to fall back to the built-in default. Activating deactivates any other active template of the same type. This changes which wording candidates receive on future automatic emails.",
   group: "messages",
   scope: "messages:send",
   permission: "templates:manage",
@@ -824,7 +824,7 @@ const deleteTemplateTool = defineMcpTool({
   name: "messages_delete_template",
   title: "Delete an email template",
   description:
-    "Permanently delete an email template. Emails already sent are unaffected; if it was the active auto-email template, Harly falls back to its built-in wording. Cannot be undone.",
+    "Permanently delete an email template. Emails already sent are unaffected; if it was the active auto-email template, Plomum falls back to its built-in wording. Cannot be undone.",
   group: "messages",
   scope: "messages:send",
   permission: "templates:manage",

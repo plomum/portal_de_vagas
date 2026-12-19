@@ -5,7 +5,7 @@
     "subtitle": "Ingresa tu correo y te enviaremos un enlace para restablecerla.",
     "unavailable": "El restablecimiento de contraseña por correo no está disponible en esta instancia.",
     "remembered": "¿La recordaste? <link>Inicia sesión</link>",
-    "noEmail": "Este espacio de trabajo no tiene configurado el envío de correos, por lo que Harly no puede enviar un enlace de restablecimiento. Inicia sesión con otro método (inicio de sesión único o clave de acceso), o pide a un administrador que establezca una nueva contraseña desde la configuración de miembros.",
+    "noEmail": "Este espacio de trabajo no tiene configurado el envío de correos, por lo que Plomum no puede enviar un enlace de restablecimiento. Inicia sesión con otro método (inicio de sesión único o clave de acceso), o pide a un administrador que establezca una nueva contraseña desde la configuración de miembros.",
     "required": "Ingresa tu dirección de correo.",
     "sent": "Si existe una cuenta para <strong>{email}</strong>, enviamos un enlace para restablecer la contraseña. Revisa tu bandeja de entrada.",
     "retry": "¿No lo recibiste? Revisa el spam o <retry>inténtalo de nuevo</retry>.",
@@ -16,7 +16,7 @@
   },
   "language": {
     "title": "Interface language",
-    "description": "Choose the language Harly uses for menus, pages and messages in this browser.",
+    "description": "Choose the language Plomum uses for menus, pages and messages in this browser.",
     "label": "Idioma",
     "save": "Save language",
     "saving": "Saving…",
@@ -108,14 +108,14 @@
       "automationGroup": "Automatización e IA",
       "securityGroup": "Seguridad y cumplimiento",
       "company": "Empresa y marca",
-      "companyHint": "Logo, nombre, color de marca y enlaces que se usan en Harly y en tu página de empleo.",
+      "companyHint": "Logo, nombre, color de marca y enlaces que se usan en Plomum y en tu página de empleo.",
       "members": "Miembros y roles",
       "membersHint": "Equipo, permisos y control de acceso.",
       "portal": "Portal del candidato",
       "portalHint": "Portal para que los candidatos vean sus postulaciones y actualicen su perfil.",
       "email": "Correo electrónico",
       "emailHint": "Envío de correo y gestión de respuestas.",
-      "signature": "Harly Signature",
+      "signature": "Plomum Signature",
       "signatureHint": "Firma nativa, enlaces remotos, seguridad OTP y evidencias.",
       "ai": "IA",
       "aiHint": "Modelos de análisis y redacción, funciones de IA y uso.",
@@ -365,7 +365,7 @@
       "importTitle": "Añade candidatos",
       "importText": "Importa un CSV o carga datos de muestra para explorar.",
       "aiTitle": "Conecta la IA (opcional)",
-      "aiText": "Analiza y redacta con tu propio proveedor. Harly funciona sin él.",
+      "aiText": "Analiza y redacta con tu propio proveedor. Plomum funciona sin él.",
       "ready": "Tu espacio de trabajo está listo",
       "start": "Empieza con tu primer puesto",
       "description": "Los candidatos, las entrevistas y las tendencias llenan esta página en cuanto un puesto está activo. Solo toma unos minutos.",
@@ -399,7 +399,7 @@
       "next": "Siguiente",
       "error": "Algo salió mal. Inténtalo de nuevo.",
       "exploring": "¿Solo estás explorando?",
-      "sampleHint": "Carga puestos y candidatos de muestra para ver Harly con datos. Puedes eliminarlos cuando quieras.",
+      "sampleHint": "Carga puestos y candidatos de muestra para ver Plomum con datos. Puedes eliminarlos cuando quieras.",
       "loadSample": "Cargar datos de muestra",
       "hiddenHint": "Puedes recuperar los pasos ocultos desde el menú de tu cuenta.",
       "hide": "Ocultar lista",
@@ -436,7 +436,7 @@
       "candidateHeading": "¿Qué necesitas saber sobre {name}?",
       "greeting": "¿Cómo puedo ayudarte, {name}?",
       "capabilities": "También puedo mover candidatos, programar entrevistas, enviar correos y crear tareas. Nada cambia hasta que lo confirmes.",
-      "poweredBy": "Con tecnología de Harly",
+      "poweredBy": "Con tecnología de Plomum",
       "notConfiguredTitle": "{name} aún no está configurado",
       "configurePrompt": "Conecta una clave de proveedor de IA para empezar a usar tu asistente de contratación.",
       "askAdminPrompt": "Pide a un administrador del espacio de trabajo que conecte un proveedor de IA en Configuración.",
@@ -460,7 +460,7 @@
         "tool-workspaceCapabilities": "Revisando la configuración",
         "tool-connectedIntegrations": "Revisando integraciones conectadas",
         "tool-userPermissions": "Comprobando tus permisos",
-        "tool-harlyProductKnowledge": "Consultando cómo funciona Harly",
+        "tool-harlyProductKnowledge": "Consultando cómo funciona Plomum",
         "tool-resolveCandidate": "Buscando al candidato",
         "tool-resolveJob": "Buscando el puesto",
         "tool-resolveApplication": "Buscando la postulación",
@@ -522,7 +522,7 @@
       "closeEsc": "Cerrar (Esc)",
       "stopUsingContext": "Dejar de usar {name} como contexto",
       "useContext": "Usar {name} como contexto",
-      "harlyAction": "Acción de Harly",
+      "harlyAction": "Acción de Plomum",
       "noRecentActions": "No hay acciones recientes.",
       "inProgress": "En curso",
       "done": "Completado",
@@ -695,7 +695,7 @@
       "doneCount": "{count, plural, one {# completada} other {# completadas}}",
       "moreToolStatuses": "{label} · {count} más",
       "toolsWithIssues": "{count} con problemas",
-      "unavailable": "Harly AI no está disponible temporalmente. Inténtalo de nuevo en un momento.",
+      "unavailable": "Plomum AI no está disponible temporalmente. Inténtalo de nuevo en un momento.",
       "tryAgain": "Intentar de nuevo",
       "aiFitScore": "Compatibilidad de IA · sobre 100",
       "testsFailed": "Pruebas fallidas",
@@ -891,7 +891,7 @@
     "joinSubtitle": "Create your account to join {name}.",
     "already": "¿Ya tienes cuenta? <link>Inicia sesión</link>",
     "inviteOnly": "El registro es solo por invitación.",
-    "inviteHelp": "Este espacio de Harly ya está configurado. Pide una invitación a un administrador; el enlace te asignará el rol correspondiente.",
+    "inviteHelp": "Este espacio de Plomum ya está configurado. Pide una invitación a un administrador; el enlace te asignará el rol correspondiente.",
     "nameRequired": "Ingresa tu nombre completo.",
     "emailRequired": "Ingresa tu correo electrónico.",
     "minLength": "La contraseña debe tener al menos 8 caracteres.",
@@ -1071,7 +1071,7 @@
     "invalidPassword": "Contraseña incorrecta",
     "invalidCode": "Código incorrecto. Inténtalo de nuevo.",
     "copied": "Códigos de respaldo copiados",
-    "fileHeading": "Códigos de respaldo de dos factores de Harly",
+    "fileHeading": "Códigos de respaldo de dos factores de Plomum",
     "fileHelp": "Cada código se puede usar una vez.",
     "active": "La 2FA está activada",
     "dashboard": "Continuar al panel",
@@ -1104,7 +1104,7 @@
   },
   "accessNoWorkspace": {
     "heading": "Necesitas una invitación",
-    "inviteHelp": "Este espacio de Harly ya está configurado. Pide a un administrador que invite a <strong>{email}</strong>; el enlace te asignará el rol correspondiente.",
+    "inviteHelp": "Este espacio de Plomum ya está configurado. Pide a un administrador que invite a <strong>{email}</strong>; el enlace te asignará el rol correspondiente.",
     "signedInAs": "Sesión iniciada como <strong>{email}</strong>",
     "signingOut": "Cerrando sesión…",
     "signOut": "Cerrar sesión"
@@ -1210,20 +1210,20 @@
       "invalid_client": "Esta aplicación no está registrada o no se pudieron verificar sus metadatos.",
       "invalid_request": "La solicitud de la aplicación está incompleta o su dirección de redireccionamiento no coincide con su registro.",
       "client_id_missing": "La aplicación no indicó quién es (falta client_id).",
-      "client_unknown": "Esta aplicación no está registrada en esta instancia de Harly. En la aplicación, elimina la conexión de Harly y vuelve a añadirla para registrarla de nuevo. Si el problema continúa, comprueba en Settings > AI agents que esté permitido el registro automático de aplicaciones.",
-      "client_expired": "El registro de esta aplicación expiró. En la aplicación, elimine la conexión Harly y agréguela nuevamente.",
+      "client_unknown": "Esta aplicación no está registrada en esta instancia de Plomum. En la aplicación, elimina la conexión de Plomum y vuelve a añadirla para registrarla de nuevo. Si el problema continúa, comprueba en Settings > AI agents que esté permitido el registro automático de aplicaciones.",
+      "client_expired": "El registro de esta aplicación expiró. En la aplicación, elimine la conexión Plomum y agréguela nuevamente.",
       "client_blocked": "Un administrador ha bloqueado esta aplicación.",
       "client_metadata_unverifiable": "No se pudo recuperar ni verificar el documento de metadatos del cliente de esta aplicación.",
       "redirect_uri_missing": "La aplicación no indica dónde regresar después de iniciar sesión (falta redirect_uri).",
-      "redirect_uri_mismatch": "La dirección de retorno que solicita esta aplicación no coincide con la dirección registrada. Elimina la conexión de Harly en la aplicación y vuelve a añadirla."
+      "redirect_uri_mismatch": "La dirección de retorno que solicita esta aplicación no coincide con la dirección registrada. Elimina la conexión de Plomum en la aplicación y vuelve a añadirla."
     },
     "app": {
       "known": "aplicación conocida",
       "unverified": "Aplicación no verificada",
       "returns": "Volverá a {host}",
       "allow": "¿Permitir que {client} utilice {workspace}?",
-      "signed_in": "Sesión iniciada como {email}. La aplicación actúa en tu nombre y solo puede realizar las acciones que permite tu rol en Harly.",
-      "unverified_warning": "Harly no reconoce esta aplicación. Continúa solo si iniciaste esta conexión y confías a {host} tus datos de contratación.",
+      "signed_in": "Sesión iniciada como {email}. La aplicación actúa en tu nombre y solo puede realizar las acciones que permite tu rol en Plomum.",
+      "unverified_warning": "Plomum no reconoce esta aplicación. Continúa solo si iniciaste esta conexión y confías a {host} tus datos de contratación.",
       "unverified_write_warning": "Esta aplicación no verificada solicita permiso para modificar datos (el acceso de escritura que aparece abajo). Cualquiera puede registrar una aplicación con cualquier nombre, así que aprueba solo si conoces y controlas esta aplicación. Podrá actuar en tu nombre."
     },
     "scope": {
@@ -1312,7 +1312,7 @@
       "allow": "Permitir acceso",
       "security": "Continuar con la configuración de seguridad",
       "password": "Cambiar la contraseña",
-      "back": "Volver a Harly"
+      "back": "Volver a Plomum"
     },
     "block": {
       "mcp_disabled": {
@@ -1379,7 +1379,7 @@
         "description": "Empieza por el impacto y el equipo. Resume los requisitos indispensables.",
         "compensation": "Indicar un rango salarial suele aumentar las postulaciones.",
         "application": "Pregunta solo lo que necesitas para decidir. Menos campos obligatorios facilitan completar el formulario.",
-        "advanced": "Las palabras clave ayudan a Harly a relacionar y puntuar a los postulantes; no se muestran en la página del puesto. Un enlace personalizado mantiene las URL limpias.",
+        "advanced": "Las palabras clave ayudan a Plomum a relacionar y puntuar a los postulantes; no se muestran en la página del puesto. Un enlace personalizado mantiene las URL limpias.",
         "review": "Asigna un equipo de contratación y revisa cómo verán el anuncio los candidatos."
       },
       "viewJob": "Ver empleo",
@@ -1448,7 +1448,7 @@
       "trashEmptyTitle": "La papelera está vacía",
       "trashEmptyDescription": "Los puestos que envíes a la papelera aparecerán aquí y podrás restaurarlos.",
       "emptyTitle": "Todavía no hay puestos",
-      "emptyDescription": "Crea tu primer puesto. Harly añade automáticamente las etapas de contratación predeterminadas.",
+      "emptyDescription": "Crea tu primer puesto. Plomum añade automáticamente las etapas de contratación predeterminadas.",
       "loadError": "No se pudieron cargar los puestos",
       "loading": "Cargando…",
       "applications": "Postulaciones",
@@ -2119,7 +2119,7 @@
   },
   "emailPreference": {
     "title": "Idioma de los correos",
-    "description": "Elige el idioma de los correos del sistema de Harly que recibes.",
+    "description": "Elige el idioma de los correos del sistema de Plomum que recibes.",
     "label": "Enviar correos del sistema en",
     "noPreference": "Sin preferencia (se usará inglés)",
     "save": "Guardar preferencia",
@@ -2701,7 +2701,7 @@
             "description": "Importa una hoja de cálculo de candidatos."
           },
           "greenhouse": {
-            "description": "Pasa los candidatos elegibles a un proceso de selección de Harly."
+            "description": "Pasa los candidatos elegibles a un proceso de selección de Plomum."
           },
           "workable": {
             "description": "Migra los perfiles de candidatos con un token de solo lectura."
@@ -2950,7 +2950,7 @@
         "unavailableBody": "Ve a la página de empleo de la empresa a la que te postulaste y abre desde allí su portal de candidatos.",
         "welcomeBack": "Bienvenido de nuevo",
         "signInSubtitle": "Inicia sesión en tu portal de candidato",
-        "poweredBy": "Con tecnología de <b>Harly</b>"
+        "poweredBy": "Con tecnología de <b>Plomum</b>"
       }
     },
     "portalMagic": {
@@ -3081,7 +3081,7 @@
         "terms": "Términos",
         "privacy": "Privacidad",
         "contactSender": "Contactar al remitente",
-        "poweredBy": "Firma con tecnología de Harly"
+        "poweredBy": "Firma con tecnología de Plomum"
       },
       "page": {
         "metadataTitle": "Revisar y firmar"
@@ -3701,9 +3701,9 @@
     "automations": {
       "AutomationsDemo": {
         "title": "Automatizaciones",
-        "recipesSummary": "{count, plural, one {# receta} other {# recetas}} · cuando algo pasa, Harly puede enviar un correo, etiquetar, crear una tarea o mover a un candidato.",
+        "recipesSummary": "{count, plural, one {# receta} other {# recetas}} · cuando algo pasa, Plomum puede enviar un correo, etiquetar, crear una tarea o mover a un candidato.",
         "viewOnly": "Solo lectura",
-        "selfHostNote": "Estas son recetas de ejemplo. En la demo, nada se ejecuta y la edición está desactivada. <link>Aloja tu propia instancia de Harly</link> para crear las tuyas.",
+        "selfHostNote": "Estas son recetas de ejemplo. En la demo, nada se ejecuta y la edición está desactivada. <link>Aloja tu propia instancia de Plomum</link> para crear las tuyas.",
         "opensInNewTab": "(se abre en una pestaña nueva)",
         "sampleAutomations": "Automatizaciones de ejemplo",
         "sampleSummaries": {
@@ -3727,7 +3727,7 @@
       },
       "AutomationsManager": {
         "title": "Automatizaciones",
-        "countSummary": "{count, plural, one {# receta} other {# recetas}} · cuando algo pasa, Harly puede enviar un correo, etiquetar, crear una tarea o mover a un candidato.",
+        "countSummary": "{count, plural, one {# receta} other {# recetas}} · cuando algo pasa, Plomum puede enviar un correo, etiquetar, crear una tarea o mover a un candidato.",
         "startFromScratch": "Empezar desde cero",
         "templates": "Plantillas",
         "createdToast": "Se creó “{name}”.",
@@ -4033,7 +4033,7 @@
         "simulating": "Simulando…",
         "simulateWorkflow": "Simular flujo",
         "webhookBodyTitle": "Cuerpo de la solicitud webhook",
-        "webhookBodyDescription": "Pega el JSON que enviará tu integración. Harly lo valida con el esquema del endpoint seleccionado. Esta prueba no envía ninguna solicitud y no tiene efectos externos.",
+        "webhookBodyDescription": "Pega el JSON que enviará tu integración. Plomum lo valida con el esquema del endpoint seleccionado. Esta prueba no envía ninguna solicitud y no tiene efectos externos.",
         "endpointActive": "{name} · activo",
         "endpointDisabled": "{name} · desactivado para solicitudes reales",
         "chooseEndpointAlert": "Elige un endpoint de entrada en el paso de disparador antes de probar este webhook.",
@@ -4231,8 +4231,8 @@
           "test": "Prueba",
           "runs": "Ejecuciones"
         },
-        "askHarlyAi": "Pregunta a Harly AI",
-        "closeHarlyAi": "Cerrar Harly AI",
+        "askHarlyAi": "Pregunta a Plomum AI",
+        "closeHarlyAi": "Cerrar Plomum AI",
         "cantPublishYet": "Todavía no se puede publicar",
         "serverCopyMissing": "No se pudo cargar la copia del servidor para comparar.",
         "appliedDraftLoadFailed": "La automatización se aplicó, pero no se pudo cargar el borrador actualizado.",
@@ -4361,7 +4361,7 @@
           "whenTheyReach": "Cuando llegue a",
           "anyStage": "Cualquier etapa",
           "inboundEndpoint": "Endpoint de entrada",
-          "inboundEndpointHelp": "Harly autentica cada solicitud JSON firmada y comprueba su esquema de carga útil antes de iniciar esta automatización.",
+          "inboundEndpointHelp": "Plomum autentica cada solicitud JSON firmada y comprueba su esquema de carga útil antes de iniciar esta automatización.",
           "endpoint": "Endpoint",
           "chooseEndpoint": "Elige un endpoint",
           "endpointDisabled": "{name} (desactivado)",
@@ -4383,7 +4383,7 @@
         "action": {
           "action": "Acción",
           "templateSnapshotHelp": "Este paso usa la copia de la plantilla seleccionada. Quita la plantilla si quieres escribir el contenido del documento a medida.",
-          "scheduleProviderHelp": "La selección automática usa el proveedor conectado del espacio de trabajo. Si eliges uno específico, debe estar conectado, y las reuniones externas necesitan una URL completa en Ubicación. Harly crea una reunión de video por entrevista.",
+          "scheduleProviderHelp": "La selección automática usa el proveedor conectado del espacio de trabajo. Si eliges uno específico, debe estar conectado, y las reuniones externas necesitan una URL completa en Ubicación. Plomum crea una reunión de video por entrevista.",
           "dataHelp": "Usa datos del evento o de un paso anterior. Los valores que falten se mantienen vacíos en lugar de convertirse en texto en blanco.",
           "failurePolicy": "Si este paso falla",
           "stop": "Detener la automatización",
@@ -4453,7 +4453,7 @@
           "completionResource": "Recurso de finalización",
           "packageResource": "Todas las cargas solicitadas, aceptadas",
           "documentResource": "Documento de firma completado",
-          "resourceHelp": "Elige paquete para las cargas del portal, o documento para un paso de firma. Harly concilia ambos después de un reinicio.",
+          "resourceHelp": "Elige paquete para las cargas del portal, o documento para un paso de firma. Plomum concilia ambos después de un reinicio.",
           "resource": "Recurso",
           "deadlineHours": "Plazo (horas)"
         }
@@ -4478,7 +4478,7 @@
           "notDemonstrated": "No demostrado",
           "unknown": "Desconocido"
         },
-        "scoredWithRules": "Puntuado con las reglas integradas de Harly porque el proveedor de IA no devolvió una respuesta utilizable.",
+        "scoredWithRules": "Puntuado con las reglas integradas de Plomum porque el proveedor de IA no devolvió una respuesta utilizable.",
         "aiEvaluationReady": "Evaluación con IA lista",
         "automaticEvaluationReady": "Evaluación automática lista",
         "regenerate": "Regenerar",
@@ -4493,7 +4493,7 @@
         "quantifiedEvidence": "Evidencia cuantificada",
         "strengths": "Fortalezas",
         "gaps": "Brechas",
-        "harlyAlgorithm": "Algoritmo de Harly · {model}",
+        "harlyAlgorithm": "Algoritmo de Plomum · {model}",
         "basedOnResume": "Basado en el CV y el perfil",
         "profileOnly": "Solo perfil, sin CV legible",
         "updated": "Actualizado <time></time>",
@@ -4958,8 +4958,8 @@
         "openInInbox": "Abrir en la bandeja de entrada",
         "reply": "Responder",
         "deliveryProblem": {
-          "bounced": "Este correo rebotó. La dirección no acepta correo, por lo que Harly no volverá a escribirle.",
-          "complained": "El destinatario marcó este correo como spam, por lo que Harly no volverá a escribir a esta dirección."
+          "bounced": "Este correo rebotó. La dirección no acepta correo, por lo que Plomum no volverá a escribirle.",
+          "complained": "El destinatario marcó este correo como spam, por lo que Plomum no volverá a escribir a esta dirección."
         },
         "markRead": "Marcar como leído",
         "markReadFailed": "No se pudo marcar la conversación como leída.",
@@ -5134,19 +5134,19 @@
         "subdomainPlaceholder": "Ej.: acme",
         "workableTokenLabel": "Token de acceso a la API",
         "workableTokenPlaceholder": "Token generado por un administrador",
-        "workableHelp": "Usa un token generado por un administrador, con solo el permiso <code>r_candidates</code>. Harly lee los perfiles completos y nunca guarda el token.",
+        "workableHelp": "Usa un token generado por un administrador, con solo el permiso <code>r_candidates</code>. Plomum lee los perfiles completos y nunca guarda el token.",
         "importWorkable": "Importar candidatos de Workable",
         "ashbyKeyLabel": "Clave API de Ashby",
         "ashbyKeyPlaceholder": "Clave API de Ashby",
-        "ashbyHelp": "Usa una clave generada por un administrador, con el permiso <code>candidatesRead</code>. Harly lee los perfiles completos y nunca guarda la clave.",
+        "ashbyHelp": "Usa una clave generada por un administrador, con el permiso <code>candidatesRead</code>. Plomum lee los perfiles completos y nunca guarda la clave.",
         "importAshby": "Importar candidatos de Ashby",
         "leverKeyLabel": "Clave API de Lever",
         "leverKeyPlaceholder": "Clave API de Lever",
-        "leverHelp": "Usa una clave de solo lectura con acceso a Opportunities. Harly importa los datos de los candidatos y nunca guarda la clave.",
+        "leverHelp": "Usa una clave de solo lectura con acceso a Opportunities. Plomum importa los datos de los candidatos y nunca guarda la clave.",
         "importLever": "Importar candidatos de Lever",
         "joinTokenLabel": "Token de API de JOIN",
         "joinTokenPlaceholder": "Token de API de JOIN",
-        "joinHelp": "Créalo en JOIN, en Configuración de usuario → Credenciales de API. Usa un token exclusivo con acceso a las aplicaciones. Harly lo usa una sola vez y nunca lo guarda. Se importan los perfiles de los candidatos, pero los CV adjuntos no se descargan.",
+        "joinHelp": "Créalo en JOIN, en Configuración de usuario → Credenciales de API. Usa un token exclusivo con acceso a las aplicaciones. Plomum lo usa una sola vez y nunca lo guarda. Se importan los perfiles de los candidatos, pero los CV adjuntos no se descargan.",
         "importJoin": "Importar candidatos de JOIN",
         "mapColumns": "Asignar columnas",
         "notMapped": "Sin asignar",
@@ -6017,7 +6017,7 @@
         "description": "Invita a los candidatos a responder preguntas sobre igualdad de oportunidades al final del formulario de postulación. Las respuestas son opcionales, se guardan aparte de la postulación, nunca se muestran a las personas que la evalúan y solo aparecen de forma agregada en el informe de diversidad. Si esta opción está desactivada, aún puedes activarla en puestos concretos desde su formulario de postulación.",
         "jobOverrideHint": "Cada puesto puede activar o desactivar esto en su formulario de postulación.",
         "legalBody": "Las leyes de protección de datos consideran las respuestas sobre origen étnico, salud o discapacidad como datos sensibles (categorías especiales). Según el RGPD de la UE y del Reino Unido necesitas el consentimiento explícito del candidato, que el formulario solicita, y algunos países restringen por completo las preguntas sobre origen étnico. Consulta con tu asesoría jurídica qué preguntas puedes hacer en los lugares donde contratas.",
-        "legalStorage": "Harly guarda las respuestas por separado, las elimina cuando se borra o anonimiza al candidato y solo informa de grupos de cinco o más personas.",
+        "legalStorage": "Plomum guarda las respuestas por separado, las elimina cuando se borra o anonimiza al candidato y solo informa de grupos de cinco o más personas.",
         "legalTitle": "Datos sensibles: consúltalo con tu asesoría jurídica",
         "nothingToAsk": "Activa al menos una pregunta con respuestas; de lo contrario, los candidatos no verán nada.",
         "previewTitle": "Se pregunta a los candidatos",
@@ -6079,7 +6079,7 @@
     },
     "demo": {
       "sandboxBoardRibbon": {
-        "preview": "Vista previa del entorno de demo de Harly",
+        "preview": "Vista previa del entorno de demo de Plomum",
         "expires": "caduca {time} UTC",
         "backToBuilder": "Volver al constructor",
         "candidatePortal": "Portal de candidatos"
@@ -6180,7 +6180,7 @@
         "whoCanEmbedTitle": "Quién puede insertarlo",
         "whoCanEmbedBody": "El widget y la API pública de puestos son de solo lectura y están abiertos a cualquier web, así que de momento no se pueden restringir a dominios concretos. Una clave publicable solo identifica el widget. No da acceso a datos privados.",
         "cspTitle": "Política de seguridad de contenido (CSP)",
-        "cspHelp": "Si tu sitio define una CSP, permite Harly para scripts y llamadas a la API. Añade tu host de almacenamiento a <code>connect-src</code> si los candidatos suben currículums.",
+        "cspHelp": "Si tu sitio define una CSP, permite Plomum para scripts y llamadas a la API. Añade tu host de almacenamiento a <code>connect-src</code> si los candidatos suben currículums.",
         "advanced": "Avanzado: tema con CSS o tu propio formulario de postulación",
         "cssHelp": "Sobrescribe cualquier token desde tu hoja de estilos. Tu CSS tiene prioridad sobre el color de acento de arriba.",
         "customFormHelp": "¿Prefieres tu propio código? Carga las preguntas de un puesto y envía las postulaciones con la API pública."
@@ -6194,7 +6194,7 @@
       },
       "webhooksSection": {
         "webhooksTitle": "Webhooks",
-        "sectionDescription": "Harly envía un POST HTTPS firmado a tu servidor cada vez que algo cambia, como una nueva postulación, una contratación o una entrevista. Úsalo para sincronizar tu HRIS, avisar en Slack o activar tus propias automatizaciones.",
+        "sectionDescription": "Plomum envía un POST HTTPS firmado a tu servidor cada vez que algo cambia, como una nueva postulación, una contratación o una entrevista. Úsalo para sincronizar tu HRIS, avisar en Slack o activar tus propias automatizaciones.",
         "verifySignatures": "Verificar firmas",
         "addEndpoint": "Añadir endpoint",
         "payloadReferenceQuestion": "¿Necesitas la referencia completa del payload?",
@@ -6203,12 +6203,12 @@
         "emptyDescription": "Añade la URL de tu servidor y elige los eventos que te interesan. Mostraremos el secreto de firma una sola vez para que puedas verificar cada petición.",
         "addFirstEndpoint": "Añade tu primer endpoint",
         "verifyDialogTitle": "Verificar firmas de webhooks",
-        "verifyDialogDescription": "Comprueba que cada petición procede de Harly antes de confiar en ella.",
+        "verifyDialogDescription": "Comprueba que cada petición procede de Plomum antes de confiar en ella.",
         "deleteEndpointTitle": "¿Eliminar este endpoint?",
-        "deleteEndpointDescription": "Harly dejará de enviar eventos a <code>{url}</code> y se borrará su historial de entregas. No se puede deshacer.",
+        "deleteEndpointDescription": "Plomum dejará de enviar eventos a <code>{url}</code> y se borrará su historial de entregas. No se puede deshacer.",
         "deleteEndpoint": "Eliminar endpoint",
         "rotateSecretTitle": "¿Regenerar el secreto de firma?",
-        "rotateSecretDescription": "El secreto anterior dejará de funcionar de inmediato. Actualiza ya tu servidor con el nuevo, o rechazará las peticiones de Harly.",
+        "rotateSecretDescription": "El secreto anterior dejará de funcionar de inmediato. Actualiza ya tu servidor con el nuevo, o rechazará las peticiones de Plomum.",
         "rotateSecret": "Regenerar secreto",
         "newSigningSecret": "Nuevo secreto de firma",
         "endpointCreated": "Endpoint creado",
@@ -6254,7 +6254,7 @@
         "pickOneEvent": "Elige al menos un evento al que suscribirte.",
         "endpointUpdated": "Endpoint actualizado",
         "createEndpointFailed": "No se pudo crear el endpoint.",
-        "endpointFormDescription": "Harly enviará un POST con un payload JSON a esta URL por cada evento que selecciones.",
+        "endpointFormDescription": "Plomum enviará un POST con un payload JSON a esta URL por cada evento que selecciones.",
         "endpointUrl": "URL del endpoint",
         "endpointUrlPlaceholder": "https://example.com/webhooks/plomum",
         "endpointUrlHelp": "Debe ser una dirección HTTPS pública. Las direcciones privadas y locales están bloqueadas.",
@@ -6272,11 +6272,11 @@
         "signingSecret": "Clave de firma",
         "savedSecret": "He guardado la clave",
         "languageLabel": "Idioma",
-        "step1": "Lee la cabecera <code>X-Harly-Signature-256</code>. Tiene este formato: <code>t=1735689600,v1=9f2c…</code>.",
+        "step1": "Lee la cabecera <code>X-Plomum-Signature-256</code>. Tiene este formato: <code>t=1735689600,v1=9f2c…</code>.",
         "step2": "Calcula <code>HMAC-SHA256</code> con tu clave de firma sobre <code>{payload}</code>, en hexadecimal. Usa el cuerpo sin procesar, no el JSON serializado de nuevo.",
         "step3": "Compara con <code>v1</code> en tiempo constante y rechaza las marcas de tiempo de más de 5 minutos.",
         "deliveryRules": "Reglas de entrega",
-        "deliveryRulesBody": "Responde con cualquier estado 2xx en menos de 10 segundos. Los envíos fallidos se reintentan con demoras crecientes, de 1 minuto a 24 horas, y después se marcan como fallidos. Otras cabeceras: <code>X-Harly-Event</code> y <code>X-Harly-Delivery</code> (úsala para evitar duplicados).",
+        "deliveryRulesBody": "Responde con cualquier estado 2xx en menos de 10 segundos. Los envíos fallidos se reintentan con demoras crecientes, de 1 minuto a 24 horas, y después se marcan como fallidos. Otras cabeceras: <code>X-Plomum-Event</code> y <code>X-Plomum-Delivery</code> (úsala para evitar duplicados).",
         "deliveryHistory": "Historial de envíos",
         "latestSummary": "Últimos {total}: {success} entregados",
         "loadingDeliveries": "Cargando envíos",
@@ -6310,7 +6310,7 @@
         "description": "Documentos reutilizables con los datos del candidato ya rellenados. Genera uno a mano para un candidato o deja que un flujo lo cree automáticamente. Los PDF generados se guardan en tu biblioteca.",
         "newTemplate": "Nueva plantilla",
         "emptyTitle": "Crea tu primer documento reutilizable",
-        "emptyDescription": "Úsalo para ofertas, acuerdos, paquetes de incorporación o cualquier PDF que quieras que Harly genere y envíe para firma.",
+        "emptyDescription": "Úsalo para ofertas, acuerdos, paquetes de incorporación o cualquier PDF que quieras que Plomum genere y envíe para firma.",
         "createTemplate": "Crear plantilla",
         "columnName": "Nombre",
         "columnPdfTitle": "Título del PDF",
@@ -6489,7 +6489,7 @@
       },
       "recordOfflineSignatureDialog": {
         "title": "Registrar una firma recogida fuera de la plataforma",
-        "description": "Úsalo cuando el documento se firmó fuera de Harly, por ejemplo en persona. Se guarda como tu certificación, no como evidencia verificada, y no se puede deshacer.",
+        "description": "Úsalo cuando el documento se firmó fuera de Plomum, por ejemplo en persona. Se guarda como tu certificación, no como evidencia verificada, y no se puede deshacer.",
         "noteLabel": "¿Cómo y cuándo se firmó?",
         "notePlaceholder": "Firmado en persona el 4 de marzo, escaneo guardado en el expediente del candidato.",
         "fallbackError": "No se pudo registrar la firma.",
@@ -6767,7 +6767,7 @@
         "signatureHint": "Dibuja o escribe la firma que quieres colocar en el documento.",
         "consentTitle": "Confirma tu intención de firmar",
         "consentBody": "Confirmo que esta es mi firma y acepto firmar este documento electrónicamente.",
-        "recordsNote": "Harly registra tu intención de firma, tu consentimiento, el hash del documento, la fecha y hora, la posición de las firmas y la integridad del archivo.",
+        "recordsNote": "Plomum registra tu intención de firma, tu consentimiento, el hash del documento, la fecha y hora, la posición de las firmas y la integridad del archivo.",
         "placedSignatures": "Firmas colocadas",
         "signatureChip": "Firma {index}",
         "pageChip": "p. {page}",
@@ -7004,7 +7004,7 @@
       },
       "suppressions": {
         "title": "Direcciones suprimidas",
-        "description": "Harly no envía correos a estas direcciones. Las direcciones que rebotaron o marcaron un mensaje como spam se bloquean para todos los correos; las que cancelaron la suscripción, solo para correos masivos y automáticos. Quita una dirección para volver a intentarlo.",
+        "description": "Plomum no envía correos a estas direcciones. Las direcciones que rebotaron o marcaron un mensaje como spam se bloquean para todos los correos; las que cancelaron la suscripción, solo para correos masivos y automáticos. Quita una dirección para volver a intentarlo.",
         "empty": "No hay direcciones suprimidas.",
         "remove": "Quitar",
         "reasons": {
@@ -7088,7 +7088,7 @@
           "screening": "Preselección",
           "stage_change": "Cambio de etapa"
         },
-        "typeDescriptionAutomatic": "Automática: revisa la vista previa y actívala para reemplazar el correo predeterminado de Harly en este evento.",
+        "typeDescriptionAutomatic": "Automática: revisa la vista previa y actívala para reemplazar el correo predeterminado de Plomum en este evento.",
         "typeDescriptionManual": "Solo manual: úsala al redactar un correo para un candidato.",
         "starters": {
           "interviewInvitation": {
@@ -7124,7 +7124,7 @@
         "hideStarters": "Ocultar plantillas base",
         "useStarter": "Usar plantilla base",
         "newTemplate": "Nueva plantilla",
-        "automaticNotice": "Las plantillas automáticas pueden reemplazar los correos de eventos de Harly cuando las actives. Revisa la vista previa antes de activarlas. Las plantillas generales y de preselección son para contacto manual.",
+        "automaticNotice": "Las plantillas automáticas pueden reemplazar los correos de eventos de Plomum cuando las actives. Revisa la vista previa antes de activarlas. Las plantillas generales y de preselección son para contacto manual.",
         "startFromTemplate": "Empieza desde una plantilla",
         "startFromTemplateHelp": "Elige un punto de partida y personalízalo para tu espacio de trabajo.",
         "emptyTitle": "Escribe una vez, envía muchas veces",
@@ -7287,7 +7287,7 @@
         "backToCareers": "← Empleo",
         "careers": "Empleo",
         "website": "Sitio web",
-        "poweredBy": "Con tecnología de <harly>Harly</harly>",
+        "poweredBy": "Con tecnología de <harly>Plomum</harly>",
         "copyright": "© {year} {workspaceName}",
         "noPagesTitle": "Todavía no hay páginas legales publicadas",
         "noPagesDescription": "{workspaceName} no ha publicado documentos legales. Vuelve más tarde.",
@@ -7306,7 +7306,7 @@
         "backToCareers": "← Empleo",
         "careers": "Empleo",
         "website": "Sitio web",
-        "poweredBy": "Con tecnología de <harly>Harly</harly>",
+        "poweredBy": "Con tecnología de <harly>Plomum</harly>",
         "copyright": "© {year} {workspaceName}",
         "otherPages": "Otras páginas legales"
       }
@@ -7329,7 +7329,7 @@
         "application": "Postulación",
         "noApplicationLinked": "Ninguna postulación vinculada",
         "linkCandidateFirst": "Vincula antes un candidato",
-        "aiHeading": "Harly AI",
+        "aiHeading": "Plomum AI",
         "reviewBeforeUsing": "Revisa antes de usarlo",
         "working": "Procesando…",
         "summarizeConversation": "Resumir conversación",
@@ -7377,7 +7377,7 @@
         "today": "Hoy",
         "yesterday": "Ayer",
         "you": "Tú",
-        "automated": "Harly · automático",
+        "automated": "Plomum · automático",
         "messageLabel": "{label}, {time}",
         "noContent": "El mensaje no tiene contenido.",
         "noPlainText": "No se incluyó el cuerpo en texto plano.",
@@ -7456,11 +7456,11 @@
           "connectDescription": "Elige un buzón compartido o respuestas en hilo en Ajustes de correo. Una vez conectado, las respuestas de los candidatos se convierten en conversaciones aquí.",
           "setUp": "Configurar correo entrante",
           "readyTitle": "Tu bandeja de entrada está lista",
-          "readyDescription": "Ningún candidato ha respondido todavía. Cuando respondan a un correo de Harly, el mensaje aparecerá aquí automáticamente.",
+          "readyDescription": "Ningún candidato ha respondido todavía. Cuando respondan a un correo de Plomum, el mensaje aparecerá aquí automáticamente.",
           "sendTitle": "Envía un correo",
-          "sendDescription": "Contacta a un candidato desde Harly.",
+          "sendDescription": "Contacta a un candidato desde Plomum.",
           "repliesTitle": "Respuestas de candidatos",
-          "repliesDescription": "Su respuesta llega a tu dirección de Harly.",
+          "repliesDescription": "Su respuesta llega a tu dirección de Plomum.",
           "reviewTitle": "Revísalo aquí",
           "reviewDescription": "La conversación aparece en esta bandeja de entrada."
         },
@@ -7546,13 +7546,13 @@
         "terminalHint": "Terminal",
         "tabOthers": "Gemini, Grok y otros",
         "claudeStep1": "Abre Claude y luego <b>Configuración → Conectores → Añadir conector personalizado</b>.",
-        "claudeStep2": "Ponle el nombre Harly y pega la URL del servidor de arriba.",
-        "claudeStep3": "Elige <b>Conectar</b> e inicia sesión con tu cuenta de Harly. En los planes Team y Enterprise, un propietario añade el conector una sola vez en la configuración de la organización. Después, cada persona se conecta con su propia cuenta.",
+        "claudeStep2": "Ponle el nombre Plomum y pega la URL del servidor de arriba.",
+        "claudeStep3": "Elige <b>Conectar</b> e inicia sesión con tu cuenta de Plomum. En los planes Team y Enterprise, un propietario añade el conector una sola vez en la configuración de la organización. Después, cada persona se conecta con su propia cuenta.",
         "chatgptStep1": "Abre ChatGPT y luego <b>Configuración → Conectores</b>. Si no ves Crear, activa el modo desarrollador en Avanzado.",
         "chatgptStep2": "Elige <b>Crear</b>, pega la URL del servidor de arriba y selecciona OAuth como método de inicio de sesión.",
-        "chatgptStep3": "Inicia sesión con tu cuenta de Harly cuando ChatGPT abra la página de consentimiento.",
-        "claudeCodeThen": "Luego ejecuta <code>/mcp</code> dentro de Claude Code y elige Harly para iniciar sesión.",
-        "cursorIntro": "Añade esto a <code>~/.cursor/mcp.json</code> (o a <code>.cursor/mcp.json</code> del proyecto), luego abre Configuración de Cursor → MCP e inicia sesión en Harly.",
+        "chatgptStep3": "Inicia sesión con tu cuenta de Plomum cuando ChatGPT abra la página de consentimiento.",
+        "claudeCodeThen": "Luego ejecuta <code>/mcp</code> dentro de Claude Code y elige Plomum para iniciar sesión.",
+        "cursorIntro": "Añade esto a <code>~/.cursor/mcp.json</code> (o a <code>.cursor/mcp.json</code> del proyecto), luego abre Configuración de Cursor → MCP e inicia sesión en Plomum.",
         "vscodeIntro": "Añade esto a <code>.vscode/mcp.json</code> (o ejecuta <b>MCP: Add Server</b> y elige HTTP), luego inicia el servidor e inicia sesión.",
         "otherIntro": "Funciona cualquier cliente que admita servidores MCP remotos (HTTP en streaming) con OAuth. Añade un servidor MCP personalizado o remoto, pega la URL de arriba e inicia sesión cuando se te pida. No necesitas clave de API.",
         "scopesNone": "Sin acceso",
@@ -7572,7 +7572,7 @@
         "statusOn": "Activado",
         "statusOff": "Desactivado",
         "title": "Conecta un agente de IA",
-        "description": "Permite que Claude, ChatGPT, Cursor y otras apps MCP trabajen en {workspace} con tus propios permisos. Inicias sesión con tu cuenta de Harly, así que no hay ninguna clave de API que copiar.",
+        "description": "Permite que Claude, ChatGPT, Cursor y otras apps MCP trabajen en {workspace} con tus propios permisos. Inicias sesión con tu cuenta de Plomum, así que no hay ninguna clave de API que copiar.",
         "disabledTitle": "El acceso de agentes de IA está desactivado",
         "disabledAdmin": "Nadie puede conectar ni usar agentes de IA hasta que lo vuelvas a activar más abajo.",
         "disabledMember": "Un administrador desactivó el acceso de agentes de IA para este espacio de trabajo.",
@@ -7584,7 +7584,7 @@
         "connectedAppsTitle": "Apps conectadas",
         "yourConnectedAppsTitle": "Tus apps conectadas",
         "connectedAppsAdminDesc": "Cada conexión activa de este espacio de trabajo. Revocar una cierra la sesión de esa app de inmediato.",
-        "connectedAppsMemberDesc": "Apps en las que has iniciado sesión en Harly. Revoca las que ya no uses.",
+        "connectedAppsMemberDesc": "Apps en las que has iniciado sesión en Plomum. Revoca las que ya no uses.",
         "noAppsTitle": "Todavía no hay apps conectadas",
         "noAppsHelp": "Añade la URL del servidor de arriba a una app de IA e inicia sesión. Aparecerá aquí.",
         "controlsTitle": "Controles del espacio de trabajo",
@@ -7675,7 +7675,7 @@
         "respondByHelp": "El candidato tiene hasta el final de este día ({timeZone}) para responder.",
         "letterTemplate": "Plantilla de carta (opcional)",
         "defaultLetter": "Carta estándar",
-        "letterTemplateHelp": "Opcional. Sin plantilla, Harly usa la carta estándar generada con las condiciones de la oferta.",
+        "letterTemplateHelp": "Opcional. Sin plantilla, Plomum usa la carta estándar generada con las condiciones de la oferta.",
         "supersedes": "Reemplaza a",
         "supersedesNone": "Una oferta nueva",
         "supersedesOption": "{title} ({status})",
@@ -7929,11 +7929,11 @@
         "rankFailed": "No se pudo ordenar a los candidatos.",
         "rankFailedRetry": "No se pudo ordenar a los candidatos. Inténtalo de nuevo en unos minutos.",
         "evaluationUnavailable": "La evaluación automática no está disponible ahora mismo.",
-        "fellBackWarning": "{fellBack} de {total} se han puntuado con las reglas integradas de Harly, porque el proveedor de IA no devolvió una respuesta válida. Inténtalo de nuevo en un momento.",
+        "fellBackWarning": "{fellBack} de {total} se han puntuado con las reglas integradas de Plomum, porque el proveedor de IA no devolvió una respuesta válida. Inténtalo de nuevo en un momento.",
         "scoredOnly": "{count, plural, one {Puntuado # candidato} other {Puntuados # candidatos}}",
         "scoredWithFailures": "{count, plural, one {Puntuado # candidato · {failed} con error} other {Puntuados # candidatos · {failed} con error}}",
         "everyoneScored": "Todos los candidatos ya están puntuados.",
-        "heading": "Harly puede sugerir un orden",
+        "heading": "Plomum puede sugerir un orden",
         "allRated": "{count, plural, one {Se ha valorado # candidato activo. La decisión final es tuya.} other {Se han valorado # candidatos activos. La decisión final es tuya.}}",
         "notRatedYet": "{unscored} de {total} sin valorar todavía para {jobTitle}.",
         "evaluating": "Evaluando…",
@@ -7942,12 +7942,12 @@
         "hideSuggestedOrder": "Ocultar orden sugerido",
         "showSuggestedOrder": "Mostrar orden sugerido",
         "notEvaluated": "Sin evaluar",
-        "scoreSourceRules": "Algoritmo de Harly {version}",
+        "scoreSourceRules": "Algoritmo de Plomum {version}",
         "automaticEvaluation": "Evaluación automática",
         "scoreTitle": "{source}. {basis}",
         "basedOnResume": "Basada en el CV y el perfil",
         "profileOnly": "Solo perfil. No hay CV legible",
-        "basisNote": "Basada en el CV y las respuestas de cada candidato para este puesto. Harly puede equivocarse. La decisión es tuya.",
+        "basisNote": "Basada en el CV y las respuestas de cada candidato para este puesto. Plomum puede equivocarse. La decisión es tuya.",
         "dismiss": "Ocultar hasta que haya más candidatos por valorar"
       },
       "PipelineJobSelect": {
@@ -8132,7 +8132,7 @@
         "hintOne": "Desactivado por defecto. No se envía nada si no lo activas.",
         "hintMany": "Desactivado por defecto. No se envía nada si no lo marcas.",
         "templateLabel": "Plantilla",
-        "builtInTemplate": "Correo de actualización de etapa de Harly",
+        "builtInTemplate": "Correo de actualización de etapa de Plomum",
         "subjectLabel": "Asunto",
         "subjectExampleLabel": "Asunto (primer candidato)",
         "cancel": "Cancelar",
@@ -8468,8 +8468,8 @@
         "notEmailed": "No se envía correo al candidato sobre esta decisión.",
         "template": "Plantilla",
         "templateDefault": "{name} · Predeterminada",
-        "builtInTemplate": "Rechazo estándar de Harly",
-        "builtInTemplateDefault": "Rechazo estándar de Harly · Predeterminada",
+        "builtInTemplate": "Rechazo estándar de Plomum",
+        "builtInTemplateDefault": "Rechazo estándar de Plomum · Predeterminada",
         "hidePreview": "Ocultar vista previa",
         "previewEmail": "Vista previa del correo",
         "loadingPreview": "Cargando vista previa…",
@@ -8595,7 +8595,7 @@
         },
         "footer": "{openRoles} vacantes abiertas (actuales) · {candidates} candidatos registrados (histórico) · {applications} postulaciones y {hires} contrataciones en los últimos 12 meses.",
         "csv": {
-          "title": "Informe de contratación de Harly",
+          "title": "Informe de contratación de Plomum",
           "range": "Periodo",
           "timeZone": "Zona horaria",
           "generatedAt": "Generado el (UTC)",
@@ -8989,7 +8989,7 @@
           "intro": "Configura los ajustes de tu proveedor de identidad (IdP) para el SSO con SAML.",
           "metadata": "Metadatos XML del IdP (recomendado)",
           "metadataPlaceholder": "Pega el XML de EntityDescriptor de tu proveedor de identidad",
-          "metadataHint": "Harly obtiene el emisor, la URL de SSO y el certificado de firma a partir de este documento.",
+          "metadataHint": "Plomum obtiene el emisor, la URL de SSO y el certificado de firma a partir de este documento.",
           "entryPoint": "Punto de entrada (URL de SSO)",
           "entryPointPlaceholder": "https://idp.ejemplo.com/sso",
           "privateKey": "Clave privada del SP (solo si tu IdP la requiere)",
@@ -9044,7 +9044,7 @@
         "invalidCode": "Código incorrecto. Inténtalo de nuevo",
         "disabledToast": "Autenticación en dos pasos desactivada",
         "backupCodesCopied": "Códigos de respaldo copiados",
-        "backupFileContents": "Códigos de respaldo de autenticación en dos pasos de Harly\nCada código funciona una sola vez.\n\n{codes}\n",
+        "backupFileContents": "Códigos de respaldo de autenticación en dos pasos de Plomum\nCada código funciona una sola vez.\n\n{codes}\n",
         "configureHelp": "Escanea este código QR con tu app de autenticación (Authy, Google Authenticator, 1Password…) e introduce después el código de 6 dígitos para confirmar la configuración.",
         "backupCodes": "Códigos de respaldo",
         "copy": "Copiar",
@@ -9233,7 +9233,7 @@
         "active": "Activa",
         "paused": "En pausa",
         "usingHeuristics": "Usando heurísticas",
-        "description": "Usa tu propia clave de proveedor para impulsar el análisis de currículums y la redacción de descripciones de puesto. Sin ella, Harly recurre a heurísticas integradas y rápidas.",
+        "description": "Usa tu propia clave de proveedor para impulsar el análisis de currículums y la redacción de descripciones de puesto. Sin ella, Plomum recurre a heurísticas integradas y rápidas.",
         "manage": "Gestionar",
         "configureAi": "Configurar IA",
         "enableAi": "Activar IA",
@@ -9267,7 +9267,7 @@
         "connectProviderToEnable": "Conecta un proveedor para activar esto.",
         "enableAiToEnable": "Activa la IA arriba para activar esto.",
         "worksWithProvider": "Compatible con tu proveedor",
-        "worksWithProviderDescription": "Usa una clave de cualquier proveedor principal, ejecuta un modelo local con Ollama o apunta Harly a cualquier endpoint compatible con OpenAI. Las claves se cifran en reposo.",
+        "worksWithProviderDescription": "Usa una clave de cualquier proveedor principal, ejecuta un modelo local con Ollama o apunta Plomum a cualquier endpoint compatible con OpenAI. Las claves se cifran en reposo.",
         "connected": "Conectado",
         "hundredsOfModels": "Cientos de modelos",
         "yourEndpoint": "Tu endpoint",
@@ -9288,11 +9288,11 @@
         "keyNotNeeded": "Déjalo en blanco si no hace falta clave",
         "getKey": "Obtener una clave",
         "connectOpenRouter": "Conectar con OpenRouter",
-        "connectOpenRouterHint": "Inicia sesión en OpenRouter y Harly guardará una clave de tu propia cuenta. El uso se factura a tus créditos de OpenRouter.",
+        "connectOpenRouterHint": "Inicia sesión en OpenRouter y Plomum guardará una clave de tu propia cuenta. El uso se factura a tus créditos de OpenRouter.",
         "useDefaultEndpoint": "Usar el endpoint predeterminado",
         "customApiEndpoint": "Endpoint de API personalizado",
         "apiEndpoint": "Endpoint de API",
-        "enableAiHint": "Cuando está desactivada, Harly usa solo heurísticas.",
+        "enableAiHint": "Cuando está desactivada, Plomum usa solo heurísticas.",
         "testConnection": "Probar conexión",
         "connectionOk": "Conexión correcta",
         "connectionFailed": "La conexión falló.",
@@ -9306,7 +9306,7 @@
         "cancel": "Cancelar",
         "saveChanges": "Guardar cambios",
         "endpointLocalEnabled": "Los endpoints locales y de red local están activados en este servidor (<code>HARLY_ALLOW_LOCAL_LLM=1</code>).",
-        "endpointLocalDisabled": "Los endpoints locales y de red local están desactivados en este servidor. Define <code>HARLY_ALLOW_LOCAL_LLM=1</code> en el entorno del servidor y reinicia Harly para usar Ollama, LM Studio o vLLM.",
+        "endpointLocalDisabled": "Los endpoints locales y de red local están desactivados en este servidor. Define <code>HARLY_ALLOW_LOCAL_LLM=1</code> en el entorno del servidor y reinicia Plomum para usar Ollama, LM Studio o vLLM.",
         "endpointProxyOnly": "Úsalo para una pasarela o un proxy (LiteLLM, Azure API Management) o para un servidor de modelos como Ollama, LM Studio o vLLM.",
         "endpointProviderProxy": "Úsalo para tu propio proxy o pasarela delante de {provider}. Los hosts fuera del dominio propio de {provider} se rechazan; para esos casos, elige compatible con OpenAI.",
         "onWithModel": "Activada",
@@ -9320,16 +9320,16 @@
         "name": "Nombre",
         "nameDescription": "Hasta {max} caracteres. Se muestra en el lanzador, en el panel y en el menú de comandos.",
         "avatar": "Avatar",
-        "avatarDescription": "Usa la marca de Harly o sube tu propia imagen cuadrada (PNG, JPG, SVG o WEBP, hasta 5 MB).",
-        "harlyMark": "Marca de Harly",
+        "avatarDescription": "Usa la marca de Plomum o sube tu propia imagen cuadrada (PNG, JPG, SVG o WEBP, hasta 5 MB).",
+        "harlyMark": "Marca de Plomum",
         "upload": "Subir",
         "removeImage": "Quitar imagen",
         "dropzoneHint": "Imagen cuadrada · PNG, JPG, SVG o WEBP",
-        "missingUpload": "Sube una imagen o vuelve a la marca de Harly.",
-        "poweredByTitle": "Mostrar “Con tecnología de Harly”",
+        "missingUpload": "Sube una imagen o vuelve a la marca de Plomum.",
+        "poweredByTitle": "Mostrar “Con tecnología de Plomum”",
         "poweredByDescription": "Añade una pequeña atribución debajo del cuadro de mensajes cuando el asistente tiene un nombre personalizado.",
-        "poweredByAriaLabel": "Mostrar “Con tecnología de Harly”",
-        "poweredBy": "Con tecnología de Harly",
+        "poweredByAriaLabel": "Mostrar “Con tecnología de Plomum”",
+        "poweredBy": "Con tecnología de Plomum",
         "preview": "Vista previa",
         "previewGroup": "Vista previa de {name}"
       },
@@ -9501,7 +9501,7 @@
         "iconAndName": "Icono y nombre",
         "fullLogo": "Logotipo completo",
         "identityTitle": "Identidad",
-        "identityDescription": "Logotipo y nombre que se muestran en Harly y en tu página de empleo.",
+        "identityDescription": "Logotipo y nombre que se muestran en Plomum y en tu página de empleo.",
         "logoHint": "Logotipo cuadrado · PNG, JPG, SVG o WEBP",
         "companyName": "Nombre de la empresa",
         "companyNameHelp": "Logotipo cuadrado. Se usa como icono de la app y como avatar.",
@@ -9525,8 +9525,8 @@
         "taglineHelp": "Opcional. Se muestra en tu página de empleo pública.",
         "defaultBanner": "Banner predeterminado",
         "defaultBannerHint": "Banner de respaldo para tu página de empleo · 1500×500",
-        "hideHarlyTitle": "Quitar la marca de Harly",
-        "hideHarlyDescription": "Oculta “Con tecnología de Harly” en todo lo que ven los candidatos: página de empleo, páginas de ofertas, formulario de solicitud, portal del candidato y su acceso, páginas legales, página de firma y correos.",
+        "hideHarlyTitle": "Quitar la marca de Plomum",
+        "hideHarlyDescription": "Oculta “Con tecnología de Plomum” en todo lo que ven los candidatos: página de empleo, páginas de ofertas, formulario de solicitud, portal del candidato y su acceso, páginas legales, página de firma y correos.",
         "saveBrand": "Guardar marca"
       },
       "discordConnectPanel": {
@@ -9586,10 +9586,10 @@
         "emailEnabled": "Correo activado",
         "emailDisabled": "Correo desactivado",
         "title": "Envío de correos",
-        "description": "Envía correos a candidatos y reclutadores desde tu propio dominio con Resend o SMTP. Si no lo configuras, Harly envía desde una dirección compartida.",
+        "description": "Envía correos a candidatos y reclutadores desde tu propio dominio con Resend o SMTP. Si no lo configuras, Plomum envía desde una dirección compartida.",
         "statusConnected": "Conectado",
         "statusDisabled": "Desactivado",
-        "statusHarlyDefault": "Predeterminado de Harly",
+        "statusHarlyDefault": "Predeterminado de Plomum",
         "statusNotConnected": "No conectado",
         "manage": "Administrar",
         "connect": "Conectar",
@@ -9625,7 +9625,7 @@
         "useTls": "Usar TLS",
         "useTlsDescription": "Actívalo para el puerto 465. Déjalo desactivado para 587/25 (STARTTLS).",
         "enable": "Activar",
-        "enableDescription": "Si está desactivado, Harly envía desde su dirección compartida.",
+        "enableDescription": "Si está desactivado, Plomum envía desde su dirección compartida.",
         "testConnection": "Probar conexión",
         "sendTestEmail": "Enviar correo de prueba"
       },
@@ -9655,7 +9655,7 @@
         "saved": "Configuración de DocuSeal guardada",
         "manageConnection": "Administrar conexión",
         "connectDocuSeal": "Conectar DocuSeal",
-        "description": "Conecta Harly con tu instancia de DocuSeal autoalojada. El token de API se cifra en reposo y no se vuelve a mostrar.",
+        "description": "Conecta Plomum con tu instancia de DocuSeal autoalojada. El token de API se cifra en reposo y no se vuelve a mostrar.",
         "docsLink": "Documentación de DocuSeal",
         "instanceUrl": "URL de la instancia",
         "instanceUrlHelp": "URL base de tu instancia de DocuSeal (sin /api).",
@@ -10061,7 +10061,7 @@
         "chipImages": "imágenes",
         "chipNoToolCalling": "sin llamadas a herramientas",
         "chipDeprecated": "obsoleto",
-        "toolCallingWarning": "Este modelo no admite llamadas a herramientas. Harly AI usa herramientas para leer y actualizar tu proceso de selección, así que podría no funcionar bien con él."
+        "toolCallingWarning": "Este modelo no admite llamadas a herramientas. Plomum AI usa herramientas para leer y actualizar tu proceso de selección, así que podría no funcionar bien con él."
       },
       "microsoftTeamsConnectPanel": {
         "connected": "Conectado",
@@ -10217,7 +10217,7 @@
         "notConfigured": "Sin configurar",
         "lastSyncError": "Último error de sincronización del buzón: {error}",
         "formTitle": "Configura el correo entrante de candidatos",
-        "formDescription": "Elige cómo recibe Harly las respuestas. Un buzón compartido te permite leer y enviar desde la Bandeja de entrada; las respuestas en hilo importan los mensajes nuevos a través de Resend o Postmark.",
+        "formDescription": "Elige cómo recibe Plomum las respuestas. Un buzón compartido te permite leer y enviar desde la Bandeja de entrada; las respuestas en hilo importan los mensajes nuevos a través de Resend o Postmark.",
         "saveChanges": "Guardar cambios",
         "routeLabel": "Ruta de respuestas",
         "routeSharedMailbox": "Buzón compartido (IMAP + SMTP)",
@@ -10248,7 +10248,7 @@
         "testImap": "Probar conexión IMAP",
         "storedSecretPlaceholder": "•••••••• (guardada; déjalo en blanco para conservarla)",
         "provider": "Proveedor",
-        "replyDomainHelp": "Apunta un registro MX de este dominio a tu proveedor. Harly asigna a cada aplicación su propia dirección de respuesta bajo este dominio.",
+        "replyDomainHelp": "Apunta un registro MX de este dominio a tu proveedor. Plomum asigna a cada aplicación su propia dirección de respuesta bajo este dominio.",
         "basicAuthPassword": "Contraseña de autenticación básica",
         "webhookSigningSecret": "Secreto de firma del webhook",
         "basicAuthPlaceholder": "Configúrala como contraseña de Basic Auth de la URL",
@@ -10402,7 +10402,7 @@
         "configureSlack": "Configurar Slack",
         "configureDescription": "Conectado a {teamName}. Elige un canal y los eventos.",
         "loadChannels": "Cargar canales de Slack",
-        "noChannels": "No se encontraron canales. Primero invita al bot de Harly a un canal.",
+        "noChannels": "No se encontraron canales. Primero invita al bot de Plomum a un canal.",
         "selectedChannel": "Seleccionado: <b>#{channelName}</b>",
         "notifyOn": "Notificar sobre",
         "enable": "Activar",
@@ -10514,10 +10514,10 @@
       },
       "integrationSetupGuide": {
         "title": "Cómo activarla",
-        "description": "Esta integración se configura en el servidor, no en el navegador. Quien administra esta instalación de Harly puede activarla.",
+        "description": "Esta integración se configura en el servidor, no en el navegador. Quien administra esta instalación de Plomum puede activarla.",
         "stepVariables": "Define estas variables de entorno:",
         "stepCallback": "Registra esta URL de redirección en el proveedor:",
-        "stepRestart": "Reinicia Harly. Esta página mostrará entonces el botón de conexión.",
+        "stepRestart": "Reinicia Plomum. Esta página mostrará entonces el botón de conexión.",
         "copy": "Copiar {value}",
         "docs": "Referencia de configuración"
       },
@@ -10525,7 +10525,7 @@
         "connected": "OpenRouter conectado. La clave se guarda cifrada.",
         "errors": {
           "denied": "No se concedió el acceso a OpenRouter. Inténtalo de nuevo.",
-          "unauthorized": "Inicia sesión en Harly primero e inténtalo de nuevo.",
+          "unauthorized": "Inicia sesión en Plomum primero e inténtalo de nuevo.",
           "forbidden": "No tienes permiso para cambiar los ajustes de IA.",
           "no_workspace": "No hay ningún espacio de trabajo disponible para esta cuenta.",
           "invalid_state": "La solicitud de conexión caducó o no es válida. Empieza de nuevo.",
@@ -10642,12 +10642,12 @@
           },
           "evaluationCompleted": {
             "label": "Evaluación con IA completada",
-            "blurb": "Harly termina de puntuar la postulación de un candidato.",
+            "blurb": "Plomum termina de puntuar la postulación de un candidato.",
             "phrase": "se completa una evaluación con IA"
           },
           "webhookReceived": {
             "label": "Webhook recibido",
-            "blurb": "Un sistema externo envía un evento autenticado a Harly.",
+            "blurb": "Un sistema externo envía un evento autenticado a Plomum.",
             "phrase": "se recibe un webhook"
           },
           "applicationWithdrawn": {
@@ -10892,7 +10892,7 @@
           },
           "sendDocumentForSignature": {
             "label": "Enviar para firma",
-            "blurb": "Invita al candidato a firmar un PDF en el portal de Harly.",
+            "blurb": "Invita al candidato a firmar un PDF en el portal de Plomum.",
             "fields": {
               "documentId": "Documento existente para firmar",
               "documentRequestId": "Solicitud subida en un paso anterior",
@@ -10999,12 +10999,12 @@
           },
           "sendInAppAlert": {
             "label": "Crear alerta en la app",
-            "blurb": "Avisa a un miembro del equipo dentro de Harly con una alerta persistente y sin duplicados.",
+            "blurb": "Avisa a un miembro del equipo dentro de Plomum con una alerta persistente y sin duplicados.",
             "fields": {
               "recipientUserId": "Destinatario",
               "title": "Título de la alerta",
               "body": "Mensaje",
-              "href": "Ruta en Harly"
+              "href": "Ruta en Plomum"
             },
             "placeholders": {
               "title": "Revisar este candidato",
@@ -11456,7 +11456,7 @@
           "paperCopy": "Puedes pedir al remitente una copia en papel o firmar en papel. Si lo haces, detente aquí y rechaza más abajo.",
           "withdraw": "Puedes retirar tu consentimiento antes de firmar cerrando esta página o eligiendo Rechazar. Retirarlo después de firmar no anula la firma.",
           "requirements": "Necesitas un dispositivo con un navegador actual y una dirección de correo para recibir tu copia.",
-          "evidence": "Harly registra la hora, tu dirección IP y tu navegador, la huella digital del documento y lo que hayas introducido, como prueba de tu firma."
+          "evidence": "Plomum registra la hora, tu dirección IP y tu navegador, la huella digital del documento y lo que hayas introducido, como prueba de tu firma."
         },
         "statement": "He leído la información anterior. Acepto usar una firma electrónica y recibir este documento por medios electrónicos, y confirmo que la firma que añado es mía."
       }
@@ -12155,7 +12155,7 @@
           "jobClosed": "Un puesto se cierra.",
           "mailReceived": "Llega un correo al hilo de un candidato.",
           "evaluationCompleted": "Termina una evaluación de IA.",
-          "webhookReceived": "Harly recibe un payload en un webhook entrante.",
+          "webhookReceived": "Plomum recibe un payload en un webhook entrante.",
           "applicationWithdrawn": "Se retira una postulación.",
           "interviewNoShow": "Un candidato no se presenta a una entrevista.",
           "offerCreated": "Se redacta una oferta.",
@@ -12236,11 +12236,11 @@
       },
       "possibleDuplicateCandidate": {
         "title": "Posible candidato duplicado",
-        "body": "Harly AI encontró una posible coincidencia con {names}."
+        "body": "Plomum AI encontró una posible coincidencia con {names}."
       },
       "scheduledReportFailing": {
         "title": "Scheduled report keeps failing: {name}",
-        "body": "The last {failures} runs failed. Harly keeps retrying; check the schedule in Reports."
+        "body": "The last {failures} runs failed. Plomum keeps retrying; check the schedule in Reports."
       },
       "jobApprovalRequested": {
         "title": "Aprobación solicitada: {jobTitle}",
@@ -12407,15 +12407,15 @@
       },
       "emailDeliveryFailed": {
         "title": "No se pudo entregar el correo a {recipient}",
-        "body": "Harly lo intentó varias veces durante varias horas y desistió. Revisa el registro de entregas."
+        "body": "Plomum lo intentó varias veces durante varias horas y desistió. Revisa el registro de entregas."
       },
       "emailBounced": {
         "title": "El correo a {recipient} rebotó",
-        "body": "La dirección no acepta correo. Harly no le volverá a escribir hasta que la quites de la lista de supresión."
+        "body": "La dirección no acepta correo. Plomum no le volverá a escribir hasta que la quites de la lista de supresión."
       },
       "emailComplained": {
         "title": "{recipient} marcó un correo como spam",
-        "body": "Harly no volverá a escribir a esta dirección."
+        "body": "Plomum no volverá a escribir a esta dirección."
       },
       "privacyRequestReceived": {
         "title": "{candidateName} pidió que se borren sus datos",
@@ -12487,7 +12487,7 @@
         },
         "connectAi": {
           "title": "Conecta la IA (opcional)",
-          "value": "Usa tu propio proveedor para filtrar candidatos y redactar mensajes. Harly funciona completo sin él."
+          "value": "Usa tu propio proveedor para filtrar candidatos y redactar mensajes. Plomum funciona completo sin él."
         },
         "automateWorkflow": {
           "title": "Automatiza un flujo de trabajo",
@@ -12945,8 +12945,8 @@
         "enterApiKeyToTest": "Introduce una clave de API para probar.",
         "enterSmtpHostAndPortToTest": "Introduce un host y un puerto SMTP para probar.",
         "couldNotCreateSender": "No se pudo crear un remitente con esta configuración.",
-        "testEmailSubject": "Correo de prueba de Harly",
-        "testEmailBody": "Este es un correo de prueba de {organization} enviado con Harly.",
+        "testEmailSubject": "Correo de prueba de Plomum",
+        "testEmailBody": "Este es un correo de prueba de {organization} enviado con Plomum.",
         "testEmailConfirmation": "Si lo has recibido, tu configuración de correo funciona.",
         "testFailedWithReason": "La prueba falló: {reason}",
         "testFailed": "La prueba falló.",
@@ -12992,7 +12992,7 @@
         "encryptionKeyMissing": "El servidor no tiene una clave de cifrado válida. Corrige o elimina AI_ENCRYPTION_KEY, o define BETTER_AUTH_SECRET.",
         "credentialsRequired": "Se necesitan el ID de cliente y el secreto de cliente.",
         "fetchCalendarsFailed": "No se pudieron obtener los calendarios de Outlook.",
-        "testEmailSubject": "Prueba desde Harly",
+        "testEmailSubject": "Prueba desde Plomum",
         "testEmailBody": "<p>Tu integración de Microsoft Outlook funciona.</p>"
       },
       "portalSettingsActions": {
@@ -13023,16 +13023,16 @@
         "invalidDisplayName": "El nombre visible no puede contener < > \" @ ni saltos de línea, y debe tener menos de 100 caracteres."
       },
       "slackSettingsActions": {
-        "revokedReconnect": "Slack revocó esta conexión. Desconecta y vuelve a añadir Harly a Slack.",
+        "revokedReconnect": "Slack revocó esta conexión. Desconecta y vuelve a añadir Plomum a Slack.",
         "notConnected": "Slack no está conectado.",
         "encryptionKeyMissing": "El servidor no tiene una clave de cifrado válida. Corrige o elimina AI_ENCRYPTION_KEY, o define BETTER_AUTH_SECRET.",
         "credentialsRequired": "Se necesitan el ID de cliente y el secreto de cliente.",
         "fetchChannelsFailed": "No se pudieron obtener los canales de Slack.",
         "eventRequired": "Selecciona al menos un evento de Slack antes de activar las notificaciones.",
-        "botMustBeMember": "El bot de Harly debe ser miembro del canal seleccionado.",
+        "botMustBeMember": "El bot de Plomum debe ser miembro del canal seleccionado.",
         "channelValidationFailed": "No se pudo validar el canal de Slack seleccionado.",
-        "testMessageText": "Mensaje de prueba de Harly",
-        "testMessageHeading": "👋 *Prueba desde Harly*. Tu integración de Slack funciona.",
+        "testMessageText": "Mensaje de prueba de Plomum",
+        "testMessageHeading": "👋 *Prueba desde Plomum*. Tu integración de Slack funciona.",
         "testMessageContext": "Esta es una notificación de prueba. Aquí aparecerán los eventos reales.",
         "deliveryNotFound": "No se encontró el envío a Slack.",
         "onlyFailedReplayable": "Solo se pueden reenviar los envíos fallidos a Slack."
@@ -14073,7 +14073,7 @@
       "sendFailure": {
         "sampleRecipient": "Es una dirección de datos de ejemplo y no puede recibir correos.",
         "generic": "No se ha podido enviar. Inténtalo de nuevo.",
-        "suppressed": "Esta dirección rebotó o canceló la suscripción antes, por lo que Harly no le escribirá. Un administrador puede quitar el bloqueo en Ajustes, Correo."
+        "suppressed": "Esta dirección rebotó o canceló la suscripción antes, por lo que Plomum no le escribirá. Un administrador puede quitar el bloqueo en Ajustes, Correo."
       }
     },
     "emailOutbox": {

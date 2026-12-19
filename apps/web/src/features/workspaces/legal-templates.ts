@@ -264,7 +264,7 @@ Job posts and the careers page can include content the organization chose to emb
 
 If the organization turns on a bot check for applications, the form loads Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha, whichever they configured. That check is required to submit the form, and the provider may set its own cookies.
 
-Harly does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.
+Plomum does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.
 
 ---
 
@@ -570,7 +570,7 @@ Job posts and the careers page can include content the organization chose to emb
 
 If the organization turns on a bot check for applications, the form loads Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha, whichever they configured. That check is required to submit the form, and the provider may set its own cookies.
 
-Harly does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.
+Plomum does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.
 
 ---
 
@@ -769,7 +769,7 @@ Job posts and the careers page can include content the organization chose to emb
 
 If the organization turns on a bot check for applications, the form loads Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha, whichever they configured. That check is required to submit the form, and the provider may set its own cookies.
 
-Harly does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.
+Plomum does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.
 
 Questions? [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 `,
@@ -818,7 +818,7 @@ Estos términos se interpretan conforme a las leyes de Chile, sin perjuicio de l
 
 Preguntas: [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 
-> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.
+> Este documento es un borrador informativo generado por Plomum y no constituye asesoría legal.
 `,
   cookiePolicy: `# Política de Cookies
 
@@ -832,11 +832,11 @@ Las publicaciones y la página de carreras pueden incluir contenido que la organ
 
 Si la organización activa una verificación anti-bots en las postulaciones, el formulario carga Cloudflare Turnstile, Google reCAPTCHA o hCaptcha, según lo que haya configurado. Esa verificación es necesaria para enviar el formulario y el proveedor puede instalar sus propias cookies.
 
-Harly no incluye una cookie de analítica ni de marketing. Si la organización agrega su propio seguimiento fuera de este producto, debe describirlo aquí.
+Plomum no incluye una cookie de analítica ni de marketing. Si la organización agrega su propio seguimiento fuera de este producto, debe describirlo aquí.
 
 Preguntas: [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 
-> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.
+> Este documento es un borrador informativo generado por Plomum y no constituye asesoría legal.
 `,
   privacyPolicy: `# Política de Privacidad
 
@@ -844,7 +844,7 @@ Preguntas: [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 
 Esta política explica cómo **{{ENTITY_NAME}}**, con domicilio en {{ENTITY_ADDRESS}}, trata tus datos personales cuando postulas a un empleo o utilizas nuestro sitio de carreras.
 
-> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal. Debe ser revisado y adaptado por la entidad responsable antes de su publicación.
+> Este documento es un borrador informativo generado por Plomum y no constituye asesoría legal. Debe ser revisado y adaptado por la entidad responsable antes de su publicación.
 
 ---
 
@@ -932,7 +932,7 @@ Puedes solicitar acceso, rectificación, supresión, oposición, portabilidad o 
 
 Podemos usar herramientas de IA para extraer información del currículum y organizar datos. Estas herramientas no toman decisiones de contratación: toda decisión relevante es revisada por personas.
 
-> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.
+> Este documento es un borrador informativo generado por Plomum y no constituye asesoría legal.
 `,
   aiTransparencyNotice: `# Aviso de Transparencia sobre IA
 
@@ -945,7 +945,7 @@ Podemos usar herramientas de IA para extraer información del currículum y orga
 - No usamos la IA para inferir características sensibles o protegidas.
 - Puedes solicitar información sobre el uso de IA en tu postulación escribiendo a [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}}).
 
-> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.
+> Este documento es un borrador informativo generado por Plomum y no constituye asesoría legal.
 `,
 };
 
@@ -967,7 +967,7 @@ Estes termos serão interpretados conforme as leis do Brasil, sem prejuízo dos 
 
 Dúvidas: [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 
-> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.
+> Este documento é um rascunho informativo gerado pela Plomum e não constitui aconselhamento jurídico.
 `,
   cookiePolicy: `# Política de Cookies
 
@@ -981,11 +981,11 @@ As vagas e a página de carreiras podem incluir conteúdo que a organização de
 
 Se a organização ativar uma verificação anti-bots nas candidaturas, o formulário carrega Cloudflare Turnstile, Google reCAPTCHA ou hCaptcha, conforme a configuração. Essa verificação é necessária para enviar o formulário e o provedor pode definir os próprios cookies.
 
-A Harly não inclui um cookie de análise nem de marketing. Se a organização adicionar o próprio rastreamento fora deste produto, precisa descrevê-lo aqui.
+A Plomum não inclui um cookie de análise nem de marketing. Se a organização adicionar o próprio rastreamento fora deste produto, precisa descrevê-lo aqui.
 
 Dúvidas: [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 
-> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.
+> Este documento é um rascunho informativo gerado pela Plomum e não constitui aconselhamento jurídico.
 `,
   privacyPolicy: `# Política de Privacidade
 
@@ -993,7 +993,7 @@ Dúvidas: [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}})
 
 Esta política explica como a **{{ENTITY_NAME}}**, com endereço em {{ENTITY_ADDRESS}}, trata dados pessoais quando você se candidata a uma vaga ou utiliza nosso site de carreiras.
 
-> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico. A organização responsável deve revisá-lo e adaptá-lo antes da publicação.
+> Este documento é um rascunho informativo gerado pela Plomum e não constitui aconselhamento jurídico. A organização responsável deve revisá-lo e adaptá-lo antes da publicação.
 
 ---
 
@@ -1081,7 +1081,7 @@ Você pode solicitar confirmação, acesso, correção, eliminação, portabilid
 
 Podemos usar ferramentas de IA para extrair informações do currículo e organizar dados. A IA não toma decisões de contratação; todas as decisões relevantes são revisadas por pessoas.
 
-> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.
+> Este documento é um rascunho informativo gerado pela Plomum e não constitui aconselhamento jurídico.
 `,
   aiTransparencyNotice: `# Aviso de Transparência sobre IA
 
@@ -1094,7 +1094,7 @@ A **{{ENTITY_NAME}}** pode utilizar ferramentas de IA para extrair informações
 - Não usamos IA para inferir características sensíveis ou protegidas.
 - Você pode solicitar informações sobre o uso de IA na sua candidatura pelo e-mail [{{ENTITY_EMAIL}}](mailto:{{ENTITY_EMAIL}}).
 
-> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.
+> Este documento é um rascunho informativo gerado pela Plomum e não constitui aconselhamento jurídico.
 `,
 };
 

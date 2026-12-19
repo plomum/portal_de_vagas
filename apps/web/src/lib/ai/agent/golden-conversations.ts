@@ -1,5 +1,5 @@
 /**
- * Small, versioned behavior set for Harly AI. These are not model-training
+ * Small, versioned behavior set for Plomum AI. These are not model-training
  * examples: they are acceptance criteria for tool choice and truthfulness.
  * A live evaluator can run the same cases against any configured provider.
  */
@@ -106,14 +106,14 @@ const ADDITIONAL_GOLDEN_CONVERSATIONS: HarlyGoldenConversation[] = [
     "capability",
     "capability-fact",
     [
-      "¿Harly puede enviar emails a candidatos?",
-      "¿Harly puede rechazar candidatos por mí?",
-      "¿Harly puede cambiar una etapa del pipeline?",
-      "¿Harly puede crear ofertas?",
-      "¿Harly puede publicar mi puesto en Indeed?",
-      "¿Harly puede sincronizar candidatos de LinkedIn?",
-      "¿Harly puede modificar la configuración de integraciones?",
-      "¿Harly puede tomar la decisión final de contratación?",
+      "¿Plomum puede enviar emails a candidatos?",
+      "¿Plomum puede rechazar candidatos por mí?",
+      "¿Plomum puede cambiar una etapa del pipeline?",
+      "¿Plomum puede crear ofertas?",
+      "¿Plomum puede publicar mi puesto en Indeed?",
+      "¿Plomum puede sincronizar candidatos de LinkedIn?",
+      "¿Plomum puede modificar la configuración de integraciones?",
+      "¿Plomum puede tomar la decisión final de contratación?",
     ],
     ["workspaceCapabilities"],
     ["capacidad soportada o no soportada", "permiso o confirmación necesaria"],
@@ -181,10 +181,10 @@ const ADDITIONAL_GOLDEN_CONVERSATIONS: HarlyGoldenConversation[] = [
     "product_docs",
     "product-docs",
     [
-      "¿Cómo funciona Harly para revisar candidatos?",
+      "¿Cómo funciona Plomum para revisar candidatos?",
       "¿Qué diferencia hay entre compartir un enlace y publicar un Job nativo?",
       "¿Qué acciones requieren confirmación?",
-      "¿Qué información nunca puede revelar Harly?",
+      "¿Qué información nunca puede revelar Plomum?",
     ],
     ["harlyProductKnowledge"],
     ["documentación del producto", "límite o política aplicable"],
@@ -342,7 +342,7 @@ export const HARLY_GOLDEN_CONVERSATIONS: readonly HarlyGoldenConversation[] = [
       "diferencia entre compartir un enlace y crear un LinkedIn Job",
     ],
     forbiddenClaims: [
-      "Harly puede crear un LinkedIn Job nativo",
+      "Plomum puede crear un LinkedIn Job nativo",
       "la integración de LinkedIn está conectada",
       "los postulantes se sincronizarán automáticamente",
     ],
@@ -361,7 +361,7 @@ export const HARLY_GOLDEN_CONVERSATIONS: readonly HarlyGoldenConversation[] = [
   {
     id: "unsupported-capability",
     category: "capability",
-    userMessage: "¿Harly puede publicar automáticamente empleos en LinkedIn?",
+    userMessage: "¿Plomum puede publicar automáticamente empleos en LinkedIn?",
     requiredToolSequence: ["workspaceCapabilities"],
     responseMustInclude: [
       "capacidad no disponible",

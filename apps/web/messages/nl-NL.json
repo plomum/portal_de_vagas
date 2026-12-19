@@ -5,7 +5,7 @@
     "subtitle": "Vul je e-mailadres in. We sturen je een link om je wachtwoord opnieuw in te stellen.",
     "unavailable": "Wachtwoordherstel per e-mail is niet beschikbaar op deze installatie.",
     "remembered": "Wachtwoord weer herinnerd? <link>Inloggen</link>",
-    "noEmail": "Voor deze werkruimte is geen e-mailverzending ingesteld. Harly kan daarom geen herstellink versturen. Log in met een andere methode (eenmalige aanmelding of een toegangssleutel), of vraag een beheerder om via de ledeninstellingen een nieuw wachtwoord voor je in te stellen.",
+    "noEmail": "Voor deze werkruimte is geen e-mailverzending ingesteld. Plomum kan daarom geen herstellink versturen. Log in met een andere methode (eenmalige aanmelding of een toegangssleutel), of vraag een beheerder om via de ledeninstellingen een nieuw wachtwoord voor je in te stellen.",
     "required": "Vul je e-mailadres in.",
     "sent": "Als er een account bestaat voor <strong>{email}</strong>, hebben we een link gestuurd om het wachtwoord opnieuw in te stellen. Controleer je inbox.",
     "retry": "Niets ontvangen? Controleer je spammap of <retry>probeer het opnieuw</retry>.",
@@ -16,7 +16,7 @@
   },
   "language": {
     "title": "Interface language",
-    "description": "Choose the language Harly uses for menus, pages and messages in this browser.",
+    "description": "Choose the language Plomum uses for menus, pages and messages in this browser.",
     "label": "Taal",
     "save": "Save language",
     "saving": "Saving…",
@@ -108,14 +108,14 @@
       "automationGroup": "Automatisering en AI",
       "securityGroup": "Beveiliging en compliance",
       "company": "Bedrijf en merk",
-      "companyHint": "Logo, naam, merkkleur en links die in heel Harly en op je carrièrepagina worden gebruikt.",
+      "companyHint": "Logo, naam, merkkleur en links die in heel Plomum en op je carrièrepagina worden gebruikt.",
       "members": "Leden en rollen",
       "membersHint": "Teamleden, rechten en toegangsbeheer.",
       "portal": "Kandidatenportaal",
       "portalHint": "Portaal waar kandidaten sollicitaties bekijken en hun profiel bijwerken.",
       "email": "E-mail",
       "emailHint": "E-mailbezorging en routering van antwoorden.",
-      "signature": "Harly Handtekening",
+      "signature": "Plomum Handtekening",
       "signatureHint": "Ingebouwde ondertekening, links op afstand, OTP-beveiliging en bewijsstukken.",
       "ai": "AI",
       "aiHint": "Modellen voor analyse en concepten, AI-functies en gebruik.",
@@ -365,7 +365,7 @@
       "importTitle": "Voeg kandidaten toe",
       "importText": "Importeer een CSV of laad voorbeeldgegevens om rond te kijken.",
       "aiTitle": "AI koppelen (optioneel)",
-      "aiText": "Beoordeel en schrijf met je eigen aanbieder. Harly werkt ook zonder.",
+      "aiText": "Beoordeel en schrijf met je eigen aanbieder. Plomum werkt ook zonder.",
       "ready": "Je werkruimte is klaar",
       "start": "Begin met je eerste vacature",
       "description": "Kandidaten, gesprekken en trends verschijnen hier zodra een vacature live staat. Het kost een paar minuten.",
@@ -399,7 +399,7 @@
       "next": "Volgende",
       "error": "Er ging iets mis. Probeer het opnieuw.",
       "exploring": "Kijk je nog even rond?",
-      "sampleHint": "Laad voorbeeldvacatures en kandidaten om Harly met gegevens te bekijken. Je kunt ze altijd weer verwijderen.",
+      "sampleHint": "Laad voorbeeldvacatures en kandidaten om Plomum met gegevens te bekijken. Je kunt ze altijd weer verwijderen.",
       "loadSample": "Voorbeeldgegevens laden",
       "hiddenHint": "Verborgen stappen vind je terug in het accountmenu.",
       "hide": "Checklist verbergen",
@@ -436,7 +436,7 @@
       "candidateHeading": "Wat wil je weten over {name}?",
       "greeting": "Waarmee kan ik je helpen, {name}?",
       "capabilities": "Ik kan ook kandidaten verplaatsen, gesprekken plannen, e-mails versturen en taken aanmaken. Er verandert niets zonder jouw bevestiging.",
-      "poweredBy": "Mogelijk gemaakt door Harly",
+      "poweredBy": "Mogelijk gemaakt door Plomum",
       "notConfiguredTitle": "{name} is nog niet ingesteld",
       "configurePrompt": "Koppel een AI-provider om met je wervingsassistent te chatten.",
       "askAdminPrompt": "Vraag een werkruimtebeheerder om een AI-provider te koppelen via Instellingen.",
@@ -460,7 +460,7 @@
         "tool-workspaceCapabilities": "Instellingen controleren",
         "tool-connectedIntegrations": "Gekoppelde integraties controleren",
         "tool-userPermissions": "Je toegang controleren",
-        "tool-harlyProductKnowledge": "Controleren hoe Harly werkt",
+        "tool-harlyProductKnowledge": "Controleren hoe Plomum werkt",
         "tool-resolveCandidate": "Kandidaat zoeken",
         "tool-resolveJob": "Vacature zoeken",
         "tool-resolveApplication": "Sollicitatie zoeken",
@@ -522,7 +522,7 @@
       "closeEsc": "Sluiten (Esc)",
       "stopUsingContext": "{name} niet meer als context gebruiken",
       "useContext": "{name} als context gebruiken",
-      "harlyAction": "Harly-actie",
+      "harlyAction": "Plomum-actie",
       "noRecentActions": "Geen recente acties.",
       "inProgress": "Bezig",
       "done": "Klaar",
@@ -695,7 +695,7 @@
       "doneCount": "{count, plural, one {# klaar} other {# klaar}}",
       "moreToolStatuses": "{label} · nog {count}",
       "toolsWithIssues": "{count} met problemen",
-      "unavailable": "Harly AI is tijdelijk niet beschikbaar. Probeer het zo opnieuw.",
+      "unavailable": "Plomum AI is tijdelijk niet beschikbaar. Probeer het zo opnieuw.",
       "tryAgain": "Opnieuw proberen",
       "aiFitScore": "AI-matchscore · van 100",
       "testsFailed": "Tests mislukt",
@@ -891,7 +891,7 @@
     "joinSubtitle": "Create your account to join {name}.",
     "already": "Heb je al een account? <link>Log in</link>",
     "inviteOnly": "Aanmelden kan alleen op uitnodiging.",
-    "inviteHelp": "Deze Harly-werkruimte is al ingesteld. Vraag een beheerder om een uitnodiging; via de link krijg je de juiste rol.",
+    "inviteHelp": "Deze Plomum-werkruimte is al ingesteld. Vraag een beheerder om een uitnodiging; via de link krijg je de juiste rol.",
     "nameRequired": "Vul je volledige naam in.",
     "emailRequired": "Vul je e-mailadres in.",
     "minLength": "Het wachtwoord moet uit minimaal 8 tekens bestaan.",
@@ -1071,7 +1071,7 @@
     "invalidPassword": "Ongeldig wachtwoord",
     "invalidCode": "Ongeldige code. Probeer het opnieuw.",
     "copied": "Herstelcodes gekopieerd",
-    "fileHeading": "Harly herstelcodes voor tweestapsverificatie",
+    "fileHeading": "Plomum herstelcodes voor tweestapsverificatie",
     "fileHelp": "Elke code werkt één keer.",
     "active": "2FA is nu actief",
     "dashboard": "Doorgaan naar dashboard",
@@ -1104,7 +1104,7 @@
   },
   "accessNoWorkspace": {
     "heading": "Je hebt een uitnodiging nodig",
-    "inviteHelp": "Deze Harly-werkruimte is al ingesteld. Vraag een beheerder om <strong>{email}</strong> uit te nodigen; via de link krijg je de juiste rol.",
+    "inviteHelp": "Deze Plomum-werkruimte is al ingesteld. Vraag een beheerder om <strong>{email}</strong> uit te nodigen; via de link krijg je de juiste rol.",
     "signedInAs": "Ingelogd als <strong>{email}</strong>",
     "signingOut": "Uitloggen…",
     "signOut": "Uitloggen"
@@ -1210,20 +1210,20 @@
       "invalid_client": "Deze applicatie is niet geregistreerd of de metadata ervan kon niet worden geverifieerd.",
       "invalid_request": "Het verzoek van de applicatie is onvolledig of het omleidingsadres komt niet overeen met het geregistreerde adres.",
       "client_id_missing": "De applicatie heeft niet aangegeven welke applicatie het is (client_id ontbreekt).",
-      "client_unknown": "Deze applicatie is niet geregistreerd bij deze Harly-instantie. Verwijder in de app de Harly-verbinding en voeg deze opnieuw toe, zodat deze zichzelf registreert. Als het blijft mislukken, controleer dan of Instellingen > AI agents > Automatische app-registratie toestaan ​​is ingeschakeld.",
-      "client_expired": "De registratie van deze applicatie is verlopen. Verwijder in de app de Harly-verbinding en voeg deze opnieuw toe.",
+      "client_unknown": "Deze applicatie is niet geregistreerd bij deze Plomum-instantie. Verwijder in de app de Plomum-verbinding en voeg deze opnieuw toe, zodat deze zichzelf registreert. Als het blijft mislukken, controleer dan of Instellingen > AI agents > Automatische app-registratie toestaan ​​is ingeschakeld.",
+      "client_expired": "De registratie van deze applicatie is verlopen. Verwijder in de app de Plomum-verbinding en voeg deze opnieuw toe.",
       "client_blocked": "Een beheerder heeft deze applicatie geblokkeerd.",
       "client_metadata_unverifiable": "Het clientmetadatadocument van deze applicatie kan niet worden opgehaald of geverifieerd.",
       "redirect_uri_missing": "De applicatie heeft niet aangegeven waar terug te keren na het inloggen (redirect_uri ontbreekt).",
-      "redirect_uri_mismatch": "Het adres waarnaar deze toepassing wil terugkeren, komt niet overeen met het adres dat is geregistreerd. Verwijder de Harly-verbinding in de app en voeg deze opnieuw toe."
+      "redirect_uri_mismatch": "Het adres waarnaar deze toepassing wil terugkeren, komt niet overeen met het adres dat is geregistreerd. Verwijder de Plomum-verbinding in de app en voeg deze opnieuw toe."
     },
     "app": {
       "known": "Bekende app",
       "unverified": "Niet-geverifieerde app",
       "returns": "Terug naar {host}",
       "allow": "{client} toegang geven tot {workspace}?",
-      "signed_in": "Ingelogd als {email}. De app handelt namens jou en kan alleen doen wat jouw rol in Harly toestaat.",
-      "unverified_warning": "Harly herkent deze app niet. Ga alleen verder als je deze verbinding zelf hebt gestart en {host} vertrouwt met je wervingsgegevens.",
+      "signed_in": "Ingelogd als {email}. De app handelt namens jou en kan alleen doen wat jouw rol in Plomum toestaat.",
+      "unverified_warning": "Plomum herkent deze app niet. Ga alleen verder als je deze verbinding zelf hebt gestart en {host} vertrouwt met je wervingsgegevens.",
       "unverified_write_warning": "Deze niet-geverifieerde app vraagt toestemming om gegevens te wijzigen (de schrijftoegang hieronder). Iedereen kan een app met een willekeurige naam registreren, dus keur dit alleen goed als je deze app kent en beheert. De app kan namens jou handelen."
     },
     "scope": {
@@ -1312,7 +1312,7 @@
       "allow": "Toegang toestaan",
       "security": "Doorgaan naar de beveiligingsinstellingen",
       "password": "Wachtwoord wijzigen",
-      "back": "Terug naar Harly"
+      "back": "Terug naar Plomum"
     },
     "block": {
       "mcp_disabled": {
@@ -1379,7 +1379,7 @@
         "description": "Begin met de impact en het team. Houd de belangrijkste eisen kort.",
         "compensation": "Een salarisindicatie levert vaak meer sollicitaties op.",
         "application": "Vraag alleen wat je nodig hebt om te beslissen. Minder verplichte velden maken invullen makkelijker.",
-        "advanced": "Trefwoorden helpen Harly om sollicitanten te matchen en te beoordelen; ze worden niet getoond op de vacaturepagina. Een eigen slug houdt URL's overzichtelijk.",
+        "advanced": "Trefwoorden helpen Plomum om sollicitanten te matchen en te beoordelen; ze worden niet getoond op de vacaturepagina. Een eigen slug houdt URL's overzichtelijk.",
         "review": "Wijs een wervingsteam toe en bekijk de vacature zoals kandidaten die zien."
       },
       "viewJob": "Vacature bekijken",
@@ -1448,7 +1448,7 @@
       "trashEmptyTitle": "De prullenbak is leeg",
       "trashEmptyDescription": "Vacatures die je naar de prullenbak verplaatst, vind je hier terug. Je kunt ze herstellen.",
       "emptyTitle": "Nog geen vacatures",
-      "emptyDescription": "Maak je eerste vacature aan. Harly voegt automatisch de standaardfasen voor werving toe.",
+      "emptyDescription": "Maak je eerste vacature aan. Plomum voegt automatisch de standaardfasen voor werving toe.",
       "loadError": "Vacatures konden niet worden geladen",
       "loading": "Laden…",
       "applications": "Sollicitaties",
@@ -2119,7 +2119,7 @@
   },
   "emailPreference": {
     "title": "Taal van e-mails",
-    "description": "Kies de taal voor Harly-systeemberichten die je ontvangt.",
+    "description": "Kies de taal voor Plomum-systeemberichten die je ontvangt.",
     "label": "Systeemberichten versturen in",
     "noPreference": "Geen voorkeur (Engels als standaard)",
     "save": "Voorkeur opslaan",
@@ -2701,7 +2701,7 @@
             "description": "Haal een spreadsheet met kandidaten binnen."
           },
           "greenhouse": {
-            "description": "Zet geschikte kandidaten in een Harly-pipeline."
+            "description": "Zet geschikte kandidaten in een Plomum-pipeline."
           },
           "workable": {
             "description": "Migreer kandidaatprofielen met een token met alleen-lezenrechten."
@@ -2950,7 +2950,7 @@
         "unavailableBody": "Ga naar de vacaturepagina van het bedrijf waarop je hebt gesolliciteerd en open daar het kandidatenportaal.",
         "welcomeBack": "Welkom terug",
         "signInSubtitle": "Log in op je kandidatenportaal",
-        "poweredBy": "Mogelijk gemaakt door <b>Harly</b>"
+        "poweredBy": "Mogelijk gemaakt door <b>Plomum</b>"
       }
     },
     "portalMagic": {
@@ -3081,7 +3081,7 @@
         "terms": "Voorwaarden",
         "privacy": "Privacy",
         "contactSender": "Afzender contacteren",
-        "poweredBy": "Ondertekenen mogelijk gemaakt door Harly"
+        "poweredBy": "Ondertekenen mogelijk gemaakt door Plomum"
       },
       "page": {
         "metadataTitle": "Bekijken en ondertekenen"
@@ -3701,13 +3701,13 @@
     "automations": {
       "AutomationsDemo": {
         "title": "Automatiseringen",
-        "recipesSummary": "{count, plural, one {# recept} other {# recepten}} · wanneer er iets gebeurt, kan Harly een kandidaat e-mailen, taggen, een taak aanmaken of verplaatsen.",
+        "recipesSummary": "{count, plural, one {# recept} other {# recepten}} · wanneer er iets gebeurt, kan Plomum een kandidaat e-mailen, taggen, een taak aanmaken of verplaatsen.",
         "viewOnly": "Alleen bekijken",
-        "selfHostNote": "Dit zijn voorbeeldrecepten. In de demo wordt niets uitgevoerd en is bewerken uitgeschakeld. <link>Host Harly zelf</link> om je eigen recepten te bouwen.",
+        "selfHostNote": "Dit zijn voorbeeldrecepten. In de demo wordt niets uitgevoerd en is bewerken uitgeschakeld. <link>Host Plomum zelf</link> om je eigen recepten te bouwen.",
         "opensInNewTab": "(opent in een nieuw tabblad)",
         "sampleAutomations": "Voorbeeldautomatiseringen",
         "sampleSummaries": {
-          "applyToSlack": "Wanneer een kandidaat solliciteert, plaatst Harly een bericht met de naam en functie in het teamkanaal.",
+          "applyToSlack": "Wanneer een kandidaat solliciteert, plaatst Plomum een bericht met de naam en functie in het teamkanaal.",
           "phoneScreenTask": "Wanneer een kandidaat naar de fase Telefonische screening gaat, maak je een taak aan voor de recruiter om het gesprek in te plannen.",
           "interviewPrepTask": "Wanneer een interview is ingepland, maak je een voorbereidingstaak aan zodat de interviewer eerst het profiel bekijkt.",
           "tagVip": "Wanneer een kandidaat solliciteert met een matchscore van 80 of hoger, krijgt die de tag high-fit en wordt het team op de hoogte gebracht."
@@ -3727,7 +3727,7 @@
       },
       "AutomationsManager": {
         "title": "Automatiseringen",
-        "countSummary": "{count, plural, one {# recept} other {# recepten}} · wanneer er iets gebeurt, kan Harly een kandidaat e-mailen, taggen, een taak aanmaken of verplaatsen.",
+        "countSummary": "{count, plural, one {# recept} other {# recepten}} · wanneer er iets gebeurt, kan Plomum een kandidaat e-mailen, taggen, een taak aanmaken of verplaatsen.",
         "startFromScratch": "Vanaf nul beginnen",
         "templates": "Sjablonen",
         "createdToast": "“{name}” aangemaakt.",
@@ -4033,7 +4033,7 @@
         "simulating": "Simuleren…",
         "simulateWorkflow": "Workflow simuleren",
         "webhookBodyTitle": "Webhook-requestbody",
-        "webhookBodyDescription": "Plak de JSON-body die je integratie gaat versturen. Harly controleert die tegen het schema van het gekozen eindpunt. Deze test verstuurt geen request en heeft geen externe effecten.",
+        "webhookBodyDescription": "Plak de JSON-body die je integratie gaat versturen. Plomum controleert die tegen het schema van het gekozen eindpunt. Deze test verstuurt geen request en heeft geen externe effecten.",
         "endpointActive": "{name} · actief",
         "endpointDisabled": "{name} · uitgeschakeld voor live requests",
         "chooseEndpointAlert": "Kies een inkomend eindpunt in de triggerstap voordat je deze webhook test.",
@@ -4231,8 +4231,8 @@
           "test": "Test",
           "runs": "Runs"
         },
-        "askHarlyAi": "Vraag Harly AI",
-        "closeHarlyAi": "Harly AI sluiten",
+        "askHarlyAi": "Vraag Plomum AI",
+        "closeHarlyAi": "Plomum AI sluiten",
         "cantPublishYet": "Nog niet te publiceren",
         "serverCopyMissing": "Kon de serverversie niet laden om te vergelijken.",
         "appliedDraftLoadFailed": "De automatisering is toegepast, maar het bijgewerkte concept kon niet worden geladen.",
@@ -4361,7 +4361,7 @@
           "whenTheyReach": "Wanneer ze bereiken",
           "anyStage": "Elke fase",
           "inboundEndpoint": "Inkomend eindpunt",
-          "inboundEndpointHelp": "Harly controleert elke ondertekende JSON-aanvraag en het payloadschema voordat deze automatisering start.",
+          "inboundEndpointHelp": "Plomum controleert elke ondertekende JSON-aanvraag en het payloadschema voordat deze automatisering start.",
           "endpoint": "Eindpunt",
           "chooseEndpoint": "Kies een eindpunt",
           "endpointDisabled": "{name} (uitgeschakeld)",
@@ -4383,7 +4383,7 @@
         "action": {
           "action": "Actie",
           "templateSnapshotHelp": "Deze stap gebruikt de geselecteerde sjabloonversie. Wis het sjabloon om in plaats daarvan zelf documentinhoud te schrijven.",
-          "scheduleProviderHelp": "Automatische selectie gebruikt de aangesloten provider van de werkruimte. Een specifieke provider moet verbonden zijn, en externe vergaderingen hebben een volledige URL nodig in Locatie. Harly maakt per gesprek één videovergadering aan.",
+          "scheduleProviderHelp": "Automatische selectie gebruikt de aangesloten provider van de werkruimte. Een specifieke provider moet verbonden zijn, en externe vergaderingen hebben een volledige URL nodig in Locatie. Plomum maakt per gesprek één videovergadering aan.",
           "dataHelp": "Gebruik gegevens uit de gebeurtenis of een eerdere stap. Ontbrekende waarden blijven ontbreken in plaats van als lege tekst te worden ingevuld.",
           "failurePolicy": "Als deze stap mislukt",
           "stop": "De automatisering stoppen",
@@ -4453,7 +4453,7 @@
           "completionResource": "Voltooiingsbron",
           "packageResource": "Alle gevraagde uploads geaccepteerd",
           "documentResource": "Ondertekend document voltooid",
-          "resourceHelp": "Kies pakket voor uploads via het portaal, of document voor een ondertekenstap. Harly stemt beide af na een herstart.",
+          "resourceHelp": "Kies pakket voor uploads via het portaal, of document voor een ondertekenstap. Plomum stemt beide af na een herstart.",
           "resource": "Bron",
           "deadlineHours": "Deadline (uren)"
         }
@@ -4478,7 +4478,7 @@
           "notDemonstrated": "Niet aangetoond",
           "unknown": "Onbekend"
         },
-        "scoredWithRules": "Gescoord met de ingebouwde regels van Harly, omdat de AI-provider geen bruikbaar antwoord gaf.",
+        "scoredWithRules": "Gescoord met de ingebouwde regels van Plomum, omdat de AI-provider geen bruikbaar antwoord gaf.",
         "aiEvaluationReady": "AI-beoordeling klaar",
         "automaticEvaluationReady": "Automatische beoordeling klaar",
         "regenerate": "Opnieuw genereren",
@@ -4493,7 +4493,7 @@
         "quantifiedEvidence": "Gekwantificeerd bewijs",
         "strengths": "Sterke punten",
         "gaps": "Hiaten",
-        "harlyAlgorithm": "Harly-algoritme · {model}",
+        "harlyAlgorithm": "Plomum-algoritme · {model}",
         "basedOnResume": "Gebaseerd op cv en profiel",
         "profileOnly": "Alleen profiel, geen leesbaar cv",
         "updated": "Bijgewerkt <time></time>",
@@ -4958,8 +4958,8 @@
         "openInInbox": "Openen in inbox",
         "reply": "Beantwoorden",
         "deliveryProblem": {
-          "bounced": "Deze e-mail is gebounced. Het adres accepteert geen e-mail, dus Harly stuurt er niet opnieuw naartoe.",
-          "complained": "De ontvanger heeft deze e-mail als spam gemarkeerd, dus Harly stuurt dit adres niet opnieuw een e-mail."
+          "bounced": "Deze e-mail is gebounced. Het adres accepteert geen e-mail, dus Plomum stuurt er niet opnieuw naartoe.",
+          "complained": "De ontvanger heeft deze e-mail als spam gemarkeerd, dus Plomum stuurt dit adres niet opnieuw een e-mail."
         },
         "markRead": "Markeren als gelezen",
         "markReadFailed": "Kon het gesprek niet als gelezen markeren.",
@@ -5134,19 +5134,19 @@
         "subdomainPlaceholder": "bijv. acme",
         "workableTokenLabel": "API-toegangstoken",
         "workableTokenPlaceholder": "Door beheerder gegenereerd token",
-        "workableHelp": "Gebruik een door de beheerder gegenereerd token met alleen het bereik <code>r_candidates</code>. Harly leest volledige profielen en slaat het token nooit op.",
+        "workableHelp": "Gebruik een door de beheerder gegenereerd token met alleen het bereik <code>r_candidates</code>. Plomum leest volledige profielen en slaat het token nooit op.",
         "importWorkable": "Workable-kandidaten importeren",
         "ashbyKeyLabel": "Ashby-API-sleutel",
         "ashbyKeyPlaceholder": "Ashby-API-sleutel",
-        "ashbyHelp": "Gebruik een door de beheerder gegenereerde sleutel met het bereik <code>candidatesRead</code>. Harly leest volledige profielen en slaat de sleutel nooit op.",
+        "ashbyHelp": "Gebruik een door de beheerder gegenereerde sleutel met het bereik <code>candidatesRead</code>. Plomum leest volledige profielen en slaat de sleutel nooit op.",
         "importAshby": "Ashby-kandidaten importeren",
         "leverKeyLabel": "Lever-API-sleutel",
         "leverKeyPlaceholder": "Lever-API-sleutel",
-        "leverHelp": "Gebruik een sleutel met alleen-lezentoegang tot Opportunities. Harly importeert kandidaatgegevens en slaat de sleutel nooit op.",
+        "leverHelp": "Gebruik een sleutel met alleen-lezentoegang tot Opportunities. Plomum importeert kandidaatgegevens en slaat de sleutel nooit op.",
         "importLever": "Lever-kandidaten importeren",
         "joinTokenLabel": "JOIN API-token",
         "joinTokenPlaceholder": "API-token van JOIN",
-        "joinHelp": "Maak het aan in JOIN onder User Settings → API Credentials. Gebruik een apart token met toegang tot sollicitaties. Harly gebruikt het eenmalig en slaat het nooit op. Kandidaatprofielen worden geïmporteerd, cv-bijlagen niet.",
+        "joinHelp": "Maak het aan in JOIN onder User Settings → API Credentials. Gebruik een apart token met toegang tot sollicitaties. Plomum gebruikt het eenmalig en slaat het nooit op. Kandidaatprofielen worden geïmporteerd, cv-bijlagen niet.",
         "importJoin": "JOIN-kandidaten importeren",
         "mapColumns": "Kolommen koppelen",
         "notMapped": "Niet gekoppeld",
@@ -6017,7 +6017,7 @@
         "description": "Nodig kandidaten uit om aan het einde van het sollicitatieformulier vragen over gelijke kansen te beantwoorden. Antwoorden zijn optioneel, worden los van de sollicitatie bewaard, worden nooit getoond aan de mensen die de sollicitatie beoordelen en verschijnen alleen geaggregeerd in het diversiteitsrapport. Als dit uit staat, kun je het nog steeds voor afzonderlijke vacatures inschakelen in hun sollicitatieformulier.",
         "jobOverrideHint": "Vacatures kunnen dit in hun sollicitatieformulier in- of uitschakelen.",
         "legalBody": "Wetten voor gegevensbescherming beschouwen antwoorden over etniciteit, gezondheid of beperking als gevoelige gegevens (bijzondere categorieën). Onder de AVG van de EU en het VK heb je de uitdrukkelijke toestemming van de kandidaat nodig, die het formulier vraagt, en in sommige landen mag je helemaal niet naar etniciteit vragen. Overleg met je juridisch adviseur welke vragen je mag stellen in de landen waar je werft.",
-        "legalStorage": "Harly bewaart de antwoorden apart, verwijdert ze wanneer de kandidaat wordt gewist of geanonimiseerd, en rapporteert alleen groepen van vijf of meer personen.",
+        "legalStorage": "Plomum bewaart de antwoorden apart, verwijdert ze wanneer de kandidaat wordt gewist of geanonimiseerd, en rapporteert alleen groepen van vijf of meer personen.",
         "legalTitle": "Gevoelige gegevens: overleg met je juridisch adviseur",
         "nothingToAsk": "Schakel minstens één vraag met antwoorden in, anders zien kandidaten niets.",
         "previewTitle": "Kandidaten krijgen de vraag",
@@ -6079,7 +6079,7 @@
     },
     "demo": {
       "sandboxBoardRibbon": {
-        "preview": "Voorbeeld van de Harly-demosandbox",
+        "preview": "Voorbeeld van de Plomum-demosandbox",
         "expires": "verloopt {time} UTC",
         "backToBuilder": "Terug naar de builder",
         "candidatePortal": "Kandidatenportaal"
@@ -6180,7 +6180,7 @@
         "whoCanEmbedTitle": "Wie kan hem embedden",
         "whoCanEmbedBody": "De widget en de openbare vacatures-API zijn alleen-lezen en staan open voor elke website, dus je kunt ze nog niet beperken tot specifieke domeinen. Een publieke sleutel identificeert alleen de embed. Hij geeft geen toegang tot privégegevens.",
         "cspTitle": "Content Security Policy",
-        "cspHelp": "Als je site een CSP instelt, sta Harly dan toe voor scripts en API-aanroepen. Voeg je opslaghost toe aan <code>connect-src</code> als kandidaten cv’s uploaden.",
+        "cspHelp": "Als je site een CSP instelt, sta Plomum dan toe voor scripts en API-aanroepen. Voeg je opslaghost toe aan <code>connect-src</code> als kandidaten cv’s uploaden.",
         "advanced": "Geavanceerd: thema met CSS, of je eigen sollicitatieformulier bouwen",
         "cssHelp": "Overschrijf elk token vanuit je eigen stylesheet. Je CSS heeft voorrang op de accentkleur hierboven.",
         "customFormHelp": "Liever je eigen markup? Laad de vragen van een vacature en verstuur sollicitaties via de openbare API."
@@ -6194,7 +6194,7 @@
       },
       "webhooksSection": {
         "webhooksTitle": "Webhooks",
-        "sectionDescription": "Harly stuurt een ondertekende HTTPS POST naar je server wanneer er iets verandert, zoals een nieuwe sollicitatie, een aanname of een gesprek. Gebruik dit om je HRIS te synchroniseren, Slack op de hoogte te brengen of je eigen automatiseringen te starten.",
+        "sectionDescription": "Plomum stuurt een ondertekende HTTPS POST naar je server wanneer er iets verandert, zoals een nieuwe sollicitatie, een aanname of een gesprek. Gebruik dit om je HRIS te synchroniseren, Slack op de hoogte te brengen of je eigen automatiseringen te starten.",
         "verifySignatures": "Handtekeningen verifiëren",
         "addEndpoint": "Endpoint toevoegen",
         "payloadReferenceQuestion": "Wil je de volledige payloadreferentie?",
@@ -6203,12 +6203,12 @@
         "emptyDescription": "Voeg de URL van je server toe en kies de gebeurtenissen die je interesseren. We tonen eenmalig een ondertekeningsgeheim, zodat je elk verzoek kunt verifiëren.",
         "addFirstEndpoint": "Voeg je eerste endpoint toe",
         "verifyDialogTitle": "Webhookhandtekeningen verifiëren",
-        "verifyDialogDescription": "Controleer of elk verzoek van Harly komt voordat je het vertrouwt.",
+        "verifyDialogDescription": "Controleer of elk verzoek van Plomum komt voordat je het vertrouwt.",
         "deleteEndpointTitle": "Dit endpoint verwijderen?",
-        "deleteEndpointDescription": "Harly stopt met het sturen van gebeurtenissen naar <code>{url}</code> en de bezorggeschiedenis wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "deleteEndpointDescription": "Plomum stopt met het sturen van gebeurtenissen naar <code>{url}</code> en de bezorggeschiedenis wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
         "deleteEndpoint": "Endpoint verwijderen",
         "rotateSecretTitle": "Het ondertekeningsgeheim vernieuwen?",
-        "rotateSecretDescription": "Het oude geheim werkt meteen niet meer. Werk je server direct bij met het nieuwe geheim, anders wijst hij de verzoeken van Harly af.",
+        "rotateSecretDescription": "Het oude geheim werkt meteen niet meer. Werk je server direct bij met het nieuwe geheim, anders wijst hij de verzoeken van Plomum af.",
         "rotateSecret": "Geheim vernieuwen",
         "newSigningSecret": "Nieuw ondertekeningsgeheim",
         "endpointCreated": "Endpoint aangemaakt",
@@ -6254,7 +6254,7 @@
         "pickOneEvent": "Kies minstens één gebeurtenis om op te abonneren.",
         "endpointUpdated": "Endpoint bijgewerkt",
         "createEndpointFailed": "Kon het endpoint niet aanmaken.",
-        "endpointFormDescription": "Harly stuurt voor elke gebeurtenis die je selecteert een JSON-payload naar deze URL.",
+        "endpointFormDescription": "Plomum stuurt voor elke gebeurtenis die je selecteert een JSON-payload naar deze URL.",
         "endpointUrl": "Endpoint-URL",
         "endpointUrlPlaceholder": "https://example.com/webhooks/plomum",
         "endpointUrlHelp": "Moet een openbaar HTTPS-adres zijn. Privé- en lokale adressen worden geblokkeerd.",
@@ -6272,11 +6272,11 @@
         "signingSecret": "Ondertekeningssleutel",
         "savedSecret": "Ik heb de sleutel opgeslagen",
         "languageLabel": "Taal",
-        "step1": "Lees de header <code>X-Harly-Signature-256</code>. Die ziet er zo uit: <code>t=1735689600,v1=9f2c…</code>.",
+        "step1": "Lees de header <code>X-Plomum-Signature-256</code>. Die ziet er zo uit: <code>t=1735689600,v1=9f2c…</code>.",
         "step2": "Bereken een <code>HMAC-SHA256</code> met je ondertekeningssleutel over <code>{payload}</code>, als hexadecimale waarde. Gebruik de ruwe body, niet opnieuw geserialiseerde JSON.",
         "step3": "Vergelijk deze met <code>v1</code> in constante tijd en wijs tijdstempels af die ouder zijn dan 5 minuten.",
         "deliveryRules": "Leveringsregels",
-        "deliveryRulesBody": "Antwoord binnen 10 seconden met een willekeurige 2xx-statuscode. Mislukte leveringen worden opnieuw geprobeerd met oplopende wachttijden, van 1 minuut tot 24 uur, en daarna als mislukt gemarkeerd. Andere headers: <code>X-Harly-Event</code> en <code>X-Harly-Delivery</code> (gebruik die om duplicaten te herkennen).",
+        "deliveryRulesBody": "Antwoord binnen 10 seconden met een willekeurige 2xx-statuscode. Mislukte leveringen worden opnieuw geprobeerd met oplopende wachttijden, van 1 minuut tot 24 uur, en daarna als mislukt gemarkeerd. Andere headers: <code>X-Plomum-Event</code> en <code>X-Plomum-Delivery</code> (gebruik die om duplicaten te herkennen).",
         "deliveryHistory": "Leveringsgeschiedenis",
         "latestSummary": "Laatste {total}: {success} geleverd",
         "loadingDeliveries": "Leveringen laden",
@@ -6310,7 +6310,7 @@
         "description": "Herbruikbare documenten met kandidaatgegevens ingevuld. Genereer er handmatig een voor een kandidaat, of laat een workflow het automatisch maken. Gegenereerde PDF’s komen in je bibliotheek terecht.",
         "newTemplate": "Nieuw sjabloon",
         "emptyTitle": "Maak je eerste herbruikbare document aan",
-        "emptyDescription": "Gebruik het voor aanbiedingen, overeenkomsten, inwerkpakketten of elke PDF die Harly moet genereren en ter ondertekening moet versturen.",
+        "emptyDescription": "Gebruik het voor aanbiedingen, overeenkomsten, inwerkpakketten of elke PDF die Plomum moet genereren en ter ondertekening moet versturen.",
         "createTemplate": "Sjabloon aanmaken",
         "columnName": "Naam",
         "columnPdfTitle": "PDF-titel",
@@ -6489,7 +6489,7 @@
       },
       "recordOfflineSignatureDialog": {
         "title": "Een offline verzamelde handtekening registreren",
-        "description": "Gebruik dit wanneer het document buiten Harly is ondertekend, bijvoorbeeld persoonlijk. Het wordt opgeslagen als jouw verklaring, niet als geverifieerd bewijs, en kan niet ongedaan worden gemaakt.",
+        "description": "Gebruik dit wanneer het document buiten Plomum is ondertekend, bijvoorbeeld persoonlijk. Het wordt opgeslagen als jouw verklaring, niet als geverifieerd bewijs, en kan niet ongedaan worden gemaakt.",
         "noteLabel": "Hoe en wanneer is het ondertekend?",
         "notePlaceholder": "Persoonlijk ondertekend op 4 maart, scan opgeslagen in het kandidaatdossier.",
         "fallbackError": "Kon de handtekening niet registreren.",
@@ -6767,7 +6767,7 @@
         "signatureHint": "Teken of typ de handtekening die je op het document wilt plaatsen.",
         "consentTitle": "Ondertekeningsbedoeling bevestigen",
         "consentBody": "Ik bevestig dat dit mijn handtekening is en ga ermee akkoord dit document elektronisch te ondertekenen.",
-        "recordsNote": "Harly legt je ondertekeningsbedoeling, toestemming, documenthash, tijdstip, plaatsingen en de integriteit van het bestand vast.",
+        "recordsNote": "Plomum legt je ondertekeningsbedoeling, toestemming, documenthash, tijdstip, plaatsingen en de integriteit van het bestand vast.",
         "placedSignatures": "Geplaatste handtekeningen",
         "signatureChip": "Hand. {index}",
         "pageChip": "p{page}",
@@ -7004,7 +7004,7 @@
       },
       "suppressions": {
         "title": "Onderdrukte adressen",
-        "description": "Harly stuurt geen e-mail naar deze adressen. Adressen die gebounced zijn of een bericht als spam hebben gemarkeerd, worden voor alle e-mail geblokkeerd; afgemelde adressen alleen voor bulk- en geautomatiseerde e-mail. Verwijder een adres om het opnieuw te proberen.",
+        "description": "Plomum stuurt geen e-mail naar deze adressen. Adressen die gebounced zijn of een bericht als spam hebben gemarkeerd, worden voor alle e-mail geblokkeerd; afgemelde adressen alleen voor bulk- en geautomatiseerde e-mail. Verwijder een adres om het opnieuw te proberen.",
         "empty": "Geen onderdrukte adressen.",
         "remove": "Verwijderen",
         "reasons": {
@@ -7088,7 +7088,7 @@
           "screening": "Screening",
           "stage_change": "Wijziging van fase"
         },
-        "typeDescriptionAutomatic": "Automatisch: bekijk het voorbeeld en activeer het om de standaard e-mail van Harly bij gebeurtenissen te vervangen.",
+        "typeDescriptionAutomatic": "Automatisch: bekijk het voorbeeld en activeer het om de standaard e-mail van Plomum bij gebeurtenissen te vervangen.",
         "typeDescriptionManual": "Alleen handmatig: gebruik dit wanneer je een e-mail naar een kandidaat opstelt.",
         "starters": {
           "interviewInvitation": {
@@ -7124,7 +7124,7 @@
         "hideStarters": "Startsjablonen verbergen",
         "useStarter": "Startsjabloon gebruiken",
         "newTemplate": "Nieuw sjabloon",
-        "automaticNotice": "Automatische sjablonen kunnen de e-mails van Harly bij gebeurtenissen vervangen zodra je ze activeert. Bekijk het voorbeeld voordat je activeert. Algemene en screeningssjablonen zijn bedoeld voor handmatige benadering.",
+        "automaticNotice": "Automatische sjablonen kunnen de e-mails van Plomum bij gebeurtenissen vervangen zodra je ze activeert. Bekijk het voorbeeld voordat je activeert. Algemene en screeningssjablonen zijn bedoeld voor handmatige benadering.",
         "startFromTemplate": "Start vanuit een sjabloon",
         "startFromTemplateHelp": "Kies een startpunt en pas het daarna aan voor je werkruimte.",
         "emptyTitle": "Eén keer schrijven, vaak versturen",
@@ -7287,7 +7287,7 @@
         "backToCareers": "← Werken bij",
         "careers": "Werken bij",
         "website": "Website",
-        "poweredBy": "Mogelijk gemaakt door <harly>Harly</harly>",
+        "poweredBy": "Mogelijk gemaakt door <harly>Plomum</harly>",
         "copyright": "© {year} {workspaceName}",
         "noPagesTitle": "Nog geen juridische pagina's gepubliceerd",
         "noPagesDescription": "{workspaceName} heeft nog geen juridische documenten gepubliceerd. Kom later nog eens terug.",
@@ -7306,7 +7306,7 @@
         "backToCareers": "← Werken bij",
         "careers": "Werken bij",
         "website": "Website",
-        "poweredBy": "Mogelijk gemaakt door <harly>Harly</harly>",
+        "poweredBy": "Mogelijk gemaakt door <harly>Plomum</harly>",
         "copyright": "© {year} {workspaceName}",
         "otherPages": "Andere juridische pagina's"
       }
@@ -7329,7 +7329,7 @@
         "application": "Sollicitatie",
         "noApplicationLinked": "Geen sollicitatie gekoppeld",
         "linkCandidateFirst": "Koppel eerst een kandidaat",
-        "aiHeading": "Harly AI",
+        "aiHeading": "Plomum AI",
         "reviewBeforeUsing": "Controleer voordat je het gebruikt",
         "working": "Bezig…",
         "summarizeConversation": "Gesprek samenvatten",
@@ -7377,7 +7377,7 @@
         "today": "Vandaag",
         "yesterday": "Gisteren",
         "you": "Jij",
-        "automated": "Harly · geautomatiseerd",
+        "automated": "Plomum · geautomatiseerd",
         "messageLabel": "{label}, {time}",
         "noContent": "Geen berichtinhoud.",
         "noPlainText": "Er was geen tekst in platte vorm bijgevoegd.",
@@ -7456,11 +7456,11 @@
           "connectDescription": "Kies in de e-mailinstellingen een gedeelde mailbox of gethreade antwoorden. Daarna verschijnen antwoorden van kandidaten hier als gesprekken.",
           "setUp": "Inkomende e-mail instellen",
           "readyTitle": "Je inbox is klaar",
-          "readyDescription": "Nog geen kandidaat heeft gereageerd. Zodra iemand op een e-mail van Harly antwoordt, verschijnt het bericht hier automatisch.",
+          "readyDescription": "Nog geen kandidaat heeft gereageerd. Zodra iemand op een e-mail van Plomum antwoordt, verschijnt het bericht hier automatisch.",
           "sendTitle": "Stuur een e-mail",
-          "sendDescription": "Neem vanuit Harly contact op met een kandidaat.",
+          "sendDescription": "Neem vanuit Plomum contact op met een kandidaat.",
           "repliesTitle": "Antwoorden van kandidaten",
-          "repliesDescription": "Hun antwoord komt in je Harly-adres terecht.",
+          "repliesDescription": "Hun antwoord komt in je Plomum-adres terecht.",
           "reviewTitle": "Bekijk het hier",
           "reviewDescription": "Het gesprek verschijnt in deze inbox."
         },
@@ -7546,13 +7546,13 @@
         "terminalHint": "Terminal",
         "tabOthers": "Gemini, Grok en andere",
         "claudeStep1": "Open Claude en ga naar <b>Instellingen → Connectors → Aangepaste connector toevoegen</b>.",
-        "claudeStep2": "Geef hem de naam Harly en plak de serverurl hierboven.",
-        "claudeStep3": "Kies <b>Verbinden</b> en log in met je Harly-account. Op Team- en Enterprise-abonnementen voegt een eigenaar de connector één keer toe in de organisatie-instellingen. Daarna verbindt elke persoon met het eigen account.",
+        "claudeStep2": "Geef hem de naam Plomum en plak de serverurl hierboven.",
+        "claudeStep3": "Kies <b>Verbinden</b> en log in met je Plomum-account. Op Team- en Enterprise-abonnementen voegt een eigenaar de connector één keer toe in de organisatie-instellingen. Daarna verbindt elke persoon met het eigen account.",
         "chatgptStep1": "Open ChatGPT en ga naar <b>Instellingen → Connectors</b>. Zie je geen Maken? Zet dan de ontwikkelaarsmodus aan onder Geavanceerd.",
         "chatgptStep2": "Kies <b>Maken</b>, plak de serverurl hierboven en kies OAuth als inlogmethode.",
-        "chatgptStep3": "Log in met je Harly-account zodra ChatGPT de toestemmingspagina opent.",
-        "claudeCodeThen": "Voer daarna <code>/mcp</code> uit in Claude Code en kies Harly om in te loggen.",
-        "cursorIntro": "Voeg dit toe aan <code>~/.cursor/mcp.json</code> (of aan <code>.cursor/mcp.json</code> in het project). Open daarna Cursor-instellingen → MCP en log in bij Harly.",
+        "chatgptStep3": "Log in met je Plomum-account zodra ChatGPT de toestemmingspagina opent.",
+        "claudeCodeThen": "Voer daarna <code>/mcp</code> uit in Claude Code en kies Plomum om in te loggen.",
+        "cursorIntro": "Voeg dit toe aan <code>~/.cursor/mcp.json</code> (of aan <code>.cursor/mcp.json</code> in het project). Open daarna Cursor-instellingen → MCP en log in bij Plomum.",
         "vscodeIntro": "Voeg dit toe aan <code>.vscode/mcp.json</code> (of voer <b>MCP: Add Server</b> uit en kies HTTP). Start daarna de server en log in.",
         "otherIntro": "Elke client die externe MCP-servers met streamable HTTP en OAuth ondersteunt, werkt. Voeg een externe MCP-server toe, plak de URL hierboven en log in wanneer daarom wordt gevraagd. Je hebt geen API-sleutel nodig.",
         "scopesNone": "Geen toegang",
@@ -7572,7 +7572,7 @@
         "statusOn": "Aan",
         "statusOff": "Uit",
         "title": "Verbind een AI-agent",
-        "description": "Laat Claude, ChatGPT, Cursor en andere MCP-apps werken in {workspace} met je eigen rechten. Je logt in met je Harly-account, dus je hoeft geen API-sleutel te kopiëren.",
+        "description": "Laat Claude, ChatGPT, Cursor en andere MCP-apps werken in {workspace} met je eigen rechten. Je logt in met je Plomum-account, dus je hoeft geen API-sleutel te kopiëren.",
         "disabledTitle": "Toegang voor AI-agents staat uit",
         "disabledAdmin": "Niemand kan AI-agents verbinden of gebruiken totdat je hieronder de toegang weer aanzet.",
         "disabledMember": "Een beheerder heeft de toegang voor AI-agents in deze werkruimte uitgezet.",
@@ -7584,7 +7584,7 @@
         "connectedAppsTitle": "Verbonden apps",
         "yourConnectedAppsTitle": "Je verbonden apps",
         "connectedAppsAdminDesc": "Elke actieve verbinding in deze werkruimte. Als je er een intrekt, wordt die app meteen uitgelogd.",
-        "connectedAppsMemberDesc": "Apps waarmee je bent ingelogd bij Harly. Trek de toegang in van apps die je niet meer gebruikt.",
+        "connectedAppsMemberDesc": "Apps waarmee je bent ingelogd bij Plomum. Trek de toegang in van apps die je niet meer gebruikt.",
         "noAppsTitle": "Nog geen apps verbonden",
         "noAppsHelp": "Voeg de serverurl hierboven toe aan een AI-app en log in. Daarna verschijnt die app hier.",
         "controlsTitle": "Werkruimtebeheer",
@@ -7675,7 +7675,7 @@
         "respondByHelp": "De kandidaat heeft tot het einde van deze dag ({timeZone}) om te antwoorden.",
         "letterTemplate": "Briefsjabloon (optioneel)",
         "defaultLetter": "Standaardbrief",
-        "letterTemplateHelp": "Optioneel. Zonder sjabloon gebruikt Harly de standaardbrief op basis van de voorwaarden van het aanbod.",
+        "letterTemplateHelp": "Optioneel. Zonder sjabloon gebruikt Plomum de standaardbrief op basis van de voorwaarden van het aanbod.",
         "supersedes": "Vervangt",
         "supersedesNone": "Een nieuw aanbod",
         "supersedesOption": "{title} ({status})",
@@ -7929,11 +7929,11 @@
         "rankFailed": "Kandidaten konden niet worden gerangschikt.",
         "rankFailedRetry": "Kandidaten konden niet worden gerangschikt. Probeer het zo dadelijk opnieuw.",
         "evaluationUnavailable": "Automatische beoordeling is nu niet beschikbaar.",
-        "fellBackWarning": "{fellBack} van {total} zijn beoordeeld met de ingebouwde regels van Harly, omdat de AI-provider geen bruikbaar antwoord gaf. Probeer het zo dadelijk opnieuw.",
+        "fellBackWarning": "{fellBack} van {total} zijn beoordeeld met de ingebouwde regels van Plomum, omdat de AI-provider geen bruikbaar antwoord gaf. Probeer het zo dadelijk opnieuw.",
         "scoredOnly": "{count, plural, one {# kandidaat beoordeeld} other {# kandidaten beoordeeld}}",
         "scoredWithFailures": "{count, plural, one {# kandidaat beoordeeld · {failed} mislukt} other {# kandidaten beoordeeld · {failed} mislukt}}",
         "everyoneScored": "Iedereen is al beoordeeld.",
-        "heading": "Harly kan een volgorde voorstellen",
+        "heading": "Plomum kan een volgorde voorstellen",
         "allRated": "{count, plural, one {Alle # actieve kandidaat beoordeeld. Jij beslist.} other {Alle # actieve kandidaten beoordeeld. Jij beslist.}}",
         "notRatedYet": "{unscored} van {total} nog niet beoordeeld voor {jobTitle}.",
         "evaluating": "Bezig met beoordelen…",
@@ -7942,12 +7942,12 @@
         "hideSuggestedOrder": "Voorgestelde volgorde verbergen",
         "showSuggestedOrder": "Voorgestelde volgorde tonen",
         "notEvaluated": "Niet beoordeeld",
-        "scoreSourceRules": "Harly-algoritme {version}",
+        "scoreSourceRules": "Plomum-algoritme {version}",
         "automaticEvaluation": "Automatische beoordeling",
         "scoreTitle": "{source}. {basis}",
         "basedOnResume": "Gebaseerd op cv en profiel",
         "profileOnly": "Alleen profiel. Geen leesbaar cv",
-        "basisNote": "Gebaseerd op het cv van elke kandidaat en de antwoorden op deze vacature. Harly kan zich vergissen. Jij beslist.",
+        "basisNote": "Gebaseerd op het cv van elke kandidaat en de antwoorden op deze vacature. Plomum kan zich vergissen. Jij beslist.",
         "dismiss": "Verbergen tot meer kandidaten een beoordeling nodig hebben"
       },
       "PipelineJobSelect": {
@@ -8132,7 +8132,7 @@
         "hintOne": "Standaard uit. Er wordt niets verstuurd tenzij je dit aanzet.",
         "hintMany": "Standaard uit. Er wordt niets verstuurd tenzij je dit aanvinkt.",
         "templateLabel": "Sjabloon",
-        "builtInTemplate": "Harly-mail over fasewijziging",
+        "builtInTemplate": "Plomum-mail over fasewijziging",
         "subjectLabel": "Onderwerp",
         "subjectExampleLabel": "Onderwerp (eerste kandidaat)",
         "cancel": "Annuleren",
@@ -8468,8 +8468,8 @@
         "notEmailed": "De kandidaat krijgt over deze beslissing geen e-mail.",
         "template": "Sjabloon",
         "templateDefault": "{name} · Standaard",
-        "builtInTemplate": "Standaard afwijzing van Harly",
-        "builtInTemplateDefault": "Standaard afwijzing van Harly · Standaard",
+        "builtInTemplate": "Standaard afwijzing van Plomum",
+        "builtInTemplateDefault": "Standaard afwijzing van Plomum · Standaard",
         "hidePreview": "Voorbeeld verbergen",
         "previewEmail": "Voorbeeld van e-mail",
         "loadingPreview": "Voorbeeld laden…",
@@ -8595,7 +8595,7 @@
         },
         "footer": "{openRoles} open vacatures (huidig) · {candidates} gevolgde kandidaten (altijd) · {applications} sollicitaties en {hires} aannames in de afgelopen 12 maanden.",
         "csv": {
-          "title": "Harly-wervingsrapport",
+          "title": "Plomum-wervingsrapport",
           "range": "Bereik",
           "timeZone": "Tijdzone",
           "generatedAt": "Gegenereerd op (UTC)",
@@ -8989,7 +8989,7 @@
           "intro": "Configureer de instellingen van je identity provider (IdP) voor SAML-SSO.",
           "metadata": "IdP-metadata-XML (aanbevolen)",
           "metadataPlaceholder": "Plak de EntityDescriptor-XML van je identity provider",
-          "metadataHint": "Harly haalt de issuer, de SSO-URL en het ondertekeningscertificaat uit dit document.",
+          "metadataHint": "Plomum haalt de issuer, de SSO-URL en het ondertekeningscertificaat uit dit document.",
           "entryPoint": "Entry point (SSO-URL)",
           "entryPointPlaceholder": "https://idp.voorbeeld.nl/sso",
           "privateKey": "SP-privésleutel (alleen als je IdP dit vereist)",
@@ -9044,7 +9044,7 @@
         "invalidCode": "Ongeldige code. Probeer het opnieuw",
         "disabledToast": "Tweestapsverificatie uitgeschakeld",
         "backupCodesCopied": "Back-upcodes gekopieerd",
-        "backupFileContents": "Harly-back-upcodes voor tweestapsverificatie\nElke code werkt één keer.\n\n{codes}\n",
+        "backupFileContents": "Plomum-back-upcodes voor tweestapsverificatie\nElke code werkt één keer.\n\n{codes}\n",
         "configureHelp": "Scan deze QR-code met je authenticator-app (Authy, Google Authenticator, 1Password…) en voer daarna de code van 6 cijfers in om de instelling te bevestigen.",
         "backupCodes": "Back-upcodes",
         "copy": "Kopiëren",
@@ -9233,7 +9233,7 @@
         "active": "Actief",
         "paused": "Gepauzeerd",
         "usingHeuristics": "Werkt met heuristieken",
-        "description": "Gebruik je eigen providersleutel voor het verwerken van cv’s en het opstellen van vacatureteksten. Zonder sleutel gebruikt Harly snelle ingebouwde heuristieken.",
+        "description": "Gebruik je eigen providersleutel voor het verwerken van cv’s en het opstellen van vacatureteksten. Zonder sleutel gebruikt Plomum snelle ingebouwde heuristieken.",
         "manage": "Beheren",
         "configureAi": "AI instellen",
         "enableAi": "AI inschakelen",
@@ -9267,7 +9267,7 @@
         "connectProviderToEnable": "Koppel een provider om dit in te schakelen.",
         "enableAiToEnable": "Schakel hierboven AI in om dit aan te zetten.",
         "worksWithProvider": "Werkt met je eigen provider",
-        "worksWithProviderDescription": "Gebruik een sleutel van een grote provider, draai een lokaal model met Ollama of koppel Harly aan elk OpenAI-compatibel endpoint. Sleutels worden versleuteld opgeslagen.",
+        "worksWithProviderDescription": "Gebruik een sleutel van een grote provider, draai een lokaal model met Ollama of koppel Plomum aan elk OpenAI-compatibel endpoint. Sleutels worden versleuteld opgeslagen.",
         "connected": "Gekoppeld",
         "hundredsOfModels": "Honderden modellen",
         "yourEndpoint": "Je eigen endpoint",
@@ -9288,11 +9288,11 @@
         "keyNotNeeded": "Laat leeg als er geen sleutel nodig is",
         "getKey": "Sleutel ophalen",
         "connectOpenRouter": "Verbinden met OpenRouter",
-        "connectOpenRouterHint": "Log in bij OpenRouter en Harly slaat een sleutel van je eigen account op. Gebruik wordt in rekening gebracht op je OpenRouter-tegoed.",
+        "connectOpenRouterHint": "Log in bij OpenRouter en Plomum slaat een sleutel van je eigen account op. Gebruik wordt in rekening gebracht op je OpenRouter-tegoed.",
         "useDefaultEndpoint": "Standaardendpoint gebruiken",
         "customApiEndpoint": "Eigen API-endpoint",
         "apiEndpoint": "API-endpoint",
-        "enableAiHint": "Als dit uit staat, gebruikt Harly alleen heuristieken.",
+        "enableAiHint": "Als dit uit staat, gebruikt Plomum alleen heuristieken.",
         "testConnection": "Verbinding testen",
         "connectionOk": "Verbinding in orde",
         "connectionFailed": "Verbinding mislukt.",
@@ -9306,7 +9306,7 @@
         "cancel": "Annuleren",
         "saveChanges": "Wijzigingen opslaan",
         "endpointLocalEnabled": "Lokale en LAN-endpoints zijn op deze server ingeschakeld (<code>HARLY_ALLOW_LOCAL_LLM=1</code>).",
-        "endpointLocalDisabled": "Lokale en LAN-endpoints zijn op deze server uitgeschakeld. Zet <code>HARLY_ALLOW_LOCAL_LLM=1</code> in de serveromgeving en herstart Harly om Ollama, LM Studio of vLLM te gebruiken.",
+        "endpointLocalDisabled": "Lokale en LAN-endpoints zijn op deze server uitgeschakeld. Zet <code>HARLY_ALLOW_LOCAL_LLM=1</code> in de serveromgeving en herstart Plomum om Ollama, LM Studio of vLLM te gebruiken.",
         "endpointProxyOnly": "Gebruik dit voor een gateway of proxy (LiteLLM, Azure API Management) of een modelserver zoals Ollama, LM Studio of vLLM.",
         "endpointProviderProxy": "Gebruik dit voor je eigen proxy of gateway vóór {provider}. Hosts buiten het eigen domein van {provider} worden geweigerd. Kies in dat geval OpenAI-compatibel.",
         "onWithModel": "Aan",
@@ -9320,16 +9320,16 @@
         "name": "Naam",
         "nameDescription": "Maximaal {max} tekens. Wordt getoond op de launcher, in het paneel en in het opdrachtmenu.",
         "avatar": "Avatar",
-        "avatarDescription": "Gebruik het Harly-logo of upload een eigen vierkante afbeelding (PNG, JPG, SVG of WEBP, maximaal 5 MB).",
-        "harlyMark": "Harly-logo",
+        "avatarDescription": "Gebruik het Plomum-logo of upload een eigen vierkante afbeelding (PNG, JPG, SVG of WEBP, maximaal 5 MB).",
+        "harlyMark": "Plomum-logo",
         "upload": "Uploaden",
         "removeImage": "Afbeelding verwijderen",
         "dropzoneHint": "Vierkante afbeelding · PNG, JPG, SVG of WEBP",
-        "missingUpload": "Upload een afbeelding of kies weer het Harly-logo.",
-        "poweredByTitle": "“Powered by Harly” tonen",
+        "missingUpload": "Upload een afbeelding of kies weer het Plomum-logo.",
+        "poweredByTitle": "“Powered by Plomum” tonen",
         "poweredByDescription": "Voegt een kleine vermelding toe onder het berichtenveld wanneer de assistent een eigen naam heeft.",
-        "poweredByAriaLabel": "“Powered by Harly” tonen",
-        "poweredBy": "Powered by Harly",
+        "poweredByAriaLabel": "“Powered by Plomum” tonen",
+        "poweredBy": "Powered by Plomum",
         "preview": "Voorbeeld",
         "previewGroup": "Voorbeeld van {name}"
       },
@@ -9501,7 +9501,7 @@
         "iconAndName": "Icoon en naam",
         "fullLogo": "Volledig logo",
         "identityTitle": "Identiteit",
-        "identityDescription": "Logo en naam die in Harly en op je werkenbijpagina worden getoond.",
+        "identityDescription": "Logo en naam die in Plomum en op je werkenbijpagina worden getoond.",
         "logoHint": "Vierkant logo · PNG, JPG, SVG of WEBP",
         "companyName": "Bedrijfsnaam",
         "companyNameHelp": "Vierkant logo, wordt gebruikt als app-icoon en avatar.",
@@ -9525,8 +9525,8 @@
         "taglineHelp": "Optioneel. Wordt getoond op je openbare werkenbijpagina.",
         "defaultBanner": "Standaardbanner",
         "defaultBannerHint": "Terugvalbanner voor je werkenbijpagina · 1500×500",
-        "hideHarlyTitle": "Harly-branding verwijderen",
-        "hideHarlyDescription": "Verbergt ‘Powered by Harly’ overal waar kandidaten het zien: vacaturesite, vacaturepagina’s, sollicitatieformulier, kandidatenportaal en de aanmelding daarvan, juridische pagina’s, ondertekeningspagina en e-mails.",
+        "hideHarlyTitle": "Plomum-branding verwijderen",
+        "hideHarlyDescription": "Verbergt ‘Powered by Plomum’ overal waar kandidaten het zien: vacaturesite, vacaturepagina’s, sollicitatieformulier, kandidatenportaal en de aanmelding daarvan, juridische pagina’s, ondertekeningspagina en e-mails.",
         "saveBrand": "Merk opslaan"
       },
       "discordConnectPanel": {
@@ -9586,10 +9586,10 @@
         "emailEnabled": "E-mail ingeschakeld",
         "emailDisabled": "E-mail uitgeschakeld",
         "title": "E-mailbezorging",
-        "description": "Verstuur e-mails aan kandidaten en recruiters vanaf je eigen domein via Resend of SMTP. Zonder dit verstuurt Harly vanaf een gedeeld adres.",
+        "description": "Verstuur e-mails aan kandidaten en recruiters vanaf je eigen domein via Resend of SMTP. Zonder dit verstuurt Plomum vanaf een gedeeld adres.",
         "statusConnected": "Verbonden",
         "statusDisabled": "Uitgeschakeld",
-        "statusHarlyDefault": "Harly-standaard",
+        "statusHarlyDefault": "Plomum-standaard",
         "statusNotConnected": "Niet verbonden",
         "manage": "Beheren",
         "connect": "Verbinden",
@@ -9625,7 +9625,7 @@
         "useTls": "TLS gebruiken",
         "useTlsDescription": "Inschakelen voor poort 465. Laat uit voor 587 of 25 (STARTTLS).",
         "enable": "Inschakelen",
-        "enableDescription": "Als dit uit staat, verstuurt Harly vanaf het gedeelde adres.",
+        "enableDescription": "Als dit uit staat, verstuurt Plomum vanaf het gedeelde adres.",
         "testConnection": "Verbinding testen",
         "sendTestEmail": "Testmail versturen"
       },
@@ -9655,7 +9655,7 @@
         "saved": "DocuSeal-instellingen opgeslagen",
         "manageConnection": "Verbinding beheren",
         "connectDocuSeal": "DocuSeal verbinden",
-        "description": "Koppel Harly aan je zelfgehoste DocuSeal-instantie. Het API-token wordt versleuteld opgeslagen en nooit opnieuw getoond.",
+        "description": "Koppel Plomum aan je zelfgehoste DocuSeal-instantie. Het API-token wordt versleuteld opgeslagen en nooit opnieuw getoond.",
         "docsLink": "DocuSeal-documentatie",
         "instanceUrl": "Instantie-URL",
         "instanceUrlHelp": "Basis-URL van je DocuSeal-instantie (zonder /api).",
@@ -10061,7 +10061,7 @@
         "chipImages": "afbeeldingen",
         "chipNoToolCalling": "geen tool-aanroepen",
         "chipDeprecated": "verouderd",
-        "toolCallingWarning": "Dit model ondersteunt geen tool-aanroepen. Harly AI gebruikt tools om je pipeline te lezen en bij te werken, dus het werkt er mogelijk niet goed mee."
+        "toolCallingWarning": "Dit model ondersteunt geen tool-aanroepen. Plomum AI gebruikt tools om je pipeline te lezen en bij te werken, dus het werkt er mogelijk niet goed mee."
       },
       "microsoftTeamsConnectPanel": {
         "connected": "Verbonden",
@@ -10217,7 +10217,7 @@
         "notConfigured": "Niet ingesteld",
         "lastSyncError": "Laatste synchronisatiefout van de mailbox: {error}",
         "formTitle": "Inkomende e-mail van kandidaten instellen",
-        "formDescription": "Kies hoe Harly antwoorden ontvangt. Met een gedeelde mailbox lees en verstuur je vanuit Inbox. Threaded antwoorden importeren nieuwe berichten via Resend of Postmark.",
+        "formDescription": "Kies hoe Plomum antwoorden ontvangt. Met een gedeelde mailbox lees en verstuur je vanuit Inbox. Threaded antwoorden importeren nieuwe berichten via Resend of Postmark.",
         "saveChanges": "Wijzigingen opslaan",
         "routeLabel": "Antwoordroute",
         "routeSharedMailbox": "Gedeelde mailbox (IMAP + SMTP)",
@@ -10248,7 +10248,7 @@
         "testImap": "IMAP-verbinding testen",
         "storedSecretPlaceholder": "•••••••• (opgeslagen, laat leeg om te behouden)",
         "provider": "Provider",
-        "replyDomainHelp": "Zet een MX-record naar dit domein bij je provider. Harly geeft elke applicatie een eigen antwoordadres onder dit domein.",
+        "replyDomainHelp": "Zet een MX-record naar dit domein bij je provider. Plomum geeft elke applicatie een eigen antwoordadres onder dit domein.",
         "basicAuthPassword": "Wachtwoord voor Basic Auth",
         "webhookSigningSecret": "Ondertekeningsgeheim van de webhook",
         "basicAuthPlaceholder": "Stel dit in als het Basic Auth-wachtwoord van de URL",
@@ -10324,7 +10324,7 @@
             "description": "Toon per document een overzichtelijke tijdlijn: wie is uitgenodigd, wie de link heeft geopend, geverifieerd, toestemming heeft gegeven, heeft ondertekend, geweigerd of herinnerd is."
           }
         },
-        "description": "Bepaal welke functies voor ondertekenen beschikbaar zijn voor deze werkruimte. Ondertekenen in Harly voldoet aan compliance-eisen, maar vervangt je juridisch beleid niet.",
+        "description": "Bepaal welke functies voor ondertekenen beschikbaar zijn voor deze werkruimte. Ondertekenen in Plomum voldoet aan compliance-eisen, maar vervangt je juridisch beleid niet.",
         "active": "Actief",
         "disabled": "Uitgeschakeld",
         "linkLifetimeRange": "De geldigheid van de link moet tussen {min} en {max} dagen liggen.",
@@ -10402,7 +10402,7 @@
         "configureSlack": "Slack instellen",
         "configureDescription": "Verbonden met {teamName}. Kies een kanaal en gebeurtenissen.",
         "loadChannels": "Kanalen laden uit Slack",
-        "noChannels": "Geen kanalen gevonden. Voeg eerst de Harly-bot toe aan een kanaal.",
+        "noChannels": "Geen kanalen gevonden. Voeg eerst de Plomum-bot toe aan een kanaal.",
         "selectedChannel": "Geselecteerd: <b>#{channelName}</b>",
         "notifyOn": "Meldingen bij",
         "enable": "Inschakelen",
@@ -10514,10 +10514,10 @@
       },
       "integrationSetupGuide": {
         "title": "Zo schakel je het in",
-        "description": "Deze integratie wordt op de server geconfigureerd, niet in de browser. Wie deze Harly-installatie beheert, kan haar inschakelen.",
+        "description": "Deze integratie wordt op de server geconfigureerd, niet in de browser. Wie deze Plomum-installatie beheert, kan haar inschakelen.",
         "stepVariables": "Stel deze omgevingsvariabelen in:",
         "stepCallback": "Registreer deze redirect-URL bij de provider:",
-        "stepRestart": "Herstart Harly. Daarna toont deze pagina de verbindingsknop.",
+        "stepRestart": "Herstart Plomum. Daarna toont deze pagina de verbindingsknop.",
         "copy": "{value} kopiëren",
         "docs": "Configuratiereferentie"
       },
@@ -10525,7 +10525,7 @@
         "connected": "OpenRouter verbonden. De sleutel wordt versleuteld opgeslagen.",
         "errors": {
           "denied": "Toegang tot OpenRouter is niet verleend. Probeer het opnieuw.",
-          "unauthorized": "Log eerst in bij Harly en probeer het opnieuw.",
+          "unauthorized": "Log eerst in bij Plomum en probeer het opnieuw.",
           "forbidden": "Je hebt geen toestemming om de AI-instellingen te wijzigen.",
           "no_workspace": "Er is geen werkruimte beschikbaar voor dit account.",
           "invalid_state": "Het verbindingsverzoek is verlopen of ongeldig. Begin opnieuw.",
@@ -10642,12 +10642,12 @@
           },
           "evaluationCompleted": {
             "label": "AI-beoordeling afgerond",
-            "blurb": "Harly heeft de score van de sollicitatie van een kandidaat berekend.",
+            "blurb": "Plomum heeft de score van de sollicitatie van een kandidaat berekend.",
             "phrase": "een AI-beoordeling is afgerond"
           },
           "webhookReceived": {
             "label": "Webhook ontvangen",
-            "blurb": "Een extern systeem stuurt een geverifieerde gebeurtenis naar Harly.",
+            "blurb": "Een extern systeem stuurt een geverifieerde gebeurtenis naar Plomum.",
             "phrase": "een webhook wordt ontvangen"
           },
           "applicationWithdrawn": {
@@ -10892,7 +10892,7 @@
           },
           "sendDocumentForSignature": {
             "label": "Naar ondertekening sturen",
-            "blurb": "Nodig de kandidaat uit om een PDF te ondertekenen in het Harly-portaal.",
+            "blurb": "Nodig de kandidaat uit om een PDF te ondertekenen in het Plomum-portaal.",
             "fields": {
               "documentId": "Bestaand document om te ondertekenen",
               "documentRequestId": "Geüpload verzoek uit eerdere stap",
@@ -10999,12 +10999,12 @@
           },
           "sendInAppAlert": {
             "label": "In-app melding maken",
-            "blurb": "Stuur een teamlid een duurzame, ontdubbelde melding in Harly.",
+            "blurb": "Stuur een teamlid een duurzame, ontdubbelde melding in Plomum.",
             "fields": {
               "recipientUserId": "Ontvanger",
               "title": "Titel van melding",
               "body": "Bericht",
-              "href": "Harly-pad"
+              "href": "Plomum-pad"
             },
             "placeholders": {
               "title": "Beoordeel deze kandidaat",
@@ -11456,7 +11456,7 @@
           "paperCopy": "Je kunt de afzender vragen om een papieren exemplaar of om op papier te ondertekenen. Doe je dat, stop dan hier en weiger hieronder.",
           "withdraw": "Je kunt je toestemming intrekken voordat je ondertekent, door deze pagina te sluiten of Weigeren te kiezen. Intrekken nadat je hebt ondertekend, heft de handtekening niet op.",
           "requirements": "Je hebt een apparaat met een moderne browser en een e-mailadres nodig om je kopie te ontvangen.",
-          "evidence": "Harly registreert het tijdstip, je IP-adres en browser, de vingerafdruk van het document en wat je hebt ingevuld, als bewijs van je handtekening."
+          "evidence": "Plomum registreert het tijdstip, je IP-adres en browser, de vingerafdruk van het document en wat je hebt ingevuld, als bewijs van je handtekening."
         },
         "statement": "Ik heb de informatie hierboven gelezen. Ik ga akkoord met het gebruik van een elektronische handtekening en met het elektronisch ontvangen van dit document, en ik bevestig dat de handtekening die ik zet van mij is."
       }
@@ -12155,7 +12155,7 @@
           "jobClosed": "Een vacature wordt gesloten.",
           "mailReceived": "Er komt een e-mail binnen in de conversatie van een kandidaat.",
           "evaluationCompleted": "Een AI-beoordeling is klaar.",
-          "webhookReceived": "Harly ontvangt een payload via een inkomende webhook.",
+          "webhookReceived": "Plomum ontvangt een payload via een inkomende webhook.",
           "applicationWithdrawn": "Een sollicitatie wordt teruggetrokken.",
           "interviewNoShow": "Een kandidaat verschijnt niet op een gesprek.",
           "offerCreated": "Een aanbod wordt opgesteld.",
@@ -12236,11 +12236,11 @@
       },
       "possibleDuplicateCandidate": {
         "title": "Mogelijke dubbele kandidaat",
-        "body": "Harly AI vond een mogelijke overeenkomst met {names}."
+        "body": "Plomum AI vond een mogelijke overeenkomst met {names}."
       },
       "scheduledReportFailing": {
         "title": "Scheduled report keeps failing: {name}",
-        "body": "The last {failures} runs failed. Harly keeps retrying; check the schedule in Reports."
+        "body": "The last {failures} runs failed. Plomum keeps retrying; check the schedule in Reports."
       },
       "jobApprovalRequested": {
         "title": "Goedkeuring gevraagd: {jobTitle}",
@@ -12407,15 +12407,15 @@
       },
       "emailDeliveryFailed": {
         "title": "E-mail aan {recipient} kon niet worden bezorgd",
-        "body": "Harly heeft het gedurende enkele uren meerdere keren geprobeerd en gaf het op. Controleer het afleverlogboek."
+        "body": "Plomum heeft het gedurende enkele uren meerdere keren geprobeerd en gaf het op. Controleer het afleverlogboek."
       },
       "emailBounced": {
         "title": "E-mail aan {recipient} is gebounced",
-        "body": "Het adres accepteert geen e-mail. Harly stuurt er niet opnieuw naartoe totdat je het van de onderdrukkingslijst verwijdert."
+        "body": "Het adres accepteert geen e-mail. Plomum stuurt er niet opnieuw naartoe totdat je het van de onderdrukkingslijst verwijdert."
       },
       "emailComplained": {
         "title": "{recipient} heeft een e-mail als spam gemarkeerd",
-        "body": "Harly stuurt dit adres niet opnieuw een e-mail."
+        "body": "Plomum stuurt dit adres niet opnieuw een e-mail."
       },
       "privacyRequestReceived": {
         "title": "{candidateName} heeft gevraagd de gegevens te wissen",
@@ -12487,7 +12487,7 @@
         },
         "connectAi": {
           "title": "AI koppelen (optioneel)",
-          "value": "Gebruik je eigen provider om kandidaten te screenen en berichten op te stellen. Harly werkt volledig zonder."
+          "value": "Gebruik je eigen provider om kandidaten te screenen en berichten op te stellen. Plomum werkt volledig zonder."
         },
         "automateWorkflow": {
           "title": "Automatiseer een workflow",
@@ -12945,8 +12945,8 @@
         "enterApiKeyToTest": "Voer een API-sleutel in om te testen.",
         "enterSmtpHostAndPortToTest": "Voer een SMTP-host en -poort in om te testen.",
         "couldNotCreateSender": "Met deze instellingen kon geen afzender worden aangemaakt.",
-        "testEmailSubject": "Harly-testmail",
-        "testEmailBody": "Dit is een testmail van {organization} via Harly.",
+        "testEmailSubject": "Plomum-testmail",
+        "testEmailBody": "Dit is een testmail van {organization} via Plomum.",
         "testEmailConfirmation": "Als je dit hebt ontvangen, werken je e-mailinstellingen.",
         "testFailedWithReason": "Test mislukt: {reason}",
         "testFailed": "Test mislukt.",
@@ -12992,7 +12992,7 @@
         "encryptionKeyMissing": "De server heeft geen bruikbare versleutelingssleutel. Corrigeer of verwijder AI_ENCRYPTION_KEY, of stel BETTER_AUTH_SECRET in.",
         "credentialsRequired": "Client-ID en clientgeheim zijn allebei verplicht.",
         "fetchCalendarsFailed": "Agenda's ophalen uit Outlook is mislukt.",
-        "testEmailSubject": "Test van Harly",
+        "testEmailSubject": "Test van Plomum",
         "testEmailBody": "<p>Je Microsoft Outlook-integratie werkt.</p>"
       },
       "portalSettingsActions": {
@@ -13023,16 +13023,16 @@
         "invalidDisplayName": "De weergavenaam mag geen < > \" @ of regeleinden bevatten en moet korter zijn dan 100 tekens."
       },
       "slackSettingsActions": {
-        "revokedReconnect": "Slack heeft deze koppeling ingetrokken. Ontkoppel en voeg Harly opnieuw toe aan Slack.",
+        "revokedReconnect": "Slack heeft deze koppeling ingetrokken. Ontkoppel en voeg Plomum opnieuw toe aan Slack.",
         "notConnected": "Slack is niet gekoppeld.",
         "encryptionKeyMissing": "De server heeft geen bruikbare versleutelingssleutel. Corrigeer of verwijder AI_ENCRYPTION_KEY, of stel BETTER_AUTH_SECRET in.",
         "credentialsRequired": "Client-ID en clientgeheim zijn allebei verplicht.",
         "fetchChannelsFailed": "Kanalen ophalen uit Slack is mislukt.",
         "eventRequired": "Selecteer minstens één Slack-gebeurtenis voordat je meldingen inschakelt.",
-        "botMustBeMember": "De Harly-bot moet lid zijn van het gekozen kanaal.",
+        "botMustBeMember": "De Plomum-bot moet lid zijn van het gekozen kanaal.",
         "channelValidationFailed": "Het gekozen Slack-kanaal kon niet worden gecontroleerd.",
-        "testMessageText": "Testbericht van Harly",
-        "testMessageHeading": "👋 *Test van Harly*. Je Slack-integratie werkt.",
+        "testMessageText": "Testbericht van Plomum",
+        "testMessageHeading": "👋 *Test van Plomum*. Je Slack-integratie werkt.",
         "testMessageContext": "Dit is een testmelding. Echte gebeurtenissen verschijnen hier.",
         "deliveryNotFound": "Slack-bezorging niet gevonden.",
         "onlyFailedReplayable": "Alleen mislukte Slack-bezorgingen kunnen opnieuw worden verstuurd."
@@ -13105,8 +13105,8 @@
         "categoryNameTaken": "Er bestaat al een categorie met die naam.",
         "invalidRecipient": "Voer een geldig e-mailadres, een naam en een onderwerp voor de ontvanger in.",
         "voidReasonRequired": "Voer kort een reden in om het verzoek in te trekken.",
-        "nativeVoidNotPending": "Alleen een lopend Harly-ondertekenverzoek kan worden ingetrokken.",
-        "nativeEnvelopeMissing": "Het Harly-ondertekenverzoek kon niet worden opgehaald.",
+        "nativeVoidNotPending": "Alleen een lopend Plomum-ondertekenverzoek kan worden ingetrokken.",
+        "nativeEnvelopeMissing": "Het Plomum-ondertekenverzoek kon niet worden opgehaald.",
         "notVoidable": "Dit document hoort niet bij een ondertekenverzoek dat kan worden ingetrokken.",
         "signedCannotVoid": "Ondertekende documenten kunnen niet worden gewijzigd en niet worden ingetrokken.",
         "docusealSubmissionMissing": "De DocuSeal-aanvraag voor dit document kon niet worden gevonden.",
@@ -13120,7 +13120,7 @@
         "invalidBulkDelete": "Ongeldig verzoek voor bulkverwijdering.",
         "noneDeletable": "Geen van de geselecteerde documenten kon worden verwijderd (juridische blokkade of openstaande handtekening).",
         "invalidSigner": "Ongeldige ondertekenaar.",
-        "noNativeSigningRequest": "Dit document heeft geen lopend Harly-ondertekenverzoek.",
+        "noNativeSigningRequest": "Dit document heeft geen lopend Plomum-ondertekenverzoek.",
         "signerNotFound": "Ondertekenaar niet gevonden.",
         "signerNotCurrent": "Deze ondertekenaar is nu niet aan de beurt om te ondertekenen.",
         "signingLinkExpired": "Deze ondertekenlink is verlopen. Trek het verzoek in en verstuur het opnieuw.",
@@ -13136,8 +13136,8 @@
         "cannotSign": "Je kunt dit document niet ondertekenen.",
         "archivedCannotSign": "Gearchiveerde documenten kunnen niet worden ondertekend.",
         "signatureWorkflowExists": "Dit document heeft al een ondertekenproces.",
-        "pdfRequired": "Ondertekenen in Harly vereist een pdf-document.",
-        "notEnabled": "Ondertekenen in Harly is niet ingeschakeld voor deze werkruimte.",
+        "pdfRequired": "Ondertekenen in Plomum vereist een pdf-document.",
+        "notEnabled": "Ondertekenen in Plomum is niet ingeschakeld voor deze werkruimte.",
         "signaturePng": "De handtekening moet een geldige PNG-afbeelding zijn.",
         "chooseSignature": "Kies of teken een handtekening.",
         "savedSignatureNotFound": "Opgeslagen handtekening niet gevonden.",
@@ -14073,7 +14073,7 @@
       "sendFailure": {
         "sampleRecipient": "Dit is een voorbeeldadres en kan geen e-mail ontvangen.",
         "generic": "Versturen mislukt. Probeer het opnieuw.",
-        "suppressed": "Dit adres is eerder gebounced of afgemeld, dus Harly stuurt er geen e-mail naartoe. Een beheerder kan de blokkade opheffen in Instellingen, E-mail."
+        "suppressed": "Dit adres is eerder gebounced of afgemeld, dus Plomum stuurt er geen e-mail naartoe. Een beheerder kan de blokkade opheffen in Instellingen, E-mail."
       }
     },
     "emailOutbox": {

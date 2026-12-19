@@ -49,7 +49,7 @@ describe("isAllowedOrigin", () => {
 describe("server info", () => {
   it("titles the server with the workspace name and points icons at the instance", () => {
     const info = buildServerInfo({ workspaceName: "Acme", logo: "/api/storage/logo.png", appOrigin: "https://harly.test", version: "0.2.4" });
-    expect(info).toMatchObject({ name: "harly", title: "Acme · Harly", version: "0.2.4", websiteUrl: "https://harly.test" });
+    expect(info).toMatchObject({ name: "harly", title: "Acme · Plomum", version: "0.2.4", websiteUrl: "https://harly.test" });
     expect(info.icons?.[0]).toMatchObject({ src: "https://harly.test/api/storage/logo.png", mimeType: "image/png" });
   });
 

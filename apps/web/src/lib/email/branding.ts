@@ -41,7 +41,7 @@ export async function getWorkspaceEmailBranding(
     .limit(1);
 
   if (!row) {
-    return { name: "Harly" };
+    return { name: "Plomum" };
   }
 
   const config = normalizeCareerPageConfig(row.careerPageConfig);

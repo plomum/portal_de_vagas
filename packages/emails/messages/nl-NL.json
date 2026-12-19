@@ -11,20 +11,20 @@
   },
   "reset": {
     "subject": "Je wachtwoord opnieuw instellen",
-    "preview": "Stel je Harly-wachtwoord opnieuw in. Deze link verloopt over 1 uur.",
+    "preview": "Stel je Plomum-wachtwoord opnieuw in. Deze link verloopt over 1 uur.",
     "heading": "Je wachtwoord opnieuw instellen",
-    "body": "Iemand heeft gevraagd het wachtwoord van je Harly-account opnieuw in te stellen. Kies via de knop hieronder een nieuw wachtwoord.",
+    "body": "Iemand heeft gevraagd het wachtwoord van je Plomum-account opnieuw in te stellen. Kies via de knop hieronder een nieuw wachtwoord.",
     "button": "Wachtwoord wijzigen",
     "notice": "Heb je dit niet aangevraagd? Dan kun je deze e-mail negeren. Je wachtwoord verandert pas als je de link opent en een nieuw wachtwoord aanmaakt."
   },
   "verify": {
     "subject": "Bevestig je e-mailadres",
-    "preview": "Bevestig je e-mailadres voor Harly.",
+    "preview": "Bevestig je e-mailadres voor Plomum.",
     "heading": "Bevestig je e-mailadres",
     "greeting": "Hallo {name},",
     "body": "Bevestig via de knop hieronder je adres en voltooi het instellen van je account. Deze link verloopt over 24 uur.",
     "button": "E-mailadres bevestigen",
-    "notice": "Heb je je niet aangemeld bij Harly? Dan kun je deze e-mail negeren."
+    "notice": "Heb je je niet aangemeld bij Plomum? Dan kun je deze e-mail negeren."
   },
   "portalMagic": {
     "subject": "Je inloglink",
@@ -33,7 +33,7 @@
     "body": "Log in via de link hieronder. Je kunt de link één keer gebruiken en hij verloopt over 15 minuten."
   },
   "staffMagic": {
-    "subject": "Log in bij Harly",
+    "subject": "Log in bij Plomum",
     "preview": "Je inloglink staat klaar.",
     "body": "Log in via de link hieronder. Heb je deze niet aangevraagd? Dan kun je deze e-mail negeren."
   },
@@ -46,7 +46,7 @@
     "notice": "Heb je deze link niet aangevraagd? Dan kun je deze e-mail negeren. Je wachtwoord is niet gewijzigd."
   },
   "welcome": {
-    "subject": "Welkom bij Harly",
+    "subject": "Welkom bij Plomum",
     "preview": "Welkom bij {workspace}, {name}. Laten we beginnen.",
     "heading": "Welkom, {name}",
     "body": "Je werkruimte {workspace} is klaar. Plaats je eerste vacature op je vacaturepagina en volg kandidaten op één plek.",
@@ -54,7 +54,7 @@
   },
   "invitation": {
     "subject": "{inviter} heeft je uitgenodigd voor {workspace}",
-    "preview": "{inviter} heeft je toegevoegd aan {workspace} op Harly.",
+    "preview": "{inviter} heeft je toegevoegd aan {workspace} op Plomum.",
     "heading": "Je bent uitgenodigd voor {workspace}",
     "body": "<strong>{inviter}</strong> heeft je als <strong>{role}</strong> toegevoegd aan <strong>{workspace}</strong>. Accepteer de uitnodiging om je account in te stellen.",
     "button": "Uitnodiging accepteren",

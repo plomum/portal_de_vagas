@@ -14,7 +14,7 @@ export type ModelOption = {
   inputCostPerM?: number;
   outputCostPerM?: number;
   deprecated?: boolean;
-  /** False for entries from Harly's own curated list (no capability data). */
+  /** False for entries from Plomum's own curated list (no capability data). */
   fromCatalog: boolean;
 };
 

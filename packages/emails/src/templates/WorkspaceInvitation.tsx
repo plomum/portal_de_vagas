@@ -73,5 +73,5 @@ WorkspaceInvitation.PreviewProps = {
   inviterName: "Max",
   workspaceName: "Acme Inc.",
   role: "recruiter",
-  acceptUrl: "https://app.harly.dev/join?token=abc123",
+  acceptUrl: "https://people.plomum.com/join?token=abc123",
 } satisfies WorkspaceInvitationProps;

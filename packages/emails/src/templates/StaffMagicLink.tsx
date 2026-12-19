@@ -41,5 +41,5 @@ export function StaffMagicLinkEmail({ loginUrl, locale }: StaffMagicLinkEmailPro
 }
 
 StaffMagicLinkEmail.PreviewProps = {
-  loginUrl: "https://app.harly.dev/api/auth/magic-link/verify?token=abc123",
+  loginUrl: "https://people.plomum.com/api/auth/magic-link/verify?token=abc123",
 } satisfies StaffMagicLinkEmailProps;

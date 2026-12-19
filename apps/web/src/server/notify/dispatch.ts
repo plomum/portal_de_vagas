@@ -59,7 +59,7 @@ type Normalized = {
 };
 
 const DEFAULT_BRANDING: ChatBranding = {
-  name: "Harly",
+  name: "Plomum",
   logoUrl: null,
   primaryColor: "#2f6f4e",
   websiteUrl: null,
@@ -258,7 +258,7 @@ function slackPayload(n: Normalized): unknown {
   }
   blocks.push({
     type: "context",
-    elements: [{ type: "mrkdwn", text: `<${n.href}|Open in Harly>` }],
+    elements: [{ type: "mrkdwn", text: `<${n.href}|Open in Plomum>` }],
   });
   return {
     text: `${n.title}${n.detail ? ` · ${n.detail}` : ""}${n.message ? `: ${n.message}` : ""}`,
@@ -269,7 +269,7 @@ function slackPayload(n: Normalized): unknown {
 function discordPayload(n: Normalized): unknown {
   const brandingFooter = n.branding.hideHarlyBranding
     ? n.branding.name
-    : `${n.branding.name} · Powered by Harly`;
+    : `${n.branding.name} · Powered by Plomum`;
   const description = [n.detail, n.message ? `> ${n.message}` : null]
     .filter(Boolean)
     .join("\n\n");
@@ -290,7 +290,7 @@ function discordPayload(n: Normalized): unknown {
     components: [
       {
         type: 1,
-        components: [{ type: 2, style: 5, label: "Open in Harly", url: n.href }],
+        components: [{ type: 2, style: 5, label: "Open in Plomum", url: n.href }],
       },
     ],
   };
@@ -460,7 +460,7 @@ export function telegramText(event: WebhookEvent, data: Record<string, unknown>)
   const n = normalize(event, data);
   const detail = n.detail ? ` , ${escapeHtml(n.detail)}` : "";
   const message = n.message ? `\n\n${escapeHtml(n.message)}` : "";
-  return `${n.emoji} <b>${escapeHtml(n.title)}</b>${detail}${message}\n<a href="${n.href}">Open in Harly</a>`;
+  return `${n.emoji} <b>${escapeHtml(n.title)}</b>${detail}${message}\n<a href="${n.href}">Open in Plomum</a>`;
 }
 
 export async function sendWorkflowTelegramMessage(

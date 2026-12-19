@@ -28,7 +28,7 @@ export function describeScopes(scopes: readonly McpScope[]) {
 
 /**
  * Dynamic client registration lets anyone register an app under any display
- * name. An app Harly does not recognize that requests write access therefore
+ * name. An app Plomum does not recognize that requests write access therefore
  * gets an extra, explicit warning on the consent page.
  */
 export function needsUnverifiedWriteWarning(

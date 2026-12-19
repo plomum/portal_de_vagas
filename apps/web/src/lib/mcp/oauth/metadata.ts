@@ -28,6 +28,6 @@ export function buildProtectedResourceMetadata(origin: string) {
     authorization_servers: [origin],
     scopes_supported: [...MCP_SCOPES_SUPPORTED].filter((s) => s !== "offline_access"),
     bearer_methods_supported: ["header"],
-    resource_name: "Harly MCP",
+    resource_name: "Plomum MCP",
   };
 }

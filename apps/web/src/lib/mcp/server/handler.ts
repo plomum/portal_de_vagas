@@ -139,7 +139,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
   }
 
   if (!(await isMcpEnabledForWorkspace(verified.workspaceId))) {
-    return finish(forbiddenResponse("mcp_disabled", "An administrator has turned off AI agent access (MCP) for this Harly workspace."));
+    return finish(forbiddenResponse("mcp_disabled", "An administrator has turned off AI agent access (MCP) for this Plomum workspace."));
   }
 
   const actor: McpActor = {
@@ -162,7 +162,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
     return finish(unauthorizedResponse(resourceMetadataUrl, { invalidToken: true, description: "The account behind this token is no longer a member of the workspace." }));
   }
   if (!identity.permissions.includes("mcp:use")) {
-    return finish(forbiddenResponse("mcp_not_permitted", "Your Harly role does not allow connecting AI agents. Ask a workspace admin for the \"Connect AI agents\" permission."));
+    return finish(forbiddenResponse("mcp_not_permitted", "Your Plomum role does not allow connecting AI agents. Ask a workspace admin for the \"Connect AI agents\" permission."));
   }
 
   const parsed = await readJsonBody(request);
@@ -170,7 +170,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
 
   // A call to a real tool this connection can't use gets a precise answer
   // instead of "unknown tool": 403 insufficient_scope (clients can step up) or
-  // a readable refusal for a missing Harly permission.
+  // a readable refusal for a missing Plomum permission.
   const target = toolCallTarget(parsed.body);
   if (target) {
     const tool = MCP_TOOLS.find((candidate) => candidate.name === target.name);
@@ -178,7 +178,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
       const access = evaluateToolAccess(tool, { scopes: actor.scopes, permissions: identity.permissions });
       if (access === "missing_scope") return finish(insufficientScopeResponse(tool.scope, resourceMetadataUrl));
       if (access === "missing_permission") {
-        return finish(jsonRpcToolError(target.id, "Error (forbidden): Your Harly role does not allow this action."));
+        return finish(jsonRpcToolError(target.id, "Error (forbidden): Your Plomum role does not allow this action."));
       }
     }
   }

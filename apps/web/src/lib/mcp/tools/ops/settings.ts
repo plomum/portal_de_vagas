@@ -54,7 +54,7 @@ export function stripUrlCredentials(value: string | null): string | null {
   }
 }
 
-/** Build a FormData from plain values (server actions in Harly take FormData). Undefined entries are skipped. */
+/** Build a FormData from plain values (server actions in Plomum take FormData). Undefined entries are skipped. */
 export function buildFormData(values: Record<string, string | boolean | null | undefined>): FormData {
   const form = new FormData();
   for (const [key, value] of Object.entries(values)) {
@@ -271,7 +271,7 @@ export const settingsTools: McpToolDefinition[] = [
   defineMcpTool({
     name: "settings_signature_get",
     title: "E-signature settings",
-    description: "Native e-signature configuration: whether Harly Sign and remote signing are enabled, OTP and security mode, expiration and reminder cadence, saved/vector signatures and the signing timeline.",
+    description: "Native e-signature configuration: whether Plomum Sign and remote signing are enabled, OTP and security mode, expiration and reminder cadence, saved/vector signatures and the signing timeline.",
     group: "settings",
     scope: "settings:read",
     permission: "settings:edit",
@@ -659,7 +659,7 @@ export const settingsTools: McpToolDefinition[] = [
     name: "settings_members_invite",
     title: "Invite teammates",
     description:
-      "Invite people to the workspace by email with a role key (settings_roles_list). Existing Harly users are added right away; new people get an invitation email (this sends real email). The Owner role cannot be granted by invite, and you cannot grant a role above your own. Returns how many were invited or added and which emails were skipped and why.",
+      "Invite people to the workspace by email with a role key (settings_roles_list). Existing Plomum users are added right away; new people get an invitation email (this sends real email). The Owner role cannot be granted by invite, and you cannot grant a role above your own. Returns how many were invited or added and which emails were skipped and why.",
     group: "settings",
     scope: "settings:write",
     permission: "members:invite",

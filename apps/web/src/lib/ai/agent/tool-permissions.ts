@@ -5,7 +5,7 @@ import type { Permission } from "@/features/workspaces/permissions";
 import type { AgentWriteTool } from "./write-tool-names";
 
 /**
- * Permission requirements for all Harly AI READ tools.
+ * Permission requirements for all Plomum AI READ tools.
  * Null indicates a tool available to any authenticated collaboration caller.
  */
 export const AGENT_READ_TOOL_PERMISSIONS: Record<string, Permission | null> = {
@@ -97,7 +97,7 @@ export const AGENT_READ_TOOL_PERMISSIONS: Record<string, Permission | null> = {
 };
 
 /**
- * Permission requirements for all Harly AI WRITE tools.
+ * Permission requirements for all Plomum AI WRITE tools.
  */
 export const AGENT_WRITE_TOOL_PERMISSIONS: Record<AgentWriteTool, Permission> = {
   undoAgentAction: "collab:write",

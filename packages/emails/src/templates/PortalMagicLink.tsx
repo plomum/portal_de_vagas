@@ -46,5 +46,5 @@ export function PortalMagicLinkEmail({ candidateName, loginUrl, locale }: Portal
 
 PortalMagicLinkEmail.PreviewProps = {
   candidateName: "Ava",
-  loginUrl: "https://app.harly.dev/portal/login?token=abc123",
+  loginUrl: "https://people.plomum.com/portal/login?token=abc123",
 } satisfies PortalMagicLinkEmailProps;

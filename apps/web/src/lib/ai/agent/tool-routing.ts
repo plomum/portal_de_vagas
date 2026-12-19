@@ -8,7 +8,7 @@ import { AGENT_WRITE_TOOLS } from "./write-tool-names";
 import type { HarlyToolContext } from "./tools";
 
 /**
- * Functional groups covering every Harly AI tool (read + write). Every real
+ * Functional groups covering every Plomum AI tool (read + write). Every real
  * tool name must appear in exactly one group's `tools` array; this is
  * enforced by `assertToolRoutingCoversAllTools` and its dedicated test so a
  * newly added tool can never silently fall outside the routing gateway
@@ -306,7 +306,7 @@ const WRITE_TURN_ONLY_TOOLS: ReadonlySet<string> = new Set([
 
 /**
  * Any hint that the user wants something changed (or is confirming a change
- * Harly just suggested: "sí", "dale", "go ahead"). Deliberately broad: a false
+ * Plomum just suggested: "sí", "dale", "go ahead"). Deliberately broad: a false
  * positive only adds a few write schemas, a false negative hides the action.
  */
 const WRITE_SIGNAL_RE =
@@ -371,7 +371,7 @@ export function assertToolRoutingCoversAllTools(allToolNames: readonly string[])
   const duplicated = [...seenIn.entries()].filter(([, owners]) => owners.length > 1);
   if (duplicated.length > 0) {
     throw new Error(
-      `Harly tool routing: tool(s) declared in multiple groups: ${duplicated
+      `Plomum tool routing: tool(s) declared in multiple groups: ${duplicated
         .map(([name, owners]) => `${name} (${owners.join(", ")})`)
         .join("; ")}`,
     );
@@ -380,7 +380,7 @@ export function assertToolRoutingCoversAllTools(allToolNames: readonly string[])
   const uncovered = allToolNames.filter((name) => !seenIn.has(name));
   if (uncovered.length > 0) {
     throw new Error(
-      `Harly tool routing: tool(s) not assigned to any group in tool-routing.ts, so the gateway can never surface them: ${uncovered.join(", ")}`,
+      `Plomum tool routing: tool(s) not assigned to any group in tool-routing.ts, so the gateway can never surface them: ${uncovered.join(", ")}`,
     );
   }
 }

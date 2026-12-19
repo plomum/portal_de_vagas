@@ -361,7 +361,7 @@ export const reportsTools: McpToolDefinition[] = [
     name: "reports_dashboard_summary",
     title: "Home dashboard summary",
     description:
-      "What the Harly home dashboard shows for you: pipeline counts per stage for a job (default: the busiest open job), your open tasks and how many are due, 14-day hiring performance with trends, jobs at risk (stalled, no applicants...), candidates waiting for review, and job approvals waiting on you. Each section appears only when your role may see it (see `access`).",
+      "What the Plomum home dashboard shows for you: pipeline counts per stage for a job (default: the busiest open job), your open tasks and how many are due, 14-day hiring performance with trends, jobs at risk (stalled, no applicants...), candidates waiting for review, and job approvals waiting on you. Each section appears only when your role may see it (see `access`).",
     group: "reports",
     scope: "reports:read",
     permission: null,

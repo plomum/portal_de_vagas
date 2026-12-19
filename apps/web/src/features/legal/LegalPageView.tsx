@@ -32,7 +32,7 @@ export async function LegalPageView({
   return (
     <div className="min-h-screen bg-paper text-foreground">
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4 pr-44 sm:pr-48">
           <a
             href={careersHref as Route}
             className="flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-80"

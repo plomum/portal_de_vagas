@@ -109,6 +109,15 @@ describe("applicationFormSchema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts linkedin example format without scheme", () => {
+    const result = applicationFormSchema.safeParse({
+      ...validInput,
+      linkedinUrl: "linkedin.com/in/ada",
+    });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.linkedinUrl).toBe("https://linkedin.com/in/ada");
+  });
+
   it("rejects invalid linkedin url", () => {
     const result = applicationFormSchema.safeParse({
       ...validInput,

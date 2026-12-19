@@ -767,7 +767,7 @@ async function deliverAutomationEmail(row: OutboxRow, database: typeof db = db):
     react: createElement(CustomTemplateEmail, {
       bodyHtml: `${bodyHtml}${unsubscribeFooterHtml({ workspaceId: row.workspaceId, email: payload.to, locale: payload.recipientLocale })}`,
       locale: payload.recipientLocale,
-      companyName: payload.companyName || branding.name || "Harly",
+      companyName: payload.companyName || branding.name || "Plomum",
       companyLogoUrl: branding.logoUrl ?? undefined,
       hideBranding: branding.hideBranding,
       accentColor: branding.primaryColor ?? undefined,
@@ -882,7 +882,7 @@ async function deliverCandidateBulk(row: OutboxRow, database: typeof db = db): P
       react: createElement(CustomTemplateEmail, {
         bodyHtml: `${bodyHtml}${unsubscribeFooterHtml({ workspaceId: row.workspaceId, email: payload.candidateEmail, locale: payload.recipientLocale })}`,
         locale: resolveEmailLocale(payload.recipientLocale),
-        companyName: branding.name || "Harly",
+        companyName: branding.name || "Plomum",
         companyLogoUrl: branding.logoUrl ?? undefined,
         hideBranding: branding.hideBranding,
         accentColor: branding.primaryColor ?? undefined,
@@ -930,7 +930,7 @@ async function deliverScheduledReport(row: OutboxRow, database: typeof db = db):
     subject: payload.subject,
     react: createElement(CustomTemplateEmail, {
       bodyHtml: payload.bodyHtml,
-      companyName: payload.companyName ?? "Harly",
+      companyName: payload.companyName ?? "Plomum",
     }),
     ...deliveryOptions(row),
   });
@@ -944,7 +944,7 @@ async function deliverScheduledReport(row: OutboxRow, database: typeof db = db):
 
 function nativeBrandingProps(branding: Awaited<ReturnType<typeof getWorkspaceEmailBranding>>) {
   return {
-    companyName: branding.name || "Harly",
+    companyName: branding.name || "Plomum",
     companyLogoUrl: branding.logoUrl ?? undefined,
     hideBranding: branding.hideBranding,
     accentColor: branding.primaryColor ?? undefined,
@@ -1056,7 +1056,7 @@ async function deliverNativeSignatureOtp(row: OutboxRow, database: typeof db = d
   const code = decryptSecret(payload.code);
   const delivered = await sendRecorded(row, database, {
     to: payload.recipientEmail,
-    subject: "Your Harly Signature verification code",
+    subject: "Your Plomum Signature verification code",
     react: createElement("div", null,
       createElement("p", null, `Hello ${payload.recipientName ?? "there"},`),
       createElement("p", null, "Use this one-time code to continue signing:"),
@@ -1305,7 +1305,7 @@ async function recordOutboundConversation(input: {
     }
     if (!candidateId) return; // No candidate to thread onto; skip silently.
 
-    const sentFrom = input.delivered.from ?? process.env.EMAIL_FROM ?? "noreply@harly.dev";
+    const sentFrom = input.delivered.from ?? process.env.EMAIL_FROM ?? "noreply@plomum.com";
     const fromEmail = sentFrom.match(/<([^<>\s]+)>/)?.[1] ?? sentFrom.trim();
     await insertCanonicalMessage({
       workspaceId: input.workspaceId,

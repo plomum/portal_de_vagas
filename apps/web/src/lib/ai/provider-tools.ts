@@ -7,7 +7,7 @@ import { safeAiFetch } from "./safe-fetch";
  * Each provider validates tool JSON Schema differently.
  *
  * Google rejects a non-string enum, so `z.literal(1)` is sent as `"1"` and
- * coerced back to `1` before Harly validates the call. OpenAI strict mode
+ * coerced back to `1` before Plomum validates the call. OpenAI strict mode
  * wants the numeric literal, so every other provider keeps it.
  *
  * xAI rejects two things that the AI SDK emits: `additionalProperties: false`
@@ -17,8 +17,8 @@ import { safeAiFetch } from "./safe-fetch";
  *
  * Anthropic strict tools reject numeric and length bounds ("For 'integer'
  * type, properties maximum, minimum are not supported") and allow at most 20
- * strict tools per request; Harly sends more. Tools are therefore sent to
- * Anthropic without `strict`. Harly validates every call against the Zod
+ * strict tools per request; Plomum sends more. Tools are therefore sent to
+ * Anthropic without `strict`. Plomum validates every call against the Zod
  * schema itself, so nothing is accepted that strict mode would have refused.
  */
 type JsonSchema = {

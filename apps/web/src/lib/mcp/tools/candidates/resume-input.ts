@@ -50,7 +50,7 @@ export const resumeInputSchema = z
       .trim()
       .max(2000)
       .optional()
-      .describe("Public https:// link Harly downloads the file from (no credentials in the URL, max 10 MB). Provide url or base64, not both."),
+      .describe("Public https:// link Plomum downloads the file from (no credentials in the URL, max 10 MB). Provide url or base64, not both."),
     base64: z
       .string()
       .max(Math.ceil((maxResumeFileSize * 4) / 3) + 16)

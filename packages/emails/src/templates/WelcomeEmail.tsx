@@ -12,7 +12,7 @@ export type WelcomeEmailProps = {
   branding?: WorkspaceEmailBranding;
 };
 
-export const welcomeEmailSubject = "Welcome to Harly";
+export const welcomeEmailSubject = "Welcome to Plomum";
 
 export function getWelcomeEmailSubject(locale?: string | null) {
   return emailTranslator(locale)("welcome.subject");
@@ -26,7 +26,7 @@ export function WelcomeEmail({
   branding,
 }: WelcomeEmailProps) {
   const t = emailTranslator(locale);
-  const displayName = workspaceName || branding?.name || "Harly";
+  const displayName = workspaceName || branding?.name || "Plomum";
 
   return (
     <HarlyLayout
@@ -56,5 +56,5 @@ export function WelcomeEmail({
 WelcomeEmail.PreviewProps = {
   userName: "Ava",
   workspaceName: "Acme Inc.",
-  dashboardUrl: "https://app.harly.dev/dashboard",
+  dashboardUrl: "https://people.plomum.com/dashboard",
 } satisfies WelcomeEmailProps;

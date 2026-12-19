@@ -46,5 +46,5 @@ export function ResetPasswordEmail({ resetUrl, locale }: ResetPasswordEmailProps
 
 ResetPasswordEmail.PreviewProps = {
   userName: "Ava",
-  resetUrl: "https://app.harly.dev/reset-password?token=abc123",
+  resetUrl: "https://people.plomum.com/reset-password?token=abc123",
 } satisfies ResetPasswordEmailProps;

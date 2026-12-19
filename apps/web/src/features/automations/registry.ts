@@ -1981,7 +1981,7 @@ const sendDiscordHandler: ActionHandler<z.infer<typeof sendSlackSchema>> = {
 };
 
 // ---------------------------------------------------------------------------
-// send_in_app_alert — durable Harly notification
+// send_in_app_alert — durable Plomum notification
 // ---------------------------------------------------------------------------
 
 const sendInAppAlertSchema = z.object({
@@ -1992,7 +1992,7 @@ const sendInAppAlertSchema = z.object({
   // resolved value is checked again in the handler so a template cannot turn
   // an internal alert into an external redirect.
   href: z.string().trim().refine((value) => value === "" || value.startsWith("/") || value.includes("{{"), {
-    message: "Alert links must be internal Harly paths or workflow templates.",
+    message: "Alert links must be internal Plomum paths or workflow templates.",
   }).optional(),
 });
 
@@ -2032,7 +2032,7 @@ const sendInAppAlertHandler: ActionHandler<z.infer<typeof sendInAppAlertSchema>>
 
     const href = input.href ? interpolateTemplate(input.href, values) : undefined;
     if (href && !href.startsWith("/")) {
-      return { success: false, error: "Alert links must resolve to an internal Harly path.", errorCode: "ALERT_INVALID_HREF" };
+      return { success: false, error: "Alert links must resolve to an internal Plomum path.", errorCode: "ALERT_INVALID_HREF" };
     }
 
     await createNotification({

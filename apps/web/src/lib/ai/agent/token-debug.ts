@@ -1,7 +1,7 @@
 import { asSchema, type ModelMessage } from "ai";
 
 /**
- * Dev-only prompt-size breakdown for the Harly AI chat route, enabled with
+ * Dev-only prompt-size breakdown for the Plomum AI chat route, enabled with
  * HARLY_AI_TOKEN_DEBUG=1. Token counts are estimates (characters / 4); they
  * exist to show which part of the request dominates, not to bill anything.
  */

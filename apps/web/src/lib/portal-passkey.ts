@@ -7,7 +7,7 @@ import { getHarlyPublicOrigin } from "@/lib/public-origin";
 
 const publicUrl = new URL(getHarlyPublicOrigin());
 export const PORTAL_RP_ID = publicUrl.hostname;
-export const PORTAL_RP_NAME = "Harly";
+export const PORTAL_RP_NAME = "Plomum";
 export const PORTAL_ORIGIN = publicUrl.origin;
 
 export async function storePortalChallenge(

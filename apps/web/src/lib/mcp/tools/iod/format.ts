@@ -12,7 +12,7 @@ export function clampLimit(limit: number | undefined, fallback = DEFAULT_LIMIT, 
   return Math.min(Math.max(Math.trunc(limit), 1), max);
 }
 
-/** Absolute deep link into the Harly web app. */
+/** Absolute deep link into the Plomum web app. */
 export function appLink(origin: string, path: string): string {
   return `${origin.replace(/\/+$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
 }

@@ -15,7 +15,7 @@ import {
 import { ANONYMIZED_CANDIDATE_LABEL } from "@/lib/ai/candidate-context";
 
 /**
- * Identity redaction for the Harly AI tool boundary.
+ * Identity redaction for the Plomum AI tool boundary.
  *
  * When the workspace's candidate anonymization is on, tool results must not
  * carry candidate identity to the model. Every tool result passes through
