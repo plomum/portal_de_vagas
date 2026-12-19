@@ -53,6 +53,9 @@ export type JobEnglishTranslation = {
   sourceHash: string;
   model: string;
   translatedAt: string;
+  /** Incremental translation: fields not yet translated stay in pt-BR. */
+  complete?: boolean;
+  missing?: string[];
 };
 
 type TranslatableJob = Pick<
@@ -161,6 +164,8 @@ export function storedEnglishTranslation(
     sourceHash: value.sourceHash,
     model: typeof value.model === "string" ? value.model : JOB_TRANSLATION_MODEL,
     translatedAt: typeof value.translatedAt === "string" ? value.translatedAt : "",
+    complete: value.complete !== false,
+    missing: Array.isArray(value.missing) ? value.missing.filter((m): m is string => typeof m === "string") : [],
   };
 }
 
@@ -169,7 +174,7 @@ export async function freshEnglishTranslation(
   job: TranslatableJob,
 ): Promise<JobEnglishTranslation | null> {
   const stored = storedEnglishTranslation(jobTranslations(job));
-  if (!stored) return null;
+  if (!stored || stored.complete === false) return null;
   return stored.sourceHash === (await jobTranslationSourceHash(job)) ? stored : null;
 }
 
@@ -273,29 +278,40 @@ export async function translateJobToEnglish(
   run: WorkersAiRunner,
 ): Promise<JobEnglishTranslation> {
   const source = sourcePayload(job);
-  const plain = (value: string | null | undefined) =>
-    value == null ? Promise.resolve(null) : translatePlain(run, value);
-  const html = (value: string | null | undefined) =>
-    value == null ? Promise.resolve(null) : translateHtml(run, value);
+  const missing: string[] = [];
+  const guard = async <T,>(field: string, fallback: T, fn: () => Promise<T>): Promise<T> => {
+    try { return await fn(); } catch { missing.push(field); return fallback; }
+  };
+  const plain = (field: string, value: string | null | undefined) =>
+    value == null ? Promise.resolve(null) : guard(field, value, () => translatePlain(run, value));
+  const html = (field: string, value: string | null | undefined) =>
+    value == null ? Promise.resolve(null) : guard(field, value, () => translateHtml(run, value));
 
   const [title, department, location, description, requirements, benefits, experienceLevel, sector, education] =
     await Promise.all([
-      translatePlain(run, source.title),
-      plain(source.department),
-      plain(source.location),
-      translateHtml(run, source.description),
-      html(source.requirements),
-      html(source.benefits),
-      plain(source.experienceLevel),
-      plain(source.sector),
-      plain(source.education),
+      guard("title", source.title, () => translatePlain(run, source.title)),
+      plain("department", source.department),
+      plain("location", source.location),
+      guard("description", source.description, () => translateHtml(run, source.description)),
+      html("requirements", source.requirements),
+      html("benefits", source.benefits),
+      plain("experienceLevel", source.experienceLevel),
+      plain("sector", source.sector),
+      plain("education", source.education),
     ]);
   const contentSections = await mapWithConcurrency(source.contentSections, 4, async (section) => ({
     id: section.id,
-    title: await translatePlain(run, section.title),
-    body: await translateHtml(run, section.body),
+    title: await guard(`section:${section.id}:title`, section.title, () => translatePlain(run, section.title)),
+    body: await guard(`section:${section.id}:body`, section.body, () => translateHtml(run, section.body)),
   }));
-  const questions = await mapWithConcurrency(source.questions, 4, async (question) => ({
+  const questions = await mapWithConcurrency(source.questions, 4, async (question) => guard(`question:${question.id}`, {
+      id: question.id, label: question.label,
+      ...(question.placeholder ? { placeholder: question.placeholder } : {}),
+      ...(question.description ? { description: question.description } : {}),
+      ...(question.agreeLabel ? { agreeLabel: question.agreeLabel } : {}),
+      ...(question.disagreeLabel ? { disagreeLabel: question.disagreeLabel } : {}),
+      ...(question.optionDescriptions ? { optionDescriptions: question.optionDescriptions } : {}),
+    }, async () => ({
     id: question.id,
     label: await translatePlain(run, question.label),
     ...(question.placeholder
@@ -319,7 +335,7 @@ export async function translateJobToEnglish(
           ),
         }
       : {}),
-  }));
+  })));
 
   return {
     title,
@@ -336,6 +352,8 @@ export async function translateJobToEnglish(
     sourceHash: await jobTranslationSourceHash(job),
     model: JOB_TRANSLATION_MODEL,
     translatedAt: new Date().toISOString(),
+    complete: missing.length === 0,
+    missing,
   };
 }
 
@@ -352,7 +370,10 @@ export async function ensureJobEnglishTranslation(
   try {
     const fresh = await freshEnglishTranslation(job);
     if (fresh) return fresh;
-    if (!run) return null;
+    const stored = storedEnglishTranslation(jobTranslations(job));
+    const partial =
+      stored && stored.sourceHash === (await jobTranslationSourceHash(job)) ? stored : null;
+    if (!run) return partial;
     const translation = await translateJobToEnglish(job, run);
     const cfg =
       job.boardConfig && typeof job.boardConfig === "object"
@@ -372,6 +393,9 @@ export async function ensureJobEnglishTranslation(
       jobId: job.id,
       error: error instanceof Error ? error.message : String(error),
     });
-    return null;
+    const stored = storedEnglishTranslation(jobTranslations(job));
+    return stored && stored.sourceHash === (await jobTranslationSourceHash(job).catch(() => ""))
+      ? stored
+      : null;
   }
 }
