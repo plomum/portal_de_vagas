@@ -190,9 +190,7 @@ export async function getSidebarBranding(
     .limit(1);
 
   return {
-    style: settings?.sidebarLogoStyle
-      ? normalizeLogoStyle(settings.sidebarLogoStyle)
-      : "full",
+    style: "full",
     lightUrl: settings?.sidebarLogoUrl ?? PLOMUM_BRANDING.fullLogoUrl,
     darkUrl: settings?.sidebarLogoDarkUrl ?? PLOMUM_BRANDING.fullLogoDarkUrl,
   };

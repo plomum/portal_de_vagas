@@ -71,13 +71,13 @@ describe("proxy with Cloudflare Access staff sign-in", () => {
     state.provisioned = [];
   });
 
-  it("never sends staff to the app login: /login bounces to /dashboard for Access", async () => {
-    for (const path of ["/login", "/signup", "/forgot-password", "/setup"]) {
+  it("single sign-in screen at /login; other app-login paths bounce to /dashboard", async () => {
+    for (const path of ["/signup", "/forgot-password", "/setup"]) {
       const response = await get(path);
       expect(response.status, path).toBe(307);
       expect(response.headers.get("location"), path).toBe("https://people.example.test/dashboard");
     }
-    const withTarget = await get("/login?redirect=/settings/members");
+    const withTarget = await get("/signup?redirect=/settings/members");
     expect(withTarget.headers.get("location")).toBe("https://people.example.test/settings/members");
   });
 
@@ -93,7 +93,7 @@ describe("proxy with Cloudflare Access staff sign-in", () => {
     const response = await get("/dashboard");
     expect(response.status).toBe(403);
     const login = await get("/login");
-    expect(login.headers.get("location")).toBe("https://people.example.test/dashboard");
+    expect(passesThrough(login)).toBe(true);
   });
 
   it("provisions and mints a session on first valid Access sign-in", async () => {
@@ -150,7 +150,7 @@ describe("proxy with Cloudflare Access staff sign-in", () => {
     const login = await get("/portal/login");
     expect(passesThrough(login)).toBe(true);
     const gated = await get("/portal/dashboard");
-    expect(gated.headers.get("location")).toContain("/portal/login");
+    expect(gated.headers.get("location")).toContain("/login?next=");
   });
 
   it("fails closed with a clear message when Access env is missing", async () => {
@@ -162,7 +162,7 @@ describe("proxy with Cloudflare Access staff sign-in", () => {
     const text = await dashboard.text();
     expect(text).toContain("CF_ACCESS_TEAM_DOMAIN");
     expect(text).toContain("CF_ACCESS_AUD");
-    const login = await get("/login");
+    const login = await get("/signup");
     expect(login.status).toBe(503);
   });
 });

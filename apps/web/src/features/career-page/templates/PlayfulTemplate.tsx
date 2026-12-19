@@ -1,3 +1,4 @@
+import { BrandLogo } from "../BrandLogo";
 import { Briefcase } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -49,7 +50,7 @@ export function PlayfulTemplate({
   const overlayTo = config.hero.overlayTo ?? `${accent}00`;
   const headline = config.hero.headline || t("defaultHeadline");
   const heroImage = config.hero.imageUrl ?? workspace.heroImageUrl;
-  const logo = workspace.logoUrl;
+  const logo = workspace.fullLogoUrl ?? workspace.logoUrl;
 
   return (
     <div className="text-zinc-900 dark:text-zinc-100">
@@ -88,21 +89,7 @@ export function PlayfulTemplate({
                 : "relative -mt-12 flex size-24 items-center justify-center overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900 sm:size-28"
             }
           >
-            {logo ? (
-              // eslint-disable-next-line @next/next/no-img-element -- workspace logo from storage
-              <img
-                src={logo}
-                alt={workspace.name}
-                className="size-full object-contain drop-shadow-lg"
-              />
-            ) : (
-              <span
-                className="text-3xl font-semibold"
-                style={{ color: accent }}
-              >
-                {workspace.name.charAt(0).toUpperCase()}
-              </span>
-            )}
+<BrandLogo lightUrl={logo} darkUrl={workspace.fullLogoDarkUrl} className="h-10 w-auto max-w-full object-contain drop-shadow-lg" />
           </div>
         </div>
       </header>

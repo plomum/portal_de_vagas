@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "../BrandLogo";
 import { useEffect, useId, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
@@ -155,29 +156,7 @@ export function JoinTemplate({
       <div className="mx-auto max-w-4xl px-6 py-12 sm:py-16">
         {/* Header */}
         <div className={reveal}>
-          {wordmark ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={wordmark}
-              alt={workspace.name}
-              className="h-12 w-auto max-w-[240px] object-contain object-left"
-            />
-          ) : logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={logo}
-              alt={workspace.name}
-              className="size-16 rounded-full border border-hairline bg-white object-contain p-2"
-            />
-          ) : (
-            <span
-              aria-hidden
-              className="flex size-16 items-center justify-center rounded-full text-xl font-semibold"
-              style={{ backgroundColor: tintBg, color: tintInk }}
-            >
-              {workspace.name.charAt(0).toUpperCase()}
-            </span>
-          )}
+<BrandLogo lightUrl={wordmark ?? logo} darkUrl={workspace.fullLogoDarkUrl} className="h-12 w-auto max-w-[240px] object-contain object-left" />
 
           {config.hero.showHeadline ? (
             <h1 className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">

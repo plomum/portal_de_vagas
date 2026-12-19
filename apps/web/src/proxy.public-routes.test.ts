@@ -87,7 +87,7 @@ describe("proxy for anonymous visitors", () => {
       const response = await get(path);
       expect(response.status, path).toBe(307);
       expect(response.headers.get("location"), path).toBe(
-        `https://careers.example.test/portal/login?next=${encodeURIComponent(path)}`,
+        `https://careers.example.test/login?next=${encodeURIComponent(path)}`,
       );
     }
   });

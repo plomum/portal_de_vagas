@@ -211,14 +211,14 @@ export const defaultJobApplicationSections: JobApplicationSections = {
   },
   profile: {
     resume: { visibility: "required" },
-    linkedinUrl: optionalFieldSetting(),
+    linkedinUrl: { visibility: "required" },
     githubUrl: optionalFieldSetting(),
     websiteUrl: optionalFieldSetting(),
     education: optionalFieldSetting(),
     experience: optionalFieldSetting(),
   },
   details: {
-    coverLetter: optionalFieldSetting(),
+    coverLetter: { visibility: "required" },
   },
 };
 
@@ -445,6 +445,10 @@ const applicationConfigSchema = z
       },
     };
 
+    // Plomum People: every application requires résumé PDF, LinkedIn and cover-letter PDF.
+    sections.profile.resume = { visibility: "required" };
+    sections.profile.linkedinUrl = { visibility: "required" };
+    sections.details.coverLetter = { visibility: "required" };
     const derivedProfileLinks: JobProfileLinks = {
       linkedin: visibilityToLinkSetting(sections.profile.linkedinUrl),
       github: visibilityToLinkSetting(sections.profile.githubUrl),

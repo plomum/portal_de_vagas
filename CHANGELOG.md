@@ -15,6 +15,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Added
 
+- Public candidate help at `/ajuda` (pt-BR/English) and staff help at `/dashboard/ajuda`, including how the in-app assistant and the MCP connector work (`MCP-E-ASSISTENTE.md`). Public portal language selector offers only pt-BR (default) and English.
+
 - Full Workers observability: persisted logs and traces at 100% sampling, structured JSON request/job/cron events with request id, route template, status and duration (no secrets or PII), unhandled-exception capture, `x-request-id` response header, and per-check database/email status in `/api/health/ready`. See `OBSERVABILIDADE.md`.
 
 - Manual GitHub Actions workflow (`migrate-people.yml`) to run the database migrations against the production Supabase database from the repository secret `DATABASE_URL`, without printing its value.
@@ -29,6 +31,8 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 - Workers config declares `workers_dev: false` and `preview_urls: false` so a deploy cannot reopen the workers.dev subdomain or preview URLs.
 
 ### Changed
+
+- Official Plomum signatures everywhere, correct variant per theme (public templates, job pages, admin header, single sign-in screen) and favicons for light/dark; the workspace name alone is no longer shown as branding. One sign-in screen at `/login`: candidates by magic link, staff forwarded to Cloudflare Access; `/portal/login` redirects there. Every application now requires résumé PDF, LinkedIn profile link and cover-letter PDF, enforced in the form and on the server. Error screens show a reference code and clear pt-BR guidance.
 
 - Plomum People branding: Plomum design system v2.1 applied across the app, career pages, auth screens and emails (Azul Eletrico primary, Grafite surfaces, Geist/Geist Mono, pill buttons, 12px cards, official Plomum logo), with pt-BR as the default locale.
 - The Cloudflare Workers bundle no longer embeds the offline AI model snapshot or the es/de/fr/nl email catalogs (live catalog fetch and English fallback instead), bringing the upload under Cloudflare's 64 MiB limit.

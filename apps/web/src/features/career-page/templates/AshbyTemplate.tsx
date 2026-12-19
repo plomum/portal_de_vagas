@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "../BrandLogo";
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
@@ -76,7 +77,7 @@ export function AshbyTemplate({
   const { accent, onAccent } = theme;
   const base = boardBase(boardRoot);
   const headline = config.hero.headline || t("defaultHeadline", { name: workspace.name });
-  const logo = workspace.logoUrl;
+  const logo = workspace.fullLogoUrl ?? workspace.logoUrl;
   const enabled = config.positions.filters;
   const searchId = useId();
 
@@ -130,25 +131,7 @@ export function AshbyTemplate({
                 : "justify-start",
           )}
         >
-          {logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={logo}
-              alt={config.hero.showName ? "" : workspace.name}
-              className="size-8 rounded-md object-contain"
-            />
-          ) : (
-            <span
-              aria-hidden
-              className="flex size-8 items-center justify-center rounded-md text-sm font-semibold"
-              style={{ backgroundColor: accent, color: onAccent }}
-            >
-              {workspace.name.charAt(0).toUpperCase()}
-            </span>
-          )}
-          {config.hero.showName || !logo ? (
-            <span className="text-sm font-medium text-soft-ink">{workspace.name}</span>
-          ) : null}
+<BrandLogo lightUrl={logo} darkUrl={workspace.fullLogoDarkUrl} />
         </div>
       </header>
 

@@ -81,7 +81,7 @@ function passThrough(request: NextRequest): NextResponse {
 
 // App-login entry points. In Access mode they bounce to /dashboard, where
 // Access itself runs the corporate sign-in; no password form is served.
-const ACCESS_LOGIN_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password", "/setup"];
+const ACCESS_LOGIN_PATHS = ["/signup", "/forgot-password", "/reset-password", "/setup"];
 
 // Credential endpoints that would mint a staff session outside Access.
 // Session reads, sign-out, organization and 2FA enrollment stay available.
@@ -325,7 +325,7 @@ async function route(request: NextRequest): Promise<NextResponse> {
   if (isPortalProtected(pathname)) {
     const token = request.cookies.get(PORTAL_SESSION_COOKIE)?.value;
     if (!token) {
-      const loginUrl = publicRedirectUrl(request, "/portal/login");
+      const loginUrl = publicRedirectUrl(request, "/login");
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }

@@ -44,6 +44,7 @@ export const PUBLIC_PATHS = [
   // Workspace legal pages (privacy, terms, cookies…) linked from every
   // public footer. The board-scoped variant is covered by "/board".
   "/legal",
+  "/ajuda",
   // Invite-link landing: renders a "Sign in to join" CTA for anonymous
   // visitors, so the proxy must let them through (page handles !session).
   "/join",

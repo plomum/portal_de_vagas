@@ -26,6 +26,7 @@ export default function PublicError({
         <p className="mt-1 text-sm text-muted-foreground">
           {t("description")}
         </p>
+      {error.digest ? <p className="mt-2 text-xs text-muted-foreground">Código do erro: {error.digest}</p> : null}
       </div>
       <Button variant="outline" onClick={reset}>
         {t("retry")}

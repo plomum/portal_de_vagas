@@ -27,6 +27,7 @@ export default function DashboardError({
         <p className="mt-1 text-sm text-muted-foreground">
           {t("description")}
         </p>
+      {error.digest ? <p className="mt-2 text-xs text-muted-foreground">Código do erro: {error.digest}</p> : null}
       </div>
       <div className="flex gap-3">
         <Button variant="outline" onClick={reset}>

@@ -15,9 +15,13 @@ export default getRequestConfig(async () => {
   // language its recruiter chose for the career site, for every visitor:
   // chrome, labels, validation, <html lang> and the cookie banner included.
   const careerLocale = await careerSiteLocaleForPath(requestHeaders.get(REQUEST_PATHNAME_HEADER));
-  if (careerLocale) return { locale: careerLocale, messages: messagesFor(careerLocale) };
-
   const preference = (await cookies()).get("harly_locale")?.value;
+  if (careerLocale) {
+    // Public candidate portal: pt-BR by default, English when chosen. Only these two.
+    const locale: Locale = preference === "en" ? "en" : "pt-BR";
+    return { locale, messages: messagesFor(locale) };
+  }
+
   // Saved cookie first; otherwise the browser's Accept-Language; otherwise English.
   // The public demo ignores Accept-Language so every visitor starts in English
   // until they pick a language explicitly.

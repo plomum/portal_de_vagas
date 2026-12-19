@@ -380,6 +380,11 @@ export async function submitApplicationAction(
       return undefined;
     })(),
   };
+  // Plomum People requirements, enforced server-side too.
+  if (!/linkedin\.com\//i.test(String(values.linkedinUrl ?? "")) || !String(values.coverLetter ?? "").includes("(PDF):") || !/\.pdf$/i.test(String(values.resumeFileName ?? ""))) {
+    return { status: "error", message: "Envie currículo em PDF, link do LinkedIn e carta de apresentação em PDF." };
+  }
+
   const parsed = applicationFormSchema.safeParse(values);
 
   if (!parsed.success) {

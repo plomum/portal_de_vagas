@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "../BrandLogo";
 import { Fragment, useId, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
@@ -148,8 +149,6 @@ export function ShowcaseTemplate({
     config.hero.logoType === "fullLogo"
       ? workspace.fullLogoUrl ?? workspace.logoUrl
       : workspace.logoUrl;
-  const showName =
-    config.hero.showName && !(config.hero.logoType === "fullLogo" && workspace.fullLogoUrl);
 
   // ── Jobs filtering ─────────────────────────────────────────────────────────
   const enabledFilters = config.positions.filters;
@@ -227,30 +226,7 @@ export function ShowcaseTemplate({
       <header className="relative z-10">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
           <span className="flex min-w-0 items-center gap-2.5">
-            {logoSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={logoSrc}
-                alt={showName ? "" : name}
-                className={cn(
-                  "shrink-0 object-contain",
-                  logoSrc === workspace.logoUrl && config.hero.logoType !== "fullLogo"
-                    ? "size-8 rounded-lg"
-                    : "h-8 w-auto max-w-40",
-                )}
-              />
-            ) : (
-              <span
-                className="flex size-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold"
-                style={{ backgroundColor: pal.tintBg, color: pal.ink }}
-                aria-hidden
-              >
-                {name.charAt(0).toUpperCase()}
-              </span>
-            )}
-            {(showName || !logoSrc) && (
-              <span className="truncate text-[15px] font-semibold tracking-tight">{name}</span>
-            )}
+<BrandLogo lightUrl={logoSrc} darkUrl={workspace.fullLogoDarkUrl} className="h-8 w-auto max-w-40 shrink-0 object-contain" />
           </span>
           {jobs.length > 0 && (
             <a

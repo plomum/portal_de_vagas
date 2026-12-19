@@ -55,19 +55,19 @@ describe("locale request configuration", () => {
     getHeader.mockImplementation((name: string) =>
       name === "x-harly-pathname" ? "/jobs/engineer" : "es-ES,es;q=0.9",
     );
-    getCookie.mockReturnValue({ value: "fr" });
-    careerLocale.mockResolvedValue("en");
+    getCookie.mockReturnValue({ value: "en" });
+    careerLocale.mockResolvedValue("es");
     const result = await configure();
     expect(careerLocale).toHaveBeenCalledWith("/jobs/engineer");
     expect(result.locale).toBe("en");
   });
-  it("renders a Spanish career site in Spanish for an English visitor", async () => {
+  it("renders the public portal in pt-BR by default", async () => {
     getHeader.mockImplementation((name: string) =>
       name === "x-harly-pathname" ? "/" : "en-US,en;q=0.9",
     );
     careerLocale.mockResolvedValue("es");
     const result = await configure();
-    expect(result.locale).toBe("es");
+    expect(result.locale).toBe("pt-BR");
     expect(result.messages.forgotPassword).toBeDefined();
   });
   it("keeps the visitor's language outside career pages", async () => {

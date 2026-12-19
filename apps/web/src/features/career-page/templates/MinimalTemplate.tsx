@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "../BrandLogo";
 import { useTranslations } from "next-intl";
 import { useEnumLabels } from "@/lib/enum-labels";
 import Link from "next/link";
@@ -68,8 +69,6 @@ export function MinimalTemplate({
   const bannerLogo = bannerVariantLogo ?? displayLogo;
 
   // A full wordmark already spells the name, so only pair the name with a mark.
-  const isWordmark = config.hero.logoType === "fullLogo" && Boolean(workspace.fullLogoUrl);
-  const showTopbarName = !displayLogo || (config.hero.showName && !isWordmark);
 
   const logoAlign =
     config.hero.logoPosition === "center"
@@ -172,17 +171,7 @@ export function MinimalTemplate({
         <>
           <header className="border-b border-hairline">
             <div className={cn(container, "flex items-center gap-3 py-5", logoAlign)}>
-              {displayLogo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={displayLogo}
-                  alt={showTopbarName ? "" : workspace.name}
-                  className="h-8 w-auto max-w-[200px] object-contain"
-                />
-              ) : null}
-              {showTopbarName ? (
-                <span className="text-base font-semibold tracking-tight">{workspace.name}</span>
-              ) : null}
+<BrandLogo lightUrl={displayLogo} darkUrl={workspace.fullLogoDarkUrl} className="h-8 w-auto max-w-[200px] object-contain" />
             </div>
           </header>
 

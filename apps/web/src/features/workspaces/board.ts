@@ -16,6 +16,7 @@ export type WorkspaceBoardBranding = {
   logoUrl: string | null;
   /** Full wordmark / horizontal logo. Falls back to logoUrl when null. */
   fullLogoUrl: string | null;
+  fullLogoDarkUrl?: string | null;
   tagline: string | null;
   description: string | null;
   websiteUrl: string | null;

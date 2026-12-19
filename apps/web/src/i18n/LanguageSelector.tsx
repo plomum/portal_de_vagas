@@ -71,7 +71,7 @@ function CompactLanguageSelector() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" sideOffset={6} className="min-w-44">
           <DropdownMenuRadioGroup value={locale} onValueChange={choose}>
-            {locales.map((item) => (
+            {(["pt-BR", "en"] as const).map((item) => (
               <DropdownMenuRadioItem key={item} value={item} lang={item}>
                 {names[item]}
               </DropdownMenuRadioItem>

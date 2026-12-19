@@ -2491,7 +2491,7 @@
   },
   "publicError": {
     "title": "Algo deu errado",
-    "description": "Ocorreu um erro inesperado. Tente novamente.",
+    "description": "Não foi possível carregar esta página. Tente novamente; se persistir, anote o código abaixo e fale com contato@plomum.com.",
     "retry": "Tentar novamente"
   },
   "pages": {

@@ -67,6 +67,7 @@ const workspaceBrandingSelect = {
   slug: organization.slug,
   logoUrl: organization.logo,
   fullLogoUrl: workspaceSettings.sidebarLogoUrl,
+  fullLogoDarkUrl: workspaceSettings.sidebarLogoDarkUrl,
   tagline: workspaceSettings.tagline,
   description: workspaceSettings.description,
   websiteUrl: workspaceSettings.websiteUrl,
@@ -89,6 +90,7 @@ type WorkspaceBrandingRow = {
   slug: string;
   logoUrl: string | null;
   fullLogoUrl: string | null;
+  fullLogoDarkUrl: string | null;
   tagline: string | null;
   description: string | null;
   websiteUrl: string | null;
@@ -111,6 +113,7 @@ export function toBoardBranding(
     slug: row.slug,
     logoUrl: row.logoUrl ?? PLOMUM_BRANDING.logoUrl,
     fullLogoUrl: row.fullLogoUrl ?? PLOMUM_BRANDING.fullLogoUrl,
+    fullLogoDarkUrl: row.fullLogoDarkUrl ?? PLOMUM_BRANDING.fullLogoDarkUrl,
     tagline: row.tagline ?? PLOMUM_BRANDING.tagline,
     description: row.description,
     websiteUrl: row.websiteUrl ?? PLOMUM_BRANDING.websiteUrl,

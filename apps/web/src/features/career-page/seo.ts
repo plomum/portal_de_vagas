@@ -38,7 +38,7 @@ function robots(indexable: boolean) {
   return indexable ? { index: true, follow: true } : { index: false, follow: true };
 }
 
-const PLOMUM_FAVICON = "/plomum/icon_dark.svg";
+const PLOMUM_FAVICONS = [{ url: "/plomum/icon_dark.svg", media: "(prefers-color-scheme: light)" }, { url: "/plomum/icon_light.svg", media: "(prefers-color-scheme: dark)" }];
 
 /** Open Graph wants language_TERRITORY. */
 const OG_LOCALE: Record<Locale, string> = {
@@ -63,14 +63,13 @@ export async function publicBoardMetadata(
     workspace.tagline ||
     t("boardDescription", { name: workspace.name });
   const image = config.seo.socialImageUrl ?? config.hero.imageUrl ?? workspace.heroImageUrl ?? workspace.logoUrl ?? undefined;
-  const favicon = config.seo.faviconUrl ?? workspace.logoUrl ?? PLOMUM_FAVICON;
 
   return {
     title,
     description,
     robots: robots(config.seo.indexable),
     alternates: { canonical: url },
-    icons: favicon ? { icon: favicon } : undefined,
+    icons: { icon: PLOMUM_FAVICONS },
     openGraph: { type: "website", url, title, description, siteName: workspace.name, locale: OG_LOCALE[config.language], images: image ? [{ url: image }] : undefined },
     twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
   };
@@ -88,13 +87,12 @@ export async function publicJobMetadata(
     plainText(job.description).slice(0, 180) ||
     t("jobDescription", { title: job.title, name: workspace.name });
   const image = config.seo.socialImageUrl ?? config.hero.imageUrl ?? workspace.heroImageUrl ?? workspace.logoUrl ?? undefined;
-  const favicon = config.seo.faviconUrl ?? workspace.logoUrl ?? PLOMUM_FAVICON;
   return {
     title,
     description,
     robots: robots(config.seo.indexable),
     alternates: { canonical: url },
-    icons: favicon ? { icon: favicon } : undefined,
+    icons: { icon: PLOMUM_FAVICONS },
     openGraph: { type: "website", url, title, description, siteName: workspace.name, locale: OG_LOCALE[config.language], images: image ? [{ url: image }] : undefined },
     twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
   };

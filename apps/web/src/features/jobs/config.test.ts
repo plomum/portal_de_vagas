@@ -22,16 +22,16 @@ describe("normalizeJobApplicationConfig", () => {
         questions: [],
       }),
     ).toMatchObject({
-      resumeRequired: false,
+      resumeRequired: true,
       // Legacy `profileLinksEnabled: true` migrates to per-link {enabled, required}.
       profileLinks: {
-        linkedin: { enabled: true, required: false },
+        linkedin: { enabled: true, required: true },
         github: { enabled: true, required: false },
         website: { enabled: true, required: false },
       },
       sections: {
         profile: {
-          resume: { visibility: "optional" },
+          resume: { visibility: "required" },
           education: { visibility: "optional" },
           experience: { visibility: "optional" },
         },
@@ -78,7 +78,7 @@ describe("normalizeJobApplicationConfig", () => {
         },
       },
       profileLinks: {
-        linkedin: { enabled: false, required: false },
+        linkedin: { enabled: true, required: true },
         github: { enabled: true, required: false },
         website: { enabled: true, required: true },
       },

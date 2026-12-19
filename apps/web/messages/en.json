@@ -2491,7 +2491,7 @@
   },
   "publicError": {
     "title": "Something went wrong",
-    "description": "An unexpected error occurred. Please try again.",
+    "description": "This page could not be loaded. Try again; if it persists, note the code below and contact contato@plomum.com.",
     "retry": "Try again"
   },
   "pages": {

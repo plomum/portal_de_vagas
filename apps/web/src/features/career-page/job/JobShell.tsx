@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "../BrandLogo";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
@@ -85,7 +86,6 @@ export function JobShell({
     config.hero.logoType === "fullLogo"
       ? (workspace.fullLogoUrl ?? workspace.logoUrl)
       : workspace.logoUrl;
-  const showName = config.hero.showName || !logo;
 
   const heroImage = config.hero.imageUrl ?? workspace.heroImageUrl;
   // Gradient is an image wash only , never a stray fade over a plain accent.
@@ -241,19 +241,7 @@ export function JobShell({
               className="inline-flex items-center gap-2 text-sm font-medium text-soft-ink transition-colors hover:text-near-ink"
             >
               <ArrowLeft className="size-4" strokeWidth={1.8} aria-hidden />
-              {logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={logo}
-                  alt={showName ? "" : workspace.name}
-                  className={
-                    config.hero.logoType === "fullLogo"
-                      ? "h-6 w-auto max-w-[160px] object-contain"
-                      : "size-6 rounded object-contain"
-                  }
-                />
-              ) : null}
-              {showName ? workspace.name : null}
+<BrandLogo lightUrl={logo} darkUrl={workspace.fullLogoDarkUrl} className="h-7 w-auto max-w-[180px] object-contain" />
             </Link>
           </div>
         </header>

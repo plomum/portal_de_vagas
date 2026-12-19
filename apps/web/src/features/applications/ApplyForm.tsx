@@ -761,6 +761,8 @@ export function ApplyForm({
   } = form;
   const [showLinks, setShowLinks] = useState(false);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [coverLetterFile, setCoverLetterFile] = useState<File | null>(null);
+  const [coverLetterError, setCoverLetterError] = useState<string | null>(null);
   const [uploadedResume, setUploadedResume] = useState<UploadedResume | null>(
     null,
   );
@@ -1295,8 +1297,16 @@ export function ApplyForm({
       return;
     }
 
-    if (applicationConfig.resumeRequired && !resumeFile) {
-      setResumeError(t("errors.resumeRequired"));
+    if (!resumeFile || !/\.pdf$/i.test(resumeFile.name)) {
+      setResumeError("Envie o currículo em PDF.");
+      return;
+    }
+    if (!coverLetterFile || !/\.pdf$/i.test(coverLetterFile.name)) {
+      setCoverLetterError("Envie a carta de apresentação em PDF.");
+      return;
+    }
+    if (!/linkedin\.com\//i.test(fields.linkedinUrl)) {
+      setCoverLetterError("Informe o link do seu perfil no LinkedIn.");
       return;
     }
 
@@ -1328,6 +1338,7 @@ export function ApplyForm({
           ? uploadedResume
           : await uploadResume(resumeFile)
         : null;
+      const uploadedCover = coverLetterFile ? await uploadResume(coverLetterFile) : null;
       const uploadedImage = photoFile
         ? uploadedPhoto &&
           uploadedPhoto.fileName === photoFile.name &&
@@ -1351,6 +1362,10 @@ export function ApplyForm({
       }
       if (uploadedImage) {
         formData.set("photoUrl", uploadedImage.fileUrl);
+      }
+      if (uploadedCover) {
+        formData.set("coverLetter", `Carta de apresentação (PDF): ${uploadedCover.fileUrl}`);
+        formData.set("coverLetterKey", uploadedCover.key);
       }
       formData.set("educationEntries", JSON.stringify(educationEntries));
       formData.set("experienceEntries", JSON.stringify(experienceEntries));
@@ -1891,7 +1906,7 @@ export function ApplyForm({
       <input
         id="resumeFile"
         type="file"
-        accept=".pdf,.doc,.docx,.txt,.json"
+        accept="application/pdf,.pdf"
         className="sr-only"
         onChange={(event) => {
           void handleResumeChange(event.target.files?.[0] ?? null);
@@ -2511,16 +2526,9 @@ export function ApplyForm({
                     >
                       {t("coverLetter.label")}
                     </FieldLabel>
-                    <textarea
-                      name="coverLetter"
-                      rows={5}
-                      value={answers.coverLetter ?? ""}
-                      onChange={(event) =>
-                        updateAnswer("coverLetter", event.target.value)
-                      }
-                      placeholder={t("coverLetter.placeholder")}
-                      className={`${textarea} mt-1.5`}
-                    />
+                    <input type="file" accept="application/pdf,.pdf" required onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full text-sm" />
+                    {coverLetterFile ? <span className="mt-1 block text-xs">{coverLetterFile.name}</span> : null}
+                    {coverLetterError ? <span role="alert" className="mt-1 block text-xs font-medium text-red-600">{coverLetterError}</span> : null}
                     <FieldError errors={fieldErrorsFor(state, "coverLetter")} />
                   </label>
                 ) : null}
@@ -3211,16 +3219,9 @@ export function ApplyForm({
                     >
                       {t("coverLetter.label")}
                     </FieldLabel>
-                    <textarea
-                      name="coverLetter"
-                      rows={5}
-                      value={answers.coverLetter ?? ""}
-                      onChange={(event) =>
-                        updateAnswer("coverLetter", event.target.value)
-                      }
-                      placeholder={t("coverLetter.placeholder")}
-                      className={`${textarea} mt-1.5`}
-                    />
+                    <input type="file" accept="application/pdf,.pdf" required onChange={(event) => { setCoverLetterFile(event.target.files?.[0] ?? null); setCoverLetterError(null); }} className="mt-1.5 block w-full text-sm" />
+                    {coverLetterFile ? <span className="mt-1 block text-xs">{coverLetterFile.name}</span> : null}
+                    {coverLetterError ? <span role="alert" className="mt-1 block text-xs font-medium text-red-600">{coverLetterError}</span> : null}
                     <FieldError errors={fieldErrorsFor(state, "coverLetter")} />
                   </label>
                 ) : null}
