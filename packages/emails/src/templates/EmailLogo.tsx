@@ -142,40 +142,67 @@ export function emailCopyrightLine(name: string, locale?: string | null) {
   );
 }
 
-export type EmailFooterLink = { icon: string; label: string; url: string };
+const PLOMUM_ADDRESS_LINES = [
+  "R. Piauí, 73 — Sala 1310, Santa Efigênia",
+  "Belo Horizonte — MG, 30150-320",
+  "CNPJ 70.596.084/0001-53",
+];
 
-/**
- * Distinct, named Plomum footer links with icon tiles. Stored career-page
- * socials seeded homepage/portal/suite all as platform "website", which
- * rendered as three identical "Website" links — the email footer therefore
- * always uses this canonical named set instead of raw platform labels.
- */
-export function plomumFooterLinks(locale?: string | null): EmailFooterLink[] {
+function plomumPolicyLinks(locale?: string | null) {
   const pt = (locale ?? "pt-BR").toLowerCase().startsWith("pt");
   return [
-    { icon: "⌂", label: pt ? "Página inicial" : "Homepage", url: "https://www.plomum.com/" },
-    { icon: "▦", label: pt ? "Portal de vagas" : "Jobs portal", url: "https://people.plomum.com/" },
-    { icon: "⬢", label: pt ? "Suíte Corporativa" : "Corporate Suite", url: "https://suite.plomum.com/" },
-    { icon: "C", label: "Crunchbase", url: "https://www.crunchbase.com/organization/plomum" },
-    { icon: "S", label: "StartupBase", url: "https://startupbase.app/startup/u-plomum-inova-simples" },
-    { icon: "in", label: "LinkedIn", url: "https://www.linkedin.com/company/plomum82" },
-    { icon: "◎", label: "Instagram", url: "https://www.instagram.com/plomum82" },
-    { icon: "GH", label: "GitHub", url: "https://github.com/plomum" },
+    { label: pt ? "Política de Privacidade" : "Privacy Policy", url: "https://people.plomum.com/legal/privacy-policy" },
+    { label: pt ? "Termos de Serviço" : "Terms of Service", url: "https://people.plomum.com/legal/terms-of-service" },
+    { label: pt ? "Política de Cookies" : "Cookie Policy", url: "https://people.plomum.com/legal/cookie-policy" },
+    { label: pt ? "Aviso de Privacidade para Candidatos" : "Candidate Privacy Notice", url: "https://people.plomum.com/legal/candidate-notice" },
   ];
 }
 
-export function EmailFooterLinks({ locale }: { locale?: string | null }) {
+/**
+ * Clean email footer: full Plomum address and CNPJ, one copyright line and
+ * essential policy links only. No social/icon link row.
+ */
+export function EmailFooter({
+  name,
+  locale,
+  hideBranding,
+}: {
+  name: string;
+  locale?: string | null;
+  hideBranding?: boolean;
+}) {
+  const isPlomum = name.trim().toLowerCase() === "plomum";
+  const year = new Date().getFullYear();
+  const muted = { color: "#5b6472", fontSize: "12px", lineHeight: "1.6", margin: "0" } as const;
   return (
-    <Text className="text-[13px] leading-[2] font-inter text-fg-3 m-0 mt-3">
-      {plomumFooterLinks(locale).map((link, index) => (
-        <span key={link.url}>
-          {index > 0 ? "  " : null}
-          <Link href={link.url} style={{ color: "#14171b", textDecoration: "none", fontWeight: 600 }}>
-            <span style={{ backgroundColor: "#14171b", borderRadius: "5px", color: "#ffffff", display: "inline-block", fontSize: "10px", fontWeight: 700, height: "18px", lineHeight: "18px", textAlign: "center" as const, verticalAlign: "middle", width: "18px" }}>{link.icon}</span>
-            <span style={{ marginLeft: "5px", textDecoration: "underline", verticalAlign: "middle" }}>{link.label}</span>
-          </Link>
-        </span>
-      ))}
-    </Text>
+    <>
+      {isPlomum ? (
+        <Text className="font-inter" style={{ ...muted, marginBottom: "10px" }}>
+          <span style={{ color: "#14171b", fontWeight: 700 }}>Plomum</span>
+          {PLOMUM_ADDRESS_LINES.map((line) => (
+            <span key={line}>
+              <br />
+              {line}
+            </span>
+          ))}
+        </Text>
+      ) : null}
+      <Text className="font-inter" style={muted}>
+        © {year} {name}.
+        {!hideBranding ? <> {poweredByPlomumInline(locale)}.</> : null}
+      </Text>
+      {isPlomum ? (
+        <Text className="font-inter" style={{ ...muted, marginTop: "8px" }}>
+          {plomumPolicyLinks(locale).map((link, index) => (
+            <span key={link.url}>
+              {index > 0 ? " · " : null}
+              <Link href={link.url} style={{ color: "#2f63ff", textDecoration: "underline" }}>
+                {link.label}
+              </Link>
+            </span>
+          ))}
+        </Text>
+      ) : null}
+    </>
   );
 }
