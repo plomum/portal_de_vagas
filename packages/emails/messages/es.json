@@ -2,7 +2,7 @@
   "common": {
     "fallback": "¿No funciona el botón? Copia y pega este enlace en tu navegador:",
     "sentBy": "Enviado por {name}",
-    "poweredBy": "Con tecnología de",
+    "poweredBy": "Desarrollado por",
     "greeting": "Hola, {name}:",
     "ignore": "¿No solicitaste este enlace? Puedes ignorar este correo.",
     "signIn": "Iniciar sesión",

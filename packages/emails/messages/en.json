@@ -2,7 +2,7 @@
   "common": {
     "fallback": "Button not working? Copy and paste this link into your browser:",
     "sentBy": "Sent by {name}",
-    "poweredBy": "Powered by",
+    "poweredBy": "Developed by",
     "greeting": "Hi {name},",
     "ignore": "Didn't request this? You can safely ignore it.",
     "signIn": "Sign in",

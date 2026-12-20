@@ -85,7 +85,7 @@ async function senderAddress(input: SendCanonicalEmailInput): Promise<string> {
   } catch (error) {
     log.warn({ error }, "could not resolve the sender address for the conversation record");
   }
-  return bareAddress(process.env.EMAIL_FROM ?? "noreply@harly.dev");
+  return bareAddress(process.env.EMAIL_FROM ?? "noreply@plomum.com");
 }
 
 export type SendCanonicalEmailResult = {

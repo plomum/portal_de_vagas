@@ -2,7 +2,7 @@
   "common": {
     "fallback": "Die Schaltfläche funktioniert nicht? Kopiere diesen Link und füge ihn in deinen Browser ein:",
     "sentBy": "Gesendet von {name}",
-    "poweredBy": "Bereitgestellt von",
+    "poweredBy": "Entwickelt von",
     "greeting": "Hallo {name},",
     "ignore": "Du hast diesen Link nicht angefordert? Dann kannst du diese E-Mail ignorieren.",
     "signIn": "Anmelden",

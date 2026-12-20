@@ -4,9 +4,9 @@ import { emailTranslator } from "../i18n";
 // Plomum full wordmark served from the product CDN (raster PNG — Gmail and
 // Outlook won't render an inline SVG <img>, so the brand logo must be PNG).
 // Source asset is 1672×941; rendered at height 62 → width ≈ 110.
-const HARLY_LOGO_URL = "https://cdn.plomum.com/images/png/plomum_dark.png"; // assinatura oficial Plomum (fundo claro)
-const HARLY_LOGO_WIDTH = 145;
-const HARLY_LOGO_HEIGHT = 40;
+const PLOMUM_LOGO_URL = "https://cdn.plomum.com/images/png/plomum_dark.png"; // assinatura oficial Plomum (fundo claro)
+const PLOMUM_LOGO_WIDTH = 145;
+const PLOMUM_LOGO_HEIGHT = 40;
 
 type EmailLogoProps = {
   /** Absolute URL to a raster (PNG/JPG/WebP) logo. SVG won't render in Gmail. */
@@ -28,10 +28,15 @@ type EmailLogoProps = {
  * Outlook clients, so we never render an inline SVG <img> here.
  */
 export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: EmailLogoProps) {
-  if (logoUrl) {
+  // Gmail/Outlook do not render SVG <img>: an SVG workspace logo (the Plomum
+  // defaults are /plomum/*.svg) showed as a broken image. Raster only here;
+  // SVG falls through to the official Plomum PNG / typographic lockup.
+  const rasterLogoUrl =
+    logoUrl && !/\.svg(?:[?#]|$)/i.test(logoUrl) ? logoUrl : null;
+  if (rasterLogoUrl) {
     return (
       <Img
-        src={logoUrl}
+        src={rasterLogoUrl}
         alt={emailTranslator(locale)("common.logo", { name })}
         width={140}
         height={40}
@@ -40,13 +45,13 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
     );
   }
 
-  if (variant === "harly") {
+  if (variant === "harly" || name.trim().toLowerCase() === "plomum") {
     return (
       <Img
-        src={HARLY_LOGO_URL}
+        src={PLOMUM_LOGO_URL}
         alt="Plomum"
-        width={HARLY_LOGO_WIDTH}
-        height={HARLY_LOGO_HEIGHT}
+        width={PLOMUM_LOGO_WIDTH}
+        height={PLOMUM_LOGO_HEIGHT}
         style={{ display: "block" }}
       />
     );
@@ -95,10 +100,13 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
  * standalone. Uses an inline-styled link so it composes inside any footer
  * <Text> regardless of the surrounding Tailwind className.
  */
-export function poweredByHarlyInline(_label = "Developed by") {
+export function poweredByPlomumInline(locale?: string | null) {
+  const label = (locale ?? "").toLowerCase().startsWith("pt")
+    ? "Desenvolvido pela"
+    : "Developed by";
   return (
     <>
-      Developed by{" "}
+      {label}{" "}
       <Link
         href="https://www.plomum.com"
         style={{
@@ -110,5 +118,46 @@ export function poweredByHarlyInline(_label = "Developed by") {
         Plomum
       </Link>
     </>
+  );
+}
+
+/** Back-compat alias; renders Plomum credit, never Harly. */
+export const poweredByHarlyInline = poweredByPlomumInline;
+
+export type EmailFooterLink = { icon: string; label: string; url: string };
+
+/**
+ * Distinct, named Plomum footer links with icon tiles. Stored career-page
+ * socials seeded homepage/portal/suite all as platform "website", which
+ * rendered as three identical "Website" links — the email footer therefore
+ * always uses this canonical named set instead of raw platform labels.
+ */
+export function plomumFooterLinks(locale?: string | null): EmailFooterLink[] {
+  const pt = (locale ?? "pt-BR").toLowerCase().startsWith("pt");
+  return [
+    { icon: "⌂", label: pt ? "Página inicial" : "Homepage", url: "https://www.plomum.com/" },
+    { icon: "▦", label: pt ? "Portal de vagas" : "Jobs portal", url: "https://people.plomum.com/" },
+    { icon: "⬢", label: pt ? "Suíte Corporativa" : "Corporate Suite", url: "https://suite.plomum.com/" },
+    { icon: "C", label: "Crunchbase", url: "https://www.crunchbase.com/organization/plomum" },
+    { icon: "S", label: "StartupBase", url: "https://startupbase.app/startup/u-plomum-inova-simples" },
+    { icon: "in", label: "LinkedIn", url: "https://www.linkedin.com/company/plomum82" },
+    { icon: "◎", label: "Instagram", url: "https://www.instagram.com/plomum82" },
+    { icon: "GH", label: "GitHub", url: "https://github.com/plomum" },
+  ];
+}
+
+export function EmailFooterLinks({ locale }: { locale?: string | null }) {
+  return (
+    <Text className="text-[13px] leading-[2] font-inter text-fg-3 m-0 mt-3">
+      {plomumFooterLinks(locale).map((link, index) => (
+        <span key={link.url}>
+          {index > 0 ? "  " : null}
+          <Link href={link.url} style={{ color: "#14171b", textDecoration: "none", fontWeight: 600 }}>
+            <span style={{ backgroundColor: "#14171b", borderRadius: "5px", color: "#ffffff", display: "inline-block", fontSize: "10px", fontWeight: 700, height: "18px", lineHeight: "18px", textAlign: "center" as const, verticalAlign: "middle", width: "18px" }}>{link.icon}</span>
+            <span style={{ marginLeft: "5px", textDecoration: "underline", verticalAlign: "middle" }}>{link.label}</span>
+          </Link>
+        </span>
+      ))}
+    </Text>
   );
 }

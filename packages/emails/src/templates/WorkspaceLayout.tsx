@@ -3,7 +3,6 @@ import {
   Container,
   Head,
   Html,
-  Link,
   Preview,
   Section,
   Tailwind,
@@ -13,7 +12,7 @@ import {
 import { emailTranslator, resolveEmailLocale } from "../i18n";
 import { harlyTailwindConfig } from "./theme";
 import { HarlyFonts } from "./HarlyFonts";
-import { EmailLogo, poweredByHarlyInline } from "./EmailLogo";
+import { EmailFooterLinks, EmailLogo, poweredByPlomumInline } from "./EmailLogo";
 import type { SocialLink } from "./HarlyLayout";
 
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
@@ -22,20 +21,6 @@ const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 export function safeAccentColor(value?: string | null): string | undefined {
   const color = value?.trim();
   return color && HEX_COLOR.test(color) ? color : undefined;
-}
-
-function isHttpUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-function socialLabel(platform: string): string {
-  const name = platform.trim();
-  return name ? `${name.charAt(0).toUpperCase()}${name.slice(1)}` : platform;
 }
 
 type WorkspaceLayoutProps = {
@@ -71,7 +56,7 @@ export function WorkspaceLayout({
 }: WorkspaceLayoutProps) {
   const t = emailTranslator(locale);
   const accent = safeAccentColor(accentColor);
-  const socials = (socialLinks ?? []).filter((link) => isHttpUrl(link.url));
+  void socialLinks; // canonical named Plomum links below; raw platform labels repeated "Website"
   return (
     <Tailwind config={harlyTailwindConfig}>
       <Html lang={resolveEmailLocale(locale)}>
@@ -86,6 +71,7 @@ export function WorkspaceLayout({
                 className="border-stroke rounded-[8px] border bg-bg"
                 style={accent ? { borderTop: `4px solid ${accent}` } : undefined}
               >
+                <Section style={{ background: "linear-gradient(90deg,#2f63ff,#22cce6,#12b076)", height: "4px", lineHeight: "4px", fontSize: "4px" }}>&nbsp;</Section>
                 {/* Header — the Matte reference keeps the mark airy and unadorned. */}
                 <Section className="mobile:px-6! px-10 pt-16">
                   <EmailLogo
@@ -108,26 +94,11 @@ export function WorkspaceLayout({
                       t("common.sentBy", { name: companyName })
                     ) : (
                       <>
-                        {t("common.sentBy", { name: companyName })} · {poweredByHarlyInline(t("common.poweredBy"))}
+                        {t("common.sentBy", { name: companyName })} · {poweredByPlomumInline(locale)}
                       </>
                     )}
                   </Text>
-                  {socials.length > 0 ? (
-                    <Text className="text-[13px] leading-[1.5] font-inter text-fg-3 m-0 mt-2">
-                      {socials.map((link, index) => (
-                        <span key={`${link.platform}-${link.url}`}>
-                          {index > 0 ? " · " : null}
-                          <Link
-                            href={link.url}
-                            style={accent ? { color: accent } : undefined}
-                            className="text-fg-3 underline"
-                          >
-                            {socialLabel(link.platform)}
-                          </Link>
-                        </span>
-                      ))}
-                    </Text>
-                  ) : null}
+                  <EmailFooterLinks locale={locale} />
                 </Section>
               </Section>
             </Section>

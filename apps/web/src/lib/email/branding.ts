@@ -50,10 +50,17 @@ export async function getWorkspaceEmailBranding(
   // a relative /uploads/... path — email clients have no page origin to
   // resolve that against, so it must be made absolute here.
   const rawLogoUrl = row.logoEmailUrl ?? row.logoUrl ?? null;
-  const logoUrl =
+  const absoluteLogoUrl =
     rawLogoUrl && rawLogoUrl.startsWith("/")
       ? `${appBaseUrl()}${rawLogoUrl}`
       : rawLogoUrl;
+  // Email clients (Gmail/Outlook) do not render SVG logos: the Plomum
+  // defaults are /plomum/*.svg and showed as a broken image. Serve the
+  // official raster signature from the CDN instead.
+  const logoUrl =
+    !absoluteLogoUrl || /\.svg(?:[?#]|$)/i.test(absoluteLogoUrl)
+      ? "https://cdn.plomum.com/images/png/plomum_dark.png"
+      : absoluteLogoUrl;
 
   return {
     name: row.name,

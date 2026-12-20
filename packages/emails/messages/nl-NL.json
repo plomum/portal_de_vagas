@@ -2,7 +2,7 @@
   "common": {
     "fallback": "Werkt de knop niet? Kopieer en plak deze link in je browser:",
     "sentBy": "Verzonden door {name}",
-    "poweredBy": "Mogelijk gemaakt door",
+    "poweredBy": "Ontwikkeld door",
     "greeting": "Hallo {name},",
     "ignore": "Heb je deze link niet aangevraagd? Dan kun je deze e-mail negeren.",
     "signIn": "Inloggen",

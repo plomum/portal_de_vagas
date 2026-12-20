@@ -12,7 +12,7 @@ import {
 import { emailTranslator, resolveEmailLocale } from "../i18n";
 import { harlyTailwindConfig } from "./theme";
 import { HarlyFonts } from "./HarlyFonts";
-import { EmailLogo, poweredByHarlyInline } from "./EmailLogo";
+import { EmailFooterLinks, EmailLogo, poweredByPlomumInline } from "./EmailLogo";
 
 export type SocialLink = {
   platform: string;
@@ -68,6 +68,7 @@ export function HarlyLayout({
           <Container className="mx-auto max-w-card px-4 pt-16 pb-6">
             <Section className="shadow-harly-card rounded-[8px]">
               <Section className="border-stroke rounded-[8px] border bg-bg">
+                <Section style={{ background: "linear-gradient(90deg,#2f63ff,#22cce6,#12b076)", height: "4px", lineHeight: "4px", fontSize: "4px" }}>&nbsp;</Section>
                 {/* Header — the Matte reference keeps the mark airy and unadorned. */}
                 <Section className="mobile:px-6! px-10 pt-16">
                   <EmailLogo
@@ -91,13 +92,14 @@ export function HarlyLayout({
                         t("common.sentBy", { name: workspaceName })
                       ) : (
                         <>
-                          {t("common.sentBy", { name: workspaceName })} · {poweredByHarlyInline(t("common.poweredBy"))}
+                          {t("common.sentBy", { name: workspaceName })} · {poweredByPlomumInline(locale)}
                         </>
                       )
                     ) : (
-                      poweredByHarlyInline(t("common.poweredBy"))
+                      poweredByPlomumInline(locale)
                     )}
                   </Text>
+                  <EmailFooterLinks locale={locale} />
                 </Section>
               </Section>
             </Section>
