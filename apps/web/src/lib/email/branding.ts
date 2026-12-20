@@ -58,7 +58,10 @@ export async function getWorkspaceEmailBranding(
   // defaults are /plomum/*.svg and showed as a broken image. Serve the
   // official raster signature from the CDN instead.
   const logoUrl =
-    !absoluteLogoUrl || /\.svg(?:[?#]|$)/i.test(absoluteLogoUrl)
+    row.name.trim().toLowerCase() === "plomum" ||
+    !absoluteLogoUrl ||
+    !/^https:\/\//i.test(absoluteLogoUrl) ||
+    /\.svg(?:[?#]|$)/i.test(absoluteLogoUrl)
       ? "https://cdn.plomum.com/images/png/plomum_dark.png"
       : absoluteLogoUrl;
 

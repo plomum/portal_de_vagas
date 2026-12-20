@@ -9,10 +9,10 @@ import {
   Text,
 } from "react-email";
 
-import { emailTranslator, resolveEmailLocale } from "../i18n";
+import { resolveEmailLocale } from "../i18n";
 import { harlyTailwindConfig } from "./theme";
 import { HarlyFonts } from "./HarlyFonts";
-import { EmailFooterLinks, EmailLogo, poweredByPlomumInline } from "./EmailLogo";
+import { EmailFooterLinks, EmailLogo, emailCopyrightLine, poweredByPlomumInline } from "./EmailLogo";
 import type { SocialLink } from "./HarlyLayout";
 
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
@@ -54,7 +54,6 @@ export function WorkspaceLayout({
   hideBranding,
   children,
 }: WorkspaceLayoutProps) {
-  const t = emailTranslator(locale);
   const accent = safeAccentColor(accentColor);
   void socialLinks; // canonical named Plomum links below; raw platform labels repeated "Website"
   return (
@@ -90,13 +89,10 @@ export function WorkspaceLayout({
                 {/* Footer */}
                 <Section className="border-stroke border-t px-10 py-8">
                   <Text className="text-[13px] leading-[1.5] tracking-[-0.039px] font-inter text-fg-3 m-0">
-                    {hideBranding ? (
-                      t("common.sentBy", { name: companyName })
-                    ) : (
-                      <>
-                        {t("common.sentBy", { name: companyName })} · {poweredByPlomumInline(locale)}
-                      </>
-                    )}
+                    {emailCopyrightLine(companyName, locale)}
+                    {!hideBranding && companyName.trim().toLowerCase() !== "plomum" ? (
+                      <> {poweredByPlomumInline(locale)}.</>
+                    ) : null}
                   </Text>
                   <EmailFooterLinks locale={locale} />
                 </Section>

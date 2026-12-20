@@ -14,7 +14,8 @@ export const PLOMUM_LOGO_SVG = `<svg width="120" height="36" viewBox="0 0 120 36
 export function getPlomumLogoUrl(baseUrl?: string): string {
   // If baseUrl is provided, use hosted PNG
   if (baseUrl) {
-    return `${baseUrl}https://cdn.plomum.com/images/png/plomum_dark.png`;
+    void baseUrl;
+    return "https://cdn.plomum.com/images/png/plomum_dark.png";
   }
   
   // Fallback to inline SVG data URI (works in most clients except Gmail)

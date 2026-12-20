@@ -31,21 +31,27 @@ export function EmailLogo({ logoUrl, name, locale, variant = "workspace" }: Emai
   // Gmail/Outlook do not render SVG <img>: an SVG workspace logo (the Plomum
   // defaults are /plomum/*.svg) showed as a broken image. Raster only here;
   // SVG falls through to the official Plomum PNG / typographic lockup.
+  const isPlomum = variant === "harly" || name.trim().toLowerCase() === "plomum";
+  // A stored workspace logo (internal /api/storage URL, relative path or a
+  // stale upload) must never override the official public signature: Gmail
+  // showed it as a broken image. Plomum always uses the tested CDN PNG.
   const rasterLogoUrl =
-    logoUrl && !/\.svg(?:[?#]|$)/i.test(logoUrl) ? logoUrl : null;
+    !isPlomum && logoUrl && /^https:\/\//i.test(logoUrl) && !/\.svg(?:[?#]|$)/i.test(logoUrl)
+      ? logoUrl
+      : null;
   if (rasterLogoUrl) {
     return (
       <Img
         src={rasterLogoUrl}
         alt={emailTranslator(locale)("common.logo", { name })}
-        width={140}
+        width={145}
         height={40}
         style={{ display: "block", maxHeight: "40px", objectFit: "contain" }}
       />
     );
   }
 
-  if (variant === "harly" || name.trim().toLowerCase() === "plomum") {
+  if (isPlomum) {
     return (
       <Img
         src={PLOMUM_LOGO_URL}
@@ -123,6 +129,18 @@ export function poweredByPlomumInline(locale?: string | null) {
 
 /** Back-compat alias; renders Plomum credit, never Harly. */
 export const poweredByHarlyInline = poweredByPlomumInline;
+
+/** Single footer credit line: copyright + developed-by, never duplicated. */
+export function emailCopyrightLine(name: string, locale?: string | null) {
+  const year = new Date().getFullYear();
+  const isPlomum = name.trim().toLowerCase() === "plomum";
+  return (
+    <>
+      © {year} {name}.{" "}
+      {isPlomum ? poweredByPlomumInline(locale) : null}
+    </>
+  );
+}
 
 export type EmailFooterLink = { icon: string; label: string; url: string };
 

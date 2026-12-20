@@ -9,10 +9,10 @@ import {
   Text,
 } from "react-email";
 
-import { emailTranslator, resolveEmailLocale } from "../i18n";
+import { resolveEmailLocale } from "../i18n";
 import { harlyTailwindConfig } from "./theme";
 import { HarlyFonts } from "./HarlyFonts";
-import { EmailFooterLinks, EmailLogo, poweredByPlomumInline } from "./EmailLogo";
+import { EmailFooterLinks, EmailLogo, emailCopyrightLine, poweredByPlomumInline } from "./EmailLogo";
 
 export type SocialLink = {
   platform: string;
@@ -52,7 +52,6 @@ export function HarlyLayout({
   locale,
   bodyClassName = "mobile:px-6! px-10 pt-8 pb-14",
 }: HarlyLayoutProps) {
-  const t = emailTranslator(locale);
   const workspaceName =
     branding?.name && branding.name !== "Plomum" ? branding.name : "Plomum";
   const hasBrandedLogo = Boolean(branding?.logoUrl);
@@ -87,17 +86,10 @@ export function HarlyLayout({
                 {/* Footer */}
                 <Section className="border-stroke border-t px-10 py-8">
                   <Text className="text-[13px] leading-[1.5] tracking-[-0.039px] font-inter text-fg-3 m-0">
-                    {workspaceName !== "Plomum" ? (
-                      branding?.hideBranding ? (
-                        t("common.sentBy", { name: workspaceName })
-                      ) : (
-                        <>
-                          {t("common.sentBy", { name: workspaceName })} · {poweredByPlomumInline(locale)}
-                        </>
-                      )
-                    ) : (
-                      poweredByPlomumInline(locale)
-                    )}
+                    {emailCopyrightLine(workspaceName, locale)}
+                    {!branding?.hideBranding && workspaceName !== "Plomum" ? (
+                      <> {poweredByPlomumInline(locale)}.</>
+                    ) : null}
                   </Text>
                   <EmailFooterLinks locale={locale} />
                 </Section>
